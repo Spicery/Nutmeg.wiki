@@ -9,7 +9,7 @@ Add the following into your settings.json file:
     ]
 ```
 
-# How to edit the settings.json file
+## How to edit the settings.json file
 
 * Open up the settings cogwheel
 * Search for 'schema'
