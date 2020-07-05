@@ -1,4 +1,4 @@
-Add the following into your settings.json file:
+Add the following into your settings.json file. This will enable VS Code to check any file with extension '*.codetree.json' matches the schema in the top level of the workspace.
 
 ```json
     "json.schemas": [
