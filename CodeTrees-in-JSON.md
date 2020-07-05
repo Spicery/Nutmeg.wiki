@@ -1,30 +1,34 @@
-The following is a quick sketch of a few initial elements of the
-codetree. The JSON schema, which gives a more formal definition, can
-be found in codetree.schema at the top-level of the repo.
+The following is a quick sketch of a few initial types of the
+codetree. The code-tree refers to a whole collection of nodes,
+each node being a codelet. The JSON schema, which gives a more 
+formal definition, and can be found in codetree.schema at the 
+top-level of the repo.
 
-Every node of a codetree is a JSON object with a property "element" that
-tells us what type of node it is (just as that word identifies a type of
-atom in normal use). I have picked the more distinctive word 'element'
-as opposed to 'type' in the hope that it will cause less ambiguity when
-writing documents - but it is really just a synonym for being a subtype.
+Every codelet of a codetree is a JSON object with a property "kind" that
+tells us what type of node it is . We have picked the more distinctive word 
+'kind' as opposed to 'type' in the hope that it will cause less ambiguity 
+when writing documents. However it is really a synonym for being a subtype.
+
+## ALL
+ *  Every codelet has a (required) property "kind".
 
 ## CONSTANTS 
  *	Constants uniquely have the (required) property "value".
- * 	No other element may have that property.
+ * 	No other codelet may have that property.
  *	Constants may have auxilliary properties that tell us how to 
 	decode the "value" property e.g. "radix" or "format"
  * Examples 
-	- { "element": "string", "value" : "hello, world!" }
-	- { "element": "int", "radix": 10, "value": "727823" }
-	- { "element": "date", "format": "YYYY-MM-DD", "value": "2020-06-04" }
+	- { "kind": "string", "value" : "hello, world!" }
+	- { "kind": "int", "radix": 10, "value": "727823" }
+	- { "kind": "date", "format": "YYYY-MM-DD", "value": "2020-06-04" }
 
 ## IDs
  *	Identifiers can be introduced (var), used for their value (get) or
 	may be assigned to (set). This is described by the "reftype" property.
  * 	Examples
-	 - { "element" : "id", "name" : "x", "reftype" : "get|set|var" }
+	 - { "kind" : "id", "name" : "x", "reftype" : "get|set|var" }
 
 ## BINDING
  * 	Bindings perform a one-way pattern-matching. 
  *	Examples
-	 - { "element" : "bind", "lhs" : PATTERN, "rhs" : EXPRESSION }
+	 - { "kind" : "bind", "lhs" : PATTERN, "rhs" : EXPRESSION }
