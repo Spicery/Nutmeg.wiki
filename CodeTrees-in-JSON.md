@@ -9,10 +9,10 @@ tells us what type of node it is . We have picked the more distinctive word
 'kind' as opposed to 'type' in the hope that it will cause less ambiguity 
 when writing documents. However it is really a synonym for being a subtype.
 
-## ALL
+## All
  *  Every codelet has a (required) property "kind".
 
-## CONSTANTS 
+## Literal Constants 
  *	Constants uniquely have the (required) property "value".
  * 	No other codelet may have that property.
  *	Constants may have auxilliary properties that tell us how to 
@@ -22,13 +22,13 @@ when writing documents. However it is really a synonym for being a subtype.
 	- { "kind": "int", "radix": 10, "value": "727823" }
 	- { "kind": "date", "format": "YYYY-MM-DD", "value": "2020-06-04" }
 
-## IDs
+## Identifiers (IDs)
  *	Identifiers can be introduced (var), used for their value (get) or
 	may be assigned to (set). This is described by the "reftype" property.
  * 	Examples
 	 - { "kind" : "id", "name" : "x", "reftype" : "get|set|var" }
 
-## BINDING
+## Binding
  * 	Bindings perform a one-way pattern-matching. 
  *	Examples
 	 - { "kind" : "bind", "lhs" : PATTERN, "rhs" : EXPRESSION }
