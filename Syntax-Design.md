@@ -21,4 +21,4 @@ The phrase 'outfix' syntax here is used to describe syntactic features that star
 ```
 if EXPRESSION then STATEMENTS endif
 ```
-Outfix syntax makes expressions easy to read, layout and provides syntactic redundancy that makes error checking and reporting easier. The main downside is that it is a bit extra typing.
+Outfix syntax makes expressions easy to read, layout and provides syntactic redundancy that makes error checking and reporting easier. The main downside is that it requires a bit more typing. 
