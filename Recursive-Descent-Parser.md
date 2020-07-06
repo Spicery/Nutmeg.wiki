@@ -11,7 +11,7 @@ For our purposes, tokens will fall into the following categories:
   - syntax-word e.g. `if`, `+`, `endfor`, `)`, `]`, `then`
   - punctuation e.g. `)`, `]`, `endif`, `then`, `do`
 
-Syntax-words have mini-parsers associated with them. They come in two flavours, prefixers and postfixers. Normally these are completely distinct but there are a few tokens (e.g. `(`) that are both. 
+Syntax-words have mini-parser-functions associated with them. They come in two flavours, prefixers and postfixers. Normally these are completely distinct but there are a few tokens (e.g. `(`) that are both. 
 
   - prefixers e.g. `if`, `[`, `let`, `(`
   - postfixers e.g. `+`, `*`, `,`, `(`
