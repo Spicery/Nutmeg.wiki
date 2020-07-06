@@ -70,6 +70,7 @@ class Token:
         self._token = token_text
 
     def isPrefixer( self ):
+      """None in this demo"""
       return False
 
     def isPostfixer( self ):
@@ -79,7 +80,8 @@ class Token:
       return dict( id=self._token )
 
     def runPrefixMiniParser( self, src ):
-      raise Exception('No')
+      """None needed in this demo"
+      raise Exception('Not implemented yet')
 
     def runPostfixMiniParser( self, prec, sofar, src ):
       return dict( call=self._token, lhs=sofar, rhs=readExpression(prec, src) )
