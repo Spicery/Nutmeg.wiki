@@ -29,8 +29,19 @@ class PeekablePushable:
         self.stored.append(value)
         return value
 
+    def peekOrElse(self, orElse=None):
+        try:
+            return self.peek()
+        except StopIteration:
+            return orElse
+
+    def pop(self):
+        """A synonym for __next__()"""
+        return self.__next__()
+
     def __next__(self):
         if self.stored:
             return self.stored.pop()
         return next(self.source)
+
 ```
