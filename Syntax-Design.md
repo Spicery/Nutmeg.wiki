@@ -15,10 +15,10 @@
   - A newline implies termination when a semi-colon would be legal _and_ 
   - The next token cannot not be a continuation.
 
-## Outfix Syntax
+## About 'Outfix' Syntax
 
 The phrase 'outfix' syntax here is used to describe syntactic features that start and end with distinctive keywords. In the below example, `if` starts the expression and finishes with `endif`. Internal expressions and statements are not allowed to be adjacent but are always separated by reserved words. In this case the two parts are separated by the word `then`.
 ```
 if EXPRESSION then STATEMENTS endif
 ```
-
+Outfix syntax makes expressions easy to read, layout and provides syntactic redundancy that makes error checking and reporting easier. The main downside is that it is a bit extra typing.
