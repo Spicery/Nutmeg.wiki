@@ -1,4 +1,4 @@
-Here's a class that you can use to wrap any iterator so that you can peek ahead, push values back onto the stream and check for empty. It's a simple idea with a simple implementation that I've found very handy in the past. (Copied from my [old stackoverflow post](https://stackoverflow.com/questions/661603/how-do-i-know-if-a-generator-is-empty-from-the-start/51032721#51032721)).
+Here's a class that you can use to wrap any iterator so that you can peek ahead, push values back onto the stream and check for empty. It's a simple idea with a simple implementation that I've found very handy in the past. (Copied and slightly improved from my [old stackoverflow post](https://stackoverflow.com/questions/661603/how-do-i-know-if-a-generator-is-empty-from-the-start/51032721#51032721)).
 
 ```python
 class PeekablePushable:
