@@ -17,7 +17,7 @@
 
 ## Outfix Syntax
 
-The phrase 'outfix' syntax here is used to describe syntactic features that start and end with distinctive keywords. In the below example, `if` is a prefixer and `then` and `endif` are punctuation. 
+The phrase 'outfix' syntax here is used to describe syntactic features that start and end with distinctive keywords. In the below example, `if` starts the expression and finishes with `endif`. Internal expressions and statements are not allowed to be adjacent but are always separated by reserved words. In this case the two parts are separated by the word `then`.
 ```
 if EXPRESSION then STATEMENTS endif
 ```
