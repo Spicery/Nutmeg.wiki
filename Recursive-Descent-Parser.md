@@ -1,8 +1,26 @@
-## Recursive Descent Parsing (with Precedence)
+# Recursive Descent Parsing with Precedence
 
-The syntax is suitable for a style of parsing called recursive descent and some details are outlined here. The idea is that we drive the main expression parser from a table that maps syntax-words into mini-parsers. Each mini-parser is a function that consumes tokens from a (peekable) token-generator to return a code-tree at a given precedence level. The parser itself 
+The syntax is suitable for a style of parsing called recursive descent and this section outlines an implementation of an extensible parser are outlined here. The idea is to drive the parser from a table that maps tokens into specialised 'mini-parsers'.
 
-Here's the basic structure of a recursive descent parser that includes precedence:
+## Tokens
+
+For our purposes, tokens will fall into the following categories:
+
+  - literal constants e.g. `"foo"`, `123.7`
+  - identifiers e.g. `x`, `the_bad_play`, `Oboe`
+  - syntax-word e.g. `if`, `+`, `endfor`, `)`, `]`, `then`
+  - punctuation e.g. `)`, `]`, `endif`, `then`, `do`
+
+Syntax-words have mini-parsers associated with them. They come in two flavours, prefixers and postfixers. Normally these are completely distinct but there are a few tokens (e.g. `(`) that are both. 
+
+  - prefixers e.g. `if`, `[`, `let`, `(`
+  - postfixers e.g. `+`, `*`, `,`, `(`
+
+Prefix-words are allowed to start expressions and postfix-words allow expressions to be continued. The trick is to implement operator precedence. To do this we give postfix-words numerical precedences, which conventionally is in a fixed range (e.g. 0 to 100). These are used to determine binding. Higher precedences bind more tightly and, by convention, the precedence of general expressions is a fixed value (e.g. 10). For example, the `+` token might have a precedence of (say) 30 and `*` might have a precedence of (say) 60. This would mean that in the expression `a * b + c` the parser will group it the way we want as `(a * b) + c`.
+
+## Recursive Descent
+
+The idea is that we drive a main expression parser (`readExpression`) that uses the mini-parsers. Each mini-parser is a function that consumes tokens from a (peekable) token-generator to return a code-tree. Here's the basic structure of a recursive descent parser that includes precedence:
 
 ```python
 def readExpression( prec, source ):
@@ -18,8 +36,7 @@ def readExpression( prec, source ):
                 sofar = token.toCodeTree()
             while True:
                 token = source.peek()
-                if not token: break
-                if not token.isPostfixer(): break
+                if not token or not token.isPostfixer(): break
                 p = token.precedence()
                 if not p >= prec: break
                 source.pop()
