@@ -24,7 +24,7 @@ The idea is that we drive a main expression parser (`readExpression`) that uses 
 
 ```python
 def readExpression( prec, source ):
-    token = source.peek()
+    token = source.peekOrElse()
     if token:
         if token.isPostfixer():
             raise Exception( f'Unexpected token in bagging area: {token}' )
@@ -35,7 +35,7 @@ def readExpression( prec, source ):
             else:
                 sofar = token.toCodeTree()
             while True:
-                token = source.peek()
+                token = source.peekOrElse()
                 if not token or not token.isPostfixer(): break
                 p = token.precedence()
                 if not p >= prec: break
@@ -50,11 +50,12 @@ We can show this working on the expression `a * b + c * d` if we hard-code the t
 
 ```python
 class TokenSource:
+  """See Peekable-Pushable Generators for how to do this properly"""
 
   def __init__( self ):
     self.tokens = [ Token( t ) for t in 'a * b + c * d'.split() ]
 
-  def peek( self ):
+  def peekOrElse( self ):
     return self.tokens[0] if self.tokens else None
 
   def pop( self ):
