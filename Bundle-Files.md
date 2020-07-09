@@ -1,0 +1,17 @@
+The output of the compiler is a _bundle file_, which is Nutmeg's equivalent of an executable file. It contains all the assets for the Nutmeg runner to execute the compiled program and, optionally, to debug it.
+
+Under the hood a bundle-file is a SQLITE database. A key table is the BINDINGS table, which maps identifier names to their code-tree.
+
+# Tables 
+
+## Table Bindings
+
+IdName | Value
+-------|------
+Name of an identifier | Code-tree value (JSON)
+
+## Table EntryPoints
+
+IdName | LoadSequence
+-------|-------------
+Name of an identifier that may be used as an entry-point | List of identifiers to load (JSON Array<String>)
