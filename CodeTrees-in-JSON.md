@@ -18,17 +18,110 @@ when writing documents. However it is really a synonym for being a subtype.
  *	Constants may have auxilliary properties that tell us how to 
 	decode the "value" property e.g. "radix" or "format"
  * Examples 
-	- { "kind": "string", "value" : "hello, world!" }
-	- { "kind": "int", "radix": 10, "value": "727823" }
-	- { "kind": "date", "format": "YYYY-MM-DD", "value": "2020-06-04" }
+	- `{ "kind": "string", "value" : "hello, world!" }`
+	- `{ "kind": "int", "radix": 10, "value": "727823" }`
+	- `{ "kind": "date", "format": "YYYY-MM-DD", "value": "2020-06-04" }`
 
 ## Identifiers (IDs)
  *	Identifiers can be introduced (var), used for their value (get) or
 	may be assigned to (set). This is described by the "reftype" property.
  * 	Examples
-	 - { "kind" : "id", "name" : "x", "reftype" : "get|set|var" }
+	 - `{ "kind" : "id", "name" : "x", "reftype" : "get|set|var" }`
 
 ## Binding
  * 	Bindings perform a one-way pattern-matching. 
  *	Examples
-	 - { "kind" : "bind", "lhs" : PATTERN, "rhs" : EXPRESSION }
+	 - `{ "kind" : "bind", "lhs" : PATTERN, "rhs" : EXPRESSION }`
+
+## Let
+
+ * Let-expressions have an upper half that introduces bindings (typically) and then a lower half that has a series of statements.
+ * Statements are represented by an array e.g. [ {"kind":"binding", "lhs": {"kind":"id", "name":"x", "reftype": "var"}, "rhs": {"kind":"null"} } ]
+ * Examples
+   - `{ "kind": "let", "top": STATEMENTS, "bottom": STATEMENTS }`
+
+### Let - Extended Example
+
+```
+let x := 1;
+    y := 2
+in
+    x + y;   ### With optional terminating semi-colon
+endlet
+```
+
+```json
+{
+    "kind": "let",
+    "top": [
+        {
+            "kind": "binding",
+            "lhs": {
+                "kind": "id",
+                "name": "x",
+                "reftype": "var"
+            },
+            "rhs": {
+                "kind": "int",
+                "value": "1"
+            }
+        },
+        {
+            "kind": "binding",
+            "lhs": {
+                "kind": "id",
+                "name": "y",
+                "reftype": "var"
+            },
+            "rhs": {
+                "kind": "int",
+                "value": "2"
+            }
+        }
+    ],
+    "bottom": [
+        {
+            "kind": "syscall",
+            "name": "+",
+            "arguments": [
+                {
+                    "kind": "id",
+                    "name": "x",
+                    "reftype": "get"
+                },
+                {
+                    "kind": "id",
+                    "name": "y",
+                    "reftype": "get"
+                }
+            ]
+        }
+    ]
+}
+```
+
+## System Call (kind: syscall)
+
+* Used to represent calls to built-in functions
+* Examples
+  - `{"kind": "syscall", "name": "currentDirectory", "arguments: [] }`
+
+### System Call - Extended Example
+```json
+{
+    "kind": "syscall",
+    "name": "+",
+    "arguments": [
+        {
+            "kind": "id",
+            "name": "x",
+            "reftype": "get"
+        },
+        {
+            "kind": "id",
+            "name": "y",
+            "reftype": "get"
+        }
+    ]
+}
+```
