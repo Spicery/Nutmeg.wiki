@@ -33,6 +33,43 @@ when writing documents. However it is really a synonym for being a subtype.
  *	Examples
 	 - `{ "kind" : "bind", "lhs" : PATTERN, "rhs" : EXPRESSION }`
 
+## If
+
+* If-expressions are an array of TEST-ACTION pairs followed by a default ELSE action, where the actions are statements.
+* Statements are represented as an array of expressions - as there's no distinction between a single statement and an expression at the syntactic level.
+* Example
+  - `{ "kind":"if", "testactions": [ [ {"kind":"bool", "value":"true"}, {"kind":"string", "value":"yes"} ] ], "else": {"kind":"string", "value":"yes"} }`
+
+### if - Extended Example
+
+```
+if x then "yes" else "no" endif
+```
+
+```json
+{
+    "kind": "if",
+    "testactions": [
+        [
+            {
+                "kind": "id",
+                "name": "x",
+
+            },
+            {
+                "kind": "string",
+                "value": "yes",
+                "reftype": "get"
+            }
+        ]
+    ],
+    "else": {
+        "kind": "string",
+        "value": "yes"
+    }
+}
+```
+
 ## Let
 
  * Let-expressions have an upper half that introduces bindings (typically) and then a lower half that has a series of statements.
