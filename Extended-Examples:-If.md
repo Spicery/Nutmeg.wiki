@@ -1,9 +1,11 @@
 # Example 1
 
+**Nutmeg**:
 ```
 if x then "yes" else "no" endif
 ```
 
+**JSON**:
 ```json
 {
     "kind": "if",
