@@ -65,5 +65,5 @@ when writing documents. However it is really a synonym for being a subtype.
 * And the required property "body", which is the code that should be executed.
 * The compilation process will add two fields "nargs" (number of arguments) and "nlocals" (number of locals), which determine how many values are popped off the value stack and into the first slots of the call-frame and how big the call-frame is.
 * Examples
-  - See [Extended Example](https://github.com/Spicery/Nutmeg/wiki/Extended-Examples:-Function)
+  - See [Extended Example](https://github.com/Spicery/Nutmeg/wiki/Codetree-Examples:-Function)
 
