@@ -8,20 +8,24 @@ x + y
 **JSON**:
 ```json
 {
+    "comment": "x * y",
     "kind": "syscall",
-    "name": "+",
-    "arguments": [
-        {
-            "kind": "id",
-            "name": "x",
-            "reftype": "get"
-        },
-        {
-            "kind": "id",
-            "name": "y",
-            "reftype": "get"
-        }
-    ]
+    "name": "*",
+    "arguments": {
+        "kind": "seq",
+        "body": [
+            {
+                "kind": "id",
+                "name": "x",
+                "reftype": "get"
+            },
+            {
+                "kind": "id",
+                "name": "y",
+                "reftype": "get"
+            }
+        ]
+    }
 }
 ```
 
@@ -38,29 +42,35 @@ x * y + 1
     "comment": "x * y + 1",
     "kind": "syscall",
     "name": "+",
-    "arguments": [
-        {
-            "comment": "x * y",
-            "kind": "syscall",
-            "name": "+",
-            "arguments": [
-                {
-                    "kind": "id",
-                    "name": "x",
-                    "reftype": "get"
-                },
-                {
-                    "kind": "id",
-                    "name": "y",
-                    "reftype": "get"
+    "arguments": {
+        "kind": "seq",
+        "body": [
+            {
+                "comment": "x * y",
+                "kind": "syscall",
+                "name": "+",
+                "arguments": {
+                    "kind": "seq",
+                    "body": [
+                        {
+                            "kind": "id",
+                            "name": "x",
+                            "reftype": "get"
+                        },
+                        {
+                            "kind": "id",
+                            "name": "y",
+                            "reftype": "get"
+                        }
+                    ]
                 }
-            ]
-        },
-        {
-            "comment": "1",
-            "kind": "int",
-            "value": "1"
-        }
-    ]
+            },
+            {
+                "comment": "1",
+                "kind": "int",
+                "value": "1"
+            }
+        ]
+    }
 }
 ```
