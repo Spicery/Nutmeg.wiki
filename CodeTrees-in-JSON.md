@@ -47,66 +47,8 @@ when writing documents. However it is really a synonym for being a subtype.
  * Statements are represented by an array e.g. [ {"kind":"binding", "lhs": {"kind":"id", "name":"x", "reftype": "var"}, "rhs": {"kind":"null"} } ]
  * Examples
    - `{ "kind": "let", "top": STATEMENTS, "bottom": STATEMENTS }`
+   - See [Extended Example](https://github.com/Spicery/Nutmeg/wiki/Extended-Examples:-Let)
 
-### Let - Extended Example
-
-```
-let x := 1;
-    y := 2
-in
-    x + y;   ### With optional terminating semi-colon
-endlet
-```
-
-```json
-{
-    "kind": "let",
-    "top": [
-        {
-            "kind": "binding",
-            "lhs": {
-                "kind": "id",
-                "name": "x",
-                "reftype": "var"
-            },
-            "rhs": {
-                "kind": "int",
-                "value": "1"
-            }
-        },
-        {
-            "kind": "binding",
-            "lhs": {
-                "kind": "id",
-                "name": "y",
-                "reftype": "var"
-            },
-            "rhs": {
-                "kind": "int",
-                "value": "2"
-            }
-        }
-    ],
-    "bottom": [
-        {
-            "kind": "syscall",
-            "name": "+",
-            "arguments": [
-                {
-                    "kind": "id",
-                    "name": "x",
-                    "reftype": "get"
-                },
-                {
-                    "kind": "id",
-                    "name": "y",
-                    "reftype": "get"
-                }
-            ]
-        }
-    ]
-}
-```
 
 ## System Call (kind: syscall)
 
