@@ -12,6 +12,7 @@ endlet
 **JSON**:
 ```json
 {
+    "comment": "let x := 1; y := 2 in x + y endlet",
     "kind": "let",
     "top": [
         {
@@ -43,18 +44,21 @@ endlet
         {
             "kind": "syscall",
             "name": "+",
-            "arguments": [
-                {
-                    "kind": "id",
-                    "name": "x",
-                    "reftype": "get"
-                },
-                {
-                    "kind": "id",
-                    "name": "y",
-                    "reftype": "get"
-                }
-            ]
+            "arguments": {
+                "kind": "seq",
+                "body": [
+                    {
+                        "kind": "id",
+                        "name": "x",
+                        "reftype": "get"
+                    },
+                    {
+                        "kind": "id",
+                        "name": "y",
+                        "reftype": "get"
+                    }
+                ]
+            }
         }
     ]
 }
