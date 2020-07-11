@@ -40,35 +40,6 @@ when writing documents. However it is really a synonym for being a subtype.
 * Example
   - `{ "kind":"if", "testactions": [ [ {"kind":"bool", "value":"true"}, {"kind":"string", "value":"yes"} ] ], "else": {"kind":"string", "value":"yes"} }`
   - See [Extended Example](https://github.com/Spicery/Nutmeg/wiki/Extended-Examples:-If)
-### if - Extended Example
-
-```
-if x then "yes" else "no" endif
-```
-
-```json
-{
-    "kind": "if",
-    "testactions": [
-        [
-            {
-                "kind": "id",
-                "name": "x",
-
-            },
-            {
-                "kind": "string",
-                "value": "yes",
-                "reftype": "get"
-            }
-        ]
-    ],
-    "else": {
-        "kind": "string",
-        "value": "yes"
-    }
-}
-```
 
 ## Let
 
