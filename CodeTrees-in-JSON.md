@@ -162,3 +162,42 @@ endlet
     ]
 }
 ```
+
+## Function Objects
+
+* Used to represent (user-defined) functions and methods.
+* They have the required property of "parameters", which should be a list of patterns (ids).
+* And the required property "body", which is the code that should be executed.
+* The compilation process will add two fields "nargs" (number of arguments) and "nlocals" (number of locals), which determine how many values are popped off the value stack and into the first slots of the call-frame and how big the call-frame is.
+
+### Function Object - Extended Example
+
+```json
+{
+    "comment": "fn x: x + 1 end",
+    "kind": "function",
+    "parameters": [
+        {
+            "kind": "id",
+            "name": "x",
+            "reftype": "var"
+        }
+    ],
+    "body": {
+        "kind": "syscall",
+        "name": "+",
+        "arguments": [
+            {
+                "kind": "id",
+                "name": "x",
+                "reftype": "get"
+            },
+            {
+                "kind": "int",
+                "value": "1"
+            }
+        ]
+    }
+}
+```
+
