@@ -1,0 +1,37 @@
+# Example 1
+
+**Nutmeg**:
+```
+fn x =>> x + 1 end
+```
+
+
+**JSON**:
+```json
+{
+    "comment": "fn x: x + 1 end",
+    "kind": "function",
+    "parameters": [
+        {
+            "kind": "id",
+            "name": "x",
+            "reftype": "var"
+        }
+    ],
+    "body": {
+        "kind": "syscall",
+        "name": "+",
+        "arguments": [
+            {
+                "kind": "id",
+                "name": "x",
+                "reftype": "get"
+            },
+            {
+                "kind": "int",
+                "value": "1"
+            }
+        ]
+    }
+}
+```
