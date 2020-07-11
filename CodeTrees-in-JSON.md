@@ -39,7 +39,7 @@ when writing documents. However it is really a synonym for being a subtype.
 * Statements are represented as an array of expressions - as there's no distinction between a single statement and an expression at the syntactic level.
 * Example
   - `{ "kind":"if", "testactions": [ [ {"kind":"bool", "value":"true"}, {"kind":"string", "value":"yes"} ] ], "else": {"kind":"string", "value":"yes"} }`
-  - See [Extended Example](https://github.com/Spicery/Nutmeg/wiki/Extended-Examples:-If)
+  - See [Extended Example](https://github.com/Spicery/Nutmeg/wiki/Codetree-Examples:-If)
 
 ## Let
 
@@ -47,7 +47,7 @@ when writing documents. However it is really a synonym for being a subtype.
  * Statements are represented by an array e.g. [ {"kind":"binding", "lhs": {"kind":"id", "name":"x", "reftype": "var"}, "rhs": {"kind":"null"} } ]
  * Examples
    - `{ "kind": "let", "top": STATEMENTS, "bottom": STATEMENTS }`
-   - See [Extended Example](https://github.com/Spicery/Nutmeg/wiki/Extended-Examples:-Let)
+   - See [Extended Example](https://github.com/Spicery/Nutmeg/wiki/Codetree-Examples:-Let)
 
 
 ## System Call (kind: syscall)
@@ -55,7 +55,7 @@ when writing documents. However it is really a synonym for being a subtype.
 * Used to represent calls to built-in functions
 * Examples
   - `{"kind": "syscall", "name": "currentDirectory", "arguments: [] }`
-  - See [Extended Example](https://github.com/Spicery/Nutmeg/wiki/Extended-Examples:-Syscall)
+  - See [Extended Example](https://github.com/Spicery/Nutmeg/wiki/Codetree-Examples:-Syscall)
 
 
 ## Function Objects
