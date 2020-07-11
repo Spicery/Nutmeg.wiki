@@ -11,27 +11,28 @@ fn x =>> x + 1 end
 {
     "comment": "fn x: x + 1 end",
     "kind": "function",
-    "parameters": [
-        {
-            "kind": "id",
-            "name": "x",
-            "reftype": "var"
-        }
-    ],
+    "parameters": {
+        "kind": "id",
+        "name": "x",
+        "reftype": "var"
+    },
     "body": {
         "kind": "syscall",
         "name": "+",
-        "arguments": [
-            {
-                "kind": "id",
-                "name": "x",
-                "reftype": "get"
-            },
-            {
-                "kind": "int",
-                "value": "1"
-            }
-        ]
+        "arguments": {
+            "kind": "seq",
+            "body": [
+                {
+                    "kind": "id",
+                    "name": "x",
+                    "reftype": "get"
+                },
+                {
+                    "kind": "int",
+                    "value": "1"
+                }
+            ]
+        }
     }
 }
 ```
