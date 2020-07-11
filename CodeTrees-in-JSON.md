@@ -28,6 +28,17 @@ when writing documents. However it is really a synonym for being a subtype.
  * 	Examples
 	 - `{ "kind" : "id", "name" : "x", "reftype" : "get|set|var" }`
 
+## Sequences (seq)
+
+* Sequences correspond to sequential statements or patterns.
+* They appear pervasively in the codetree!
+* Their `kind` property is `seq`.
+* The sequence of expressions is put in an array valued property `body`.
+* Examples
+  - `{ "kind": "seq", "body": [ { "kind": "int", "value": "1" }, { "kind": "int", "value": "2" } }`
+  - `{ "kind": "seq", "body": [] }` - the empty sequence
+
+
 ## Binding
  * 	Bindings perform a one-way pattern-matching. 
  *	Examples
