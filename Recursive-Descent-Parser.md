@@ -80,7 +80,7 @@ class Token:
       return dict( id=self._token )
 
     def runPrefixMiniParser( self, src ):
-      """None needed in this demo"
+      """None needed in this demo"""
       raise Exception('Not implemented yet')
 
     def runPostfixMiniParser( self, prec, sofar, src ):
