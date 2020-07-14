@@ -25,7 +25,7 @@ if x then "yes" else "no" endif
     ],
     "else": {
         "kind": "string",
-        "value": "yes"
+        "value": "no"
     }
 }
 ```
