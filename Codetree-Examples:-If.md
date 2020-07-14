@@ -13,8 +13,7 @@ if x then "yes" else "no" endif
         [
             {
                 "kind": "id",
-                "name": "x",
-
+                "name": "x"
             },
             {
                 "kind": "string",
