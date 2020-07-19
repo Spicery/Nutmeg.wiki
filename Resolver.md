@@ -4,8 +4,10 @@ The resolver has the job of annotating references to identifiers with critical i
 {
     "kind": "id",
     "name": "myexampleid",
-    "reftype": "get"        // or var or set.
+    "reftype": "get"
 }
 ```
+
+The resolver will add extra fields to this to describe the scope, the protection level and whether this is the last reference.
 
 ## Scope
