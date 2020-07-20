@@ -12,4 +12,41 @@ The resolver will add extra fields to this to describe the scope, the protection
 
 ## Scope
 
-TO BE COMPLETED
+Scope is one of "local", "captured" or "global". Global scope refers to top level bindings, local scope refers to local-variables that are only referenced by the function/method that declares them. Captured is the interesting case, and refers to local-variables that are also referenced within inner functions. For example, here's the classic `K` combinator:
+
+```
+def K( x ): 
+    fn y =>> x endfn
+enddef
+```
+
+* `K` has global scope
+* `x` has captured scope
+* `y` has local scope
+
+We might expect this to generate annotations like:
+
+```json
+{
+    "kind": "binding",
+    "lhs": { "kind": "id", "name": "K", "reftype": "var", "scope": "global" },
+    "rhs": {
+        "kind": "function",
+        "parameters": { "kind": "id", "name": "x", "reftype": "var", "scope": "captured" },
+        "body": {
+            "kind": "function",
+            "parameters": { "kind": "id", "name": "y", "reftype": "var", "scope": "local" },
+            "body": { "kind": "id", "name": "x", "reftype": "get", "scope": "captured" }
+        }
+    }
+}
+```
+
+N.B. Captured variables are eliminated entirely by the simplifier via a process analogous to lambda-lifting.
+
+## Protection Level
+
+The resolver propagates any protection that variables enjoy. For example, variables are, by default, "readonly" which means they are protected from assignment. The resolver will annotate every occurrence of a readonly variable (say) `foo` with the property `"protection": ["readonly"]` - and incidentally raise an error during compilation if there is an attempt to assign to it. If a variable is declared as 'const' then it would have the property `"protection": ["readonly", "immutable"]`
+
+
+
