@@ -8,7 +8,7 @@ The resolver has the job of annotating references to identifiers with critical i
 }
 ```
 
-The resolver will add extra fields to this to describe the scope, the protection level and whether this is the last reference. These are described in more detail below.
+The resolver will add extra fields to this to describe the scope, the protection level and whether they are referenced or assigned. These are described in more detail below.
 
 ## Scope
 
@@ -46,7 +46,9 @@ N.B. Captured variables are eliminated entirely by the simplifier via a process 
 
 ## Protection Level
 
-The resolver propagates any protection that variables enjoy. For example, variables are, by default, "readonly" which means they are protected from assignment. The resolver will annotate every occurrence of a readonly variable (say) `foo` with the property `"protection": ["readonly"]` - and incidentally raise an error during compilation if there is an attempt to assign to it. If a variable is declared as 'const' then it would have the property `"protection": ["readonly", "immutable"]`
+The resolver propagates any protection that variables enjoy. For example, variables are, by default, "readonly" which means they are protected from assignment. The resolver will annotate every occurrence of a readonly variable (say) `foo` with the property `"protection": ["readonly"]` - and incidentally raise an error during compilation if there is an attempt to assign to it. If a variable is declared as 'const' then it would have the property `"protection": ["readonly", "immutable"]`.
+
+Note that variables that are potentially assignable but never actually assigned are also automatically marked as "readonly". 
 
 In our example of the combinator "K", this would lead to the following additional declarations.
 
@@ -60,6 +62,33 @@ In our example of the combinator "K", this would lead to the following additiona
         "body": {
             "kind": "function",
             "parameters": { "kind": "id", "name": "y", "reftype": "var", "scope": "local", "protection": ["readonly"] },
+            "body": { "kind": "id", "name": "x", "reftype": "get", "scope": "captured", "protection": ["readonly"] }
+        }
+    }
+}
+```
+
+## Unused and Unassigned
+
+It also marks variables that have no references as `"discard": true`. Note that variables that have no references will generate warning messages unless their name starts with an underbar (e.g. `_notUsed`). Variables whose name starts with an underbar will generate a warning if they are even used. So our definition of `K` should be written like this:
+
+
+```
+def K( x ): 
+    fn _ =>> x endfn
+enddef
+```
+
+```json
+{
+    "kind": "binding",
+    "lhs": { "kind": "id", "name": "K", "reftype": "var", "scope": "global", "protection": ["readonly", "immutable"] },
+    "rhs": {
+        "kind": "function",
+        "parameters": { "kind": "id", "name": "x", "reftype": "var", "scope": "captured", "protection": ["readonly"] },
+        "body": {
+            "kind": "function",
+            "parameters": { "kind": "id", "name": "_", "reftype": "var", "scope": "local", "protection": ["readonly"], "discard": true },
             "body": { "kind": "id", "name": "x", "reftype": "get", "scope": "captured", "protection": ["readonly"] }
         }
     }
