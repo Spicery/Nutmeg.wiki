@@ -10,4 +10,4 @@ The nutmeg compiler is implemented as a series of components. Most of these are 
 
 ## Bundle File Editors
 
-* Dependency Tracer - Operates directly on the bundle-file to calculate the order in which to load code. It will be a list of identifiers for each entry-point, where an entry point is function that's been annotated as an entry-point.
+* **Dependency Tracer** - Operates directly on the bundle-file to calculate the order in which to load code. It will be a list of identifiers for each entry-point, where an entry point is function that's been annotated as an entry-point.
