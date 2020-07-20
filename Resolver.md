@@ -48,5 +48,21 @@ N.B. Captured variables are eliminated entirely by the simplifier via a process 
 
 The resolver propagates any protection that variables enjoy. For example, variables are, by default, "readonly" which means they are protected from assignment. The resolver will annotate every occurrence of a readonly variable (say) `foo` with the property `"protection": ["readonly"]` - and incidentally raise an error during compilation if there is an attempt to assign to it. If a variable is declared as 'const' then it would have the property `"protection": ["readonly", "immutable"]`
 
+In our example of the combinator "K", this would lead to the following additional declarations.
 
+```json
+{
+    "kind": "binding",
+    "lhs": { "kind": "id", "name": "K", "reftype": "var", "scope": "global", "protection": ["readonly", "immutable"] },
+    "rhs": {
+        "kind": "function",
+        "parameters": { "kind": "id", "name": "x", "reftype": "var", "scope": "captured", "protection": ["readonly"] },
+        "body": {
+            "kind": "function",
+            "parameters": { "kind": "id", "name": "y", "reftype": "var", "scope": "local", "protection": ["readonly"] },
+            "body": { "kind": "id", "name": "x", "reftype": "get", "scope": "captured", "protection": ["readonly"] }
+        }
+    }
+}
+```
 
