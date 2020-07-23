@@ -1,6 +1,8 @@
 ## Syntax
 
-Identifiers in Nutmeg are like those in the majority of other programming languages. They start with optional underscores, a letter and continue with letters, underscores or digits. Like other modern languages they can draw from the huge range of letters made available in Unicode - as the default character encoding for Nutmeg source code is UTF-8 (no byte-order mark).
+Identifiers in Nutmeg are like those in the majority of other programming languages. They start with optional underscores, a letter and continue with letters, underscores or digits. Like other modern languages they can draw from the huge range of letters made available in Unicode - as the default character encoding for Nutmeg source code is UTF-8 (no byte-order mark). 
+
+Note: In future expansions of Nutmeg (should the language be popular enough to merit them!) identifiers will be allowed to be completely arbitrary strings.
 
 ## Discards
 
