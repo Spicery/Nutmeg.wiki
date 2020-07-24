@@ -1,6 +1,6 @@
 ## Literal (Short) Strings
 
-Literal strings in Nutmeg can be single-quoted or double-quoted, following the convention established by language such as Python and JavaScript. This redundant syntax is somewhat wasteful but does make strings that involve quotes easier to read. Literal strings correspond to immutable objects at runtime. Strings can be arbitrarily long but occupy a single line (no unescaped newlines or returns).
+Literal strings in Nutmeg can be single-quoted or double-quoted, following the convention established by languages such as Python and JavaScript. Although this redundant syntax is somewhat wasteful, it does make strings that involve quotes easier to read. Literal strings correspond to immutable objects at runtime. Strings can be arbitrarily long but occupy a single line (no unescaped newlines or returns). 
 
 The backslash (`/`) character is used to escape characters that would otherwise be awkward to write. Nutmeg includes four escaping conventions: single character escapes, Unicode escapes, [HTML character entity](https://en.wikipedia.org/wiki/List_of_XML_and_HTML_character_entity_references) escapes, and [HTML numerical character](https://en.wikipedia.org/wiki/Numeric_character_reference) escapes.
 
@@ -56,8 +56,11 @@ poem :=
     """
 ```
 
+## Stylistic Guidelines
 
+The choice of single or double quotes is often arbitrary but, in the interests of stylistic consistency, we recommend consistently preferring one choice rather than another if there is no other consideration. For what it is worth, we prefer single-quotes over double-quotes as we think they make the page less cluttered but you are free to ignore this. Any stylesheet that enforces a stylistic preference is contrary to the spirit of Nutmeg.
 
+In particular you are free to invent stylistic guidelines e.g. double-quotes for text that users might see on the web page and single-quotes for text that only appears in a printed PDF. 
 
 ## Semantics
 TO BE CONTINUED
