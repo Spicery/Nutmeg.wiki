@@ -8,24 +8,56 @@ The backslash (`/`) character is used to escape characters that would otherwise 
 
 Nutmeg supports the following single character escapes, which will be familiar from languages like C, JavaScript, C# etc
 
-TO BE CONTINUED
-
+* `\\`, `\"` and `\'` the basic escapes for backslash, double-quote and single-quote marks
+* `\n`, newline
+* `\r`, carriage return
+* `\s`, space
+* `\t`, tab
+* `\v`, vertical tab
+* `\uXXXX` where Xs stand for a hex-digits (regex `[0-9A-F]`), unicode codepoint
 
 ### HTML Character Entity Reference Escapes
-TO BE CONTINUED
+
+Nutmeg allows the [standard HTML character entity references](https://en.wikipedia.org/wiki/List_of_XML_and_HTML_character_entity_references). These start with the escape sequence `\&`, followed by a character entity ref such as 'copy' or 'diamond', and is closed by a semi-colon (`;`). Examples:
+
+* `\&copy;`, the copyright symbol &copy;.
+* `\&spadesuit;`, the spade symbol familiar from playing cards &spadesuit;.
 
 ### HTML Numerical Character Reference Escapes
-TO BE CONTINUED
 
-## Raw Strings
-TO BE CONTINUED
+Similarly Nutmeg also supports the HTML numerical character references. These begin `\&#` and are terminated with `;`.
+
+* `\&#x2605;`, the star symbol &#x2605;
+* `\&#8594;`, the right arrow &#8594;
+
+## Raw Strings [Planned feature]
+
+It is occasionally necessary to write strings that contain one or more backslashes and having to escape them can rapidly become tedious and unreadable. Raw strings have no escape mechanism, they are simply terminated at the next matching quote-mark. They are strings introduced by a backslashed quote mark.
+
+* `\"This is a raw string in which backslashes have no special meaning."`
+
+## Long Strings [Planned feature]
+
+Long-strings are used to include a string that consists of several of lines. They are loosely modelled after the Java long-string proposal and are indentation sensitive. 
+
+* Long strings are started and finished by triple-quotes (either single-or-double) that occupy a line on its own. 
+* The indentation of the opening triple and the closing triple must match. 
+* The lines between the opening and closing marks must start with the same indentation as the opening/closing marks. This indentation is removed from the front of the lines.
+* Trailing spaces must be escaped or will be automatically trimmed.
+
+```
+### The lines of this poem will not start with whitespace.
+poem :=
+    """
+    Mary had a little lamb
+    It's fleece was white as snow
+    And everywhere that Mary went
+    That lamb was sure to go
+    """
+```
 
 
 
-## Long Strings
-
-Literal Long-Strings are a planned feature for a future release. 
-TO BE CONTINUED
 
 ## Semantics
 TO BE CONTINUED
