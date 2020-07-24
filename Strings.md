@@ -58,7 +58,7 @@ poem :=
 
 ## Stylistic Guidelines
 
-The choice of single or double quotes is often arbitrary but, in the interests of stylistic consistency, we recommend consistently preferring one choice rather than another if there is no other consideration. For what it is worth, we prefer single-quotes over double-quotes as we think they make the page less cluttered but you are free to ignore this. Any stylesheet that enforces a stylistic preference is contrary to the spirit of Nutmeg.
+The choice of single or double quotes is often arbitrary but, in the interests of stylistic consistency, we recommend consistently preferring one choice rather than another if there is no other consideration. For what it is worth, we prefer single-quotes over double-quotes as we think they make the page less cluttered but you are free to ignore this. Any stylesheet or guideline that enforces a stylistic preference is contrary to [the spirit of Nutmeg](The-Spirit-of-Nutmeg).
 
 In particular you are free to invent stylistic guidelines e.g. double-quotes for text that users might see on the web page and single-quotes for text that only appears in a printed PDF. 
 
