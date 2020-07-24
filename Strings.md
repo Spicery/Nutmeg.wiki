@@ -58,12 +58,19 @@ poem :=
 
 ## Stylistic Guidelines
 
-The choice of single or double quotes is often arbitrary but, in the interests of stylistic consistency, we recommend consistently preferring one choice rather than another if there is no other consideration. For what it is worth, we prefer single-quotes over double-quotes as we think they make the page less cluttered but you are free to ignore this. Any stylesheet or guideline that enforces a stylistic preference is contrary to [the spirit of Nutmeg](The-Spirit-of-Nutmeg).
+The choice of single or double quotes is often arbitrary and that can make code look a bit messy. So, in the interests of stylistic consistency, we recommend that projects consistently prefer one choice rather when all things are equal. And, for what it is worth, we prefer single-quotes over double-quotes as we think they make the page less cluttered - but you are free to ignore this. We do not endorse any stylesheet or guideline that cramps your style as that would infringe [the spirit of Nutmeg](The-Spirit-of-Nutmeg).
 
-In particular you are free to invent stylistic guidelines e.g. double-quotes for text that users might see on the web page and single-quotes for text that only appears in a printed PDF. 
+In particular you are entirely free to invent your own stylistic guidelines e.g. double-quotes for text that users might see on the web page and single-quotes for text that only appears in a printed PDF. 
 
 ## Semantics
-TO BE CONTINUED
+
+Strings can be thought of as [vectors](Vectors) (1D-arrays) of [characters](Characters). Like all built in types, they come in different favours of mutability: mutable strings, locked strings and immutable strings. 
+
+* Immutable strings are vectors of immutable characters, which means they can't change at all.
+* Locked strings are vectors of mutable characters, which means you can't add or remove members but you can change their content.
+* Mutable strings are mutable, lockable vectors of characters, which means you can add or remove members - at least until they are locked.
+
+Literal strings, like all literals in Nutmeg, are immutable. Not only are they immutable but equal literal strings may (or may not) be the same object. 
 
 ## See Also
 
