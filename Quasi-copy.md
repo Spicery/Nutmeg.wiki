@@ -1,6 +1,8 @@
 ## Summary
 
-Quasi-copying returns an equal version of an object that has no mutable store. Deep copying will return recursively immutable values. Shallow copying will perma-locked values, which may opportunistically also be recursively immutable.
+Quasi-copying returns an equal version of an object that has no mutable store. Deep quasi-copying will return recursively immutable values. Shallow copying will perma-locked values, which may opportunistically also be recursively immutable. 
+
+Nutmeg's copying routines have a variety of copying policies, which can be specified by the optional parameter `policy`. Quasi-copying (#Snapshot) is the default.
 
 ```
 y := deepCopy( x )      ### y is recursively immutable. The default policy used is #Snapshot.
