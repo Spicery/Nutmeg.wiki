@@ -1,1 +1,1 @@
-Welcome to the Nutmeg wiki!
+Welcome to the Nutmeg dev wiki. This wiki is concerned with the implementation of Nutmeg and its documentation & information. However, this is where information about the Nutmeg language tends to start before migrating into the [Nutmeg in a Nutshell](https://spicery.github.io/Nutmeg/Nutmeg) guide.
