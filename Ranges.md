@@ -23,4 +23,4 @@ Examples:
 
 ## Additional Remarks
 
-* The ranges operators '...' and '..<' are borrowed from the Swift programming language.
+* The range operators '...' and '..<' are borrowed from the Swift programming language.
