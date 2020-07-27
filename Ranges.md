@@ -14,7 +14,7 @@ Half-open ranges are very similar to closed-ranges except that they exclude the 
 
 ## Combined with List Syntax
 
-Ranges enclosed inside list brackets are guaranteed to be optimised into RangeLists, which are lists whose contents are procedurally calculated rather than explicitly managed. This guarantee is made so that we do not need a separate syntax for literal range-lists.
+Ranges enclosed inside list brackets are guaranteed to be optimised into [RangeLists](RangeLists), which are lists whose contents are procedurally calculated rather than explicitly managed. This guarantee is made so that we do not need a separate syntax for literal range-lists.
 
 Examples:
 
