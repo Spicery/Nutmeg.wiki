@@ -7,6 +7,14 @@ Infix operators in Nutmeg are ordered by precedence, higher precedences binding 
 | C    | ABC      | Comparison operator                    |
 | R    | A        | Range operator                         |
 
+|Band  | A | B | C | R |
+|:-----|:--|:--|:--|:--|
+|A     | x |   | x | x |
+|B     |   | x | x |   |
+|C     | x | x | x |   |
+|R     | x |   |   |   | 
+
+
 
 | Operator   | Precedence | Band | Description             |
 | :--------- | :--------- | :--- | :---------------------- |
