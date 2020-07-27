@@ -17,7 +17,7 @@ Infix operators in Nutmeg are ordered by precedence, higher precedences binding 
 | x // y     | 200        | A    | Integer division c.f. `x.div(y)` |
 | x ^ y      | 300        | A    | x to the power of y c.f. `x.exp(y)` |  
 
-## bands
+## Bands
 
 In addition, operators are grouped into bands and may only be compared if their bands overlap. If the bands do not overlap then the parser will require parentheses to force disambiguation. 
 
