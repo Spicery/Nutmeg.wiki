@@ -28,4 +28,4 @@ Infix operators in Nutmeg are ordered by precedence, higher precedences binding 
 ## Notes
 
 * Unlike many programming languages `not` is not a prefix operator but a built-in function.
-* Bands syntactically enforce rules that would emerge from type analysis. When Nutmeg has type checking, the parser is excused from flagging these precedence violations.
+* Bands syntactically enforce rules that would emerge from type analysis. When Nutmeg has type checking, the parser is excused from flagging precedence violations that would be caught by the type checker.
