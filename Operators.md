@@ -2,7 +2,7 @@ Infix operators in Nutmeg are ordered by precedence, higher precedences binding 
 
 | Band | Overlaps | Description                            |
 | :--- | :------- | :--------------------------------------|
-| A    | AC       | Arithmetic operator                    |
+| A    | ACR      | Arithmetic operator                    |
 | B    | BC       | Boolean operator                       |
 | C    | ABC      | Comparison operator                    |
 | R    | A        | Range operator                         |
