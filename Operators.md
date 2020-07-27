@@ -1,4 +1,4 @@
-Infix operators in Nutmeg are ordered by precedence, higher precedences binding tighter than lower values. The lowest precedence is 0. However, precedences are banded and may only be compared if their bands overlap. If the bands do not overlap then the parser will require parentheses to force disambiguation.
+Infix operators in Nutmeg are ordered by precedence, higher precedences binding tighter than lower values. The lowest precedence is 0. However, precedences are banded and may only be compared if their bands overlap. If the bands do not overlap then the parser will require parentheses to force disambiguation. 
 
 | Band | Overlaps | Description                            |
 | :--- | :------- | :--------------------------------------|
@@ -25,4 +25,7 @@ Infix operators in Nutmeg are ordered by precedence, higher precedences binding 
 | x // y     | 200        | A    | Integer division c.f. `x.div(y)` |
 | x ^ y      | 300        | A    | x to the power of y c.f. `x.exp(y)` |  
 
-N.B. Unlike many programming languages `not` is not a prefix operator but a built-in function.
+## Notes
+
+* Unlike many programming languages `not` is not a prefix operator but a built-in function.
+* Bands syntactically enforce rules that would emerge from type analysis. When Nutmeg has type checking, the parser is excused from flagging these precedence violations.
