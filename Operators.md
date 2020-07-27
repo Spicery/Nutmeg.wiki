@@ -40,4 +40,4 @@ Another way of visualising the 'overlaps' relatinonship is shown below as a matr
 ## Notes
 
 * Unlike many programming languages `not` is not a prefix operator but a built-in function.
-* Bands syntactically enforce rules that would emerge from type analysis. When Nutmeg has type checking, the parser is excused from flagging precedence violations that would be caught by the type checker.
+* Bands syntactically enforce some rules that would emerge from type analysis. When Nutmeg has type checking, the parser is excused from flagging precedence violations that would be caught by the type checker.
