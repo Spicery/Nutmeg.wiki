@@ -15,6 +15,7 @@
 **Built-in Libraries and Functions**
 
 * [Operators](Operators)
+* [Ranges](Ranges)
 * [System Functions](System-Functions)
 
 **Implementation Features**
@@ -24,6 +25,7 @@
 * [Code-Trees](CodeTrees-in-JSON)
 * [Components of the Compiler](Components-of-the-Compiler)
 * [Peekable Pushable Generators](Peekable-Pushable-Generators)
+* [Recursive Descent Parser](Recursive-Descent-Parser)
 * [Resolver](Resolver)
 
 **Process**
