@@ -4,16 +4,23 @@
 - [Bindings](Bindings)
 - [Comments](Comments)
 - [Copy by Snapshot](Copy-by-Snapshot)
+- [Declarations](Declarations)
 - [Identifiers](Identifiers)
 
 **Built-in Libraries and Functions**
 
-* Operators
+* [Operators](Operators)
+* [System Functions](System-Functions)
 
 **Implementation Features**
 
-* Autoconversion
-* Bundle Files
-* Code-Trees
-* Components of the Compiler
-* Resolver
+* [Autoconversion](Autoconversion)
+* [Bundle Files](Bundle-Files)
+* [Code-Trees](CodeTrees in JSON)
+* [Components of the Compiler](Components-of-the-Compiler)
+* [Resolver](Resolver)
+
+**Process**
+
+- [Declaration of Done](Declaration-of-Done)
+- [Declaration of Ready](Declaration-of-Ready)
