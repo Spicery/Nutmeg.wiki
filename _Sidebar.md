@@ -1,5 +1,9 @@
-# Language Features
+*Language Features*
 
-# Implementation Features
+*Built-in Libraries and Functions*
+
+* Operators
+
+*Implementation Features*
 
 * Resolver
