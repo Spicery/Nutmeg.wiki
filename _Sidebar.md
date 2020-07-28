@@ -1,3 +1,7 @@
+**Design Principles**
+
+- [Syntax Design](Syntax-Design)
+
 **Language Features**
 
 - [Assignments](Assignments)
@@ -6,6 +10,7 @@
 - [Copy by Snapshot](Copy-by-Snapshot)
 - [Declarations](Declarations)
 - [Identifiers](Identifiers)
+- [Strings](Strings)
 
 **Built-in Libraries and Functions**
 
