@@ -7,6 +7,7 @@ The nutmeg compiler is implemented as a series of components. Most of these are 
 * **Simplifier** - A filter that consumes the resolved tree and transforms it with critical simplifications needed for the run-time. These will include transforming captured-locals into closures and destructuring pattern-matching.
 * **Optimiser** - A filter that consumes the simplified tree and _locally_ transforms it with the intention of adding performance enhancements. The simplifier and optimiser are quite likely to be merged into a single simplifier/optimizer.
 * **Code generator** - A filter that consumes the optimized tree and transforms it into the version to be directly consumed by the runtime-engine. It calculates how many slots are needed for each function and allocates variables to slots.
+* **Bundler** - A filter that adds or extracts code-trees from the bundle-file.
 
 ## Bundle File Editors
 
