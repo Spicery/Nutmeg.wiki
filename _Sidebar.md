@@ -31,5 +31,5 @@
 **Process**
 
 - [Contributing](Contributing)
-- [Declaration of Done](Declaration-of-Done)
-- [Declaration of Ready](Declaration-of-Ready)
+- [Definition of Done](Definition-of-Done)
+- [Definition of Ready](Definition-of-Ready)
