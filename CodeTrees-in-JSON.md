@@ -49,7 +49,7 @@ when writing documents. However it is really a synonym for being a subtype.
 * If-expressions are TEST, THEN, ELSE statements
 * Statements are represented as an array of expressions - as there's no distinction between a single statement and an expression at the syntactic level.
 * Example
-  - `{ "kind":"if", "iftest": {"kind":"bool", "value":"true"}, "ifso": {"kind":"string", "value":"yes"}, "ifnot": {"kind":"string", "value":"yes"} }`
+  - `{ "kind":"if", "test": {"kind":"bool", "value":"true"}, "then": {"kind":"string", "value":"yes"}, "else": {"kind":"string", "value":"yes"} }`
   - See [Extended Example](https://github.com/Spicery/Nutmeg/wiki/Codetree-Examples:-If)
 
 ## Let
