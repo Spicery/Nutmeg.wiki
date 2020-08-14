@@ -9,16 +9,16 @@ if x then "yes" else "no" endif
 ```json
 {
     "kind": "if",
-    "iftest": {
+    "test": {
         "kind": "id",
         "name": "x"
     },
-    "ifso":{
+    "then":{
         "kind": "string",
         "value": "yes",
         "reftype": "get"
     },
-    "ifnot": {
+    "else": {
         "kind": "string",
         "value": "no"
     }
