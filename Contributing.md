@@ -6,21 +6,25 @@ If you are a member of the [CodeHub Bristol meet-up](https://www.meetup.com/Code
 
 ## Pre-requisites
 
-* .NET Cor* e v???+
-* Python 3.???+
-* SQLite 3.???+
+* .NET Core 3.1+
+* Python 3.7+, earlier versions are likely to work
+* SQLite 3.19+, earlier versions are likely to work
 
 ## Locally
 
-Currently, the builds yield only Python and .NET Core programmes. Builds for self-contained binaries are TBD.
+Currently, the builds yield only Python and .NET Core programmes. Builds for self-contained binaries are TBD but are expected.
 
-To run tests on compile-time tools, ???
+To run tests on compile-time tools:
+ - All compile tools are written in Python, with tests written in pytest
+ - Inside the PyCharm IDE, use `Preferences > Tools > Python Integrated Tools` and set the unit test runner to pytest. 
 
-To run tests on the NutmegRunner, ???
+To run tests on the NutmegRunner: 
+ - We are using xunit as the unit test framework.
+ - Currently we run the unit tests inside the Visual Studio IDE by running `Run > Run Unit Tests`. 
 
 ## Pipeline
 
-TBD
+TBD 
 
 # Locations
 
@@ -36,7 +40,7 @@ Tests are structured as follows ...
 
 # Development workflow
 
-Based on the notes in the [Pinboard](https://github.com/Spicery/Nutmeg/projects/1), stories are prepared as [issues](https://github.com/Spicery/Nutmeg/issues). They are tracked in the [Kanban](https://github.com/Spicery/Nutmeg/projects/2). A story should not be developed until the issue meets the [Definition of Ready](Definition of Ready).
+Based on the notes in the [Pinboard](https://github.com/Spicery/Nutmeg/projects/1), stories are prepared as [issues](https://github.com/Spicery/Nutmeg/issues). They are tracked in the [Kanban](https://github.com/Spicery/Nutmeg/projects/2). Work on a story can start when it meets the [Definition of Ready](Definition of Ready).
 
 To implement a story, create a feature branch off `integration` for each story. Once the work meets the [Definition of Done](Definition of Done), rebase the feature branch from `integration` and create a pull request to merge it.
 
