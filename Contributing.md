@@ -42,7 +42,7 @@ Tests are structured as follows ...
 
 Based on the notes in the [Pinboard](https://github.com/Spicery/Nutmeg/projects/1), stories are prepared as [issues](https://github.com/Spicery/Nutmeg/issues). They are tracked in the [Kanban](https://github.com/Spicery/Nutmeg/projects/2). Work on a story can start when it meets the [Definition of Ready](Definition-of-Ready).
 
-To implement a story, create a feature branch off `integration` for each story. Once the work meets the [Definition of Done](Definition of Done), rebase the feature branch from `integration` and create a pull request to merge it.
+To implement a story, create a feature branch off `integration` for each story. Once the work meets the [Definition of Done](Definition-of-Done), rebase the feature branch from `integration` and create a pull request to merge it.
 
 Branch naming convention for stories: `v{version}/{issueNumber}_{descriptiveTitle}`, where the version number is the version we are working towards.
 
