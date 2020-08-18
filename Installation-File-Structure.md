@@ -8,5 +8,7 @@ Nutmeg installs to 2 locations:
 
 # Detailed structure
 
-* $NUTMEG_HOME/libexec/nutmeg/compiler - contains the published Python 'nutmeg' application.
-* $NUTMEG_HOME/libexec/nutmeg/runner - contains the published C# runtime engine, which is what `nutmeg run` invokes.
+* $EXEC_DIR/nutmeg - is a link to the nutmeg executable.
+* $EXEC_DIR/nutmegc - is a tiny bash-script that invokes `nutmeg compile` and passes all the arguments across. In the fullness of time this might become a small native executable.
+* $NUTMEG_HOME/libexec/nutmeg/compiler/ - contains the published Python 'nutmeg' executable and its support files.
+* $NUTMEG_HOME/libexec/nutmeg/runner/ - contains the published C# runtime engine, which is what `nutmeg run` invokes.
