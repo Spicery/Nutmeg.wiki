@@ -1,4 +1,4 @@
-## Hybrid Mode - def-function
+## Hybrid Function - def-function
 
 A key design objective is to support a coding style that is halfway between functional and imperative. It is defined as functional-on-the-outside but imperative-on-the-inside. In other words, in the body of a hybrid-definition we can use some imperative programming features but they are encapsulated so that you can treat the result as purely functional.
 
@@ -13,5 +13,22 @@ def-function factorial( n ):
 end
 ```
 
+Hybrid functions can also make use of certain kinds of stateful objects. 
+```
+def-function bubblesort( list ):
+    local vector := Vector( list )
+    n := vector.length
+  
+    # Traverse through all array elements 
+    for i in [ 0 ..< n-1 ]:   
+        for j in [ 0 ..< n-i-1 ]: 
+            if vector[j] > vector[j+1] :
+                vector.swap( j, j + 1 )
+            end
+        end
+    end
+    List( vector )
+end
+```
 
 
