@@ -13,20 +13,25 @@ def-function factorial( n ):
 end
 ```
 
-Hybrid functions can also make use of certain kinds of stateful objects. 
+Hybrid functions can also make use of stateful objects, where the methods obey the non-escape criteria. The `local` modifier requires that the variable is bound to a uniquely allocated object and can only be referenced for use in a method call, where the method call does not update any store that is not uniquely referenced from the subject (of the method).
 ```
 def-function bubblesort( list ):
     local vector := Vector( list )
-    n := vector.length
+    N := vector.length
   
     # Traverse through all array elements 
-    for i in [ 0 ..< n-1 ]:   
-        for j in [ 0 ..< n-i-1 ]: 
-            if vector[j] > vector[j+1] :
-                vector.swap( j, j + 1 )
-            end
-        end
-    end
+    for i in [ 0 ..< N-1 ] do
+        ### Here: the elements from [ N-i ..< N ] are sorted.
+        for j in [ 0 ..< N-1-i ] do
+            ### Here: the biggest element in the range [ 0 ... j ] is at j.
+            if vector[ j ] > vector[ j+1 ] then
+                vector.swap( j, j+1 )
+            endif
+            ### Here: the biggest element in the range [ 0 ... j+1 ] is at j + 1.
+        endfor
+        ### Here: the elements from [ N-(i+1) ..< N ] are sorted.
+    endfor
+
     List( vector )
 end
 ```
