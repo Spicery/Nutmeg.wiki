@@ -1,10 +1,11 @@
-## Hybrid Function - def-function
+## Hybrid Function - Finesses
 
-A key design objective is to support a coding style that is halfway between functional and imperative. It is defined as functional-on-the-outside but imperative-on-the-inside. In other words, in the body of a hybrid-definition we can use some imperative programming features but they are encapsulated so that you can treat the result as purely functional.
+A key design objective of Nutmeg is to support a coding style that is halfway between functional and imperative. It is defined as functional-on-the-outside but imperative-on-the-inside. In other words, in the body of a hybrid-definition, or _finesse_, we can use some imperative programming features but they are encapsulated so that you can treat the result as purely functional.
 
-For example, we can write the classic iterative version of factorial as follows. This motivates the design of the local assignment operator `<-` to only be allowed on non-captured local variables.
+For example, we can write the classic iterative version of factorial as follows. (Incidentally, this motivates the design of the local assignment operator `<-` to only be allowed on non-captured local variables.)
 ```
-def-function factorial( n ):
+@finesse 
+def factorial( n ):
     var sofar = 1
     for n in [ 2 ... n ]:
         sofar <- sofar * n
@@ -13,10 +14,11 @@ def-function factorial( n ):
 end
 ```
 
-Hybrid functions can also make use of stateful objects, where the methods obey the non-escape criteria. The `local` modifier requires that the variable is bound to a uniquely allocated object and can only be referenced for use in a method call, where the method call does not update any store that is not uniquely referenced from the subject (of the method).
+Finesses can also make use of stateful objects, as long as the objects stay 'inside' the dynamic scope of an invocation of the finesse. Only immutable objects can be passed in and out of a finesse.
 ```
-def-function bubblesort( list ):
-    local vector := Vector( list )
+@finesse
+def bubblesort( list ):
+    vector := Vector( list )
     N := vector.length
   
     # Traverse through all array elements 
