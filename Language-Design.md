@@ -4,7 +4,7 @@ A key design objective of Nutmeg is to support a coding style that is halfway be
 
 For example, we can write the classic iterative version of factorial as follows. (Incidentally, this motivates the design of the local assignment operator `<-` to only be allowed on non-captured local variables.)
 ```
-@finesse 
+[finesse]
 def factorial( n ):
     var sofar = 1
     for n in [ 2 ... n ]:
@@ -16,7 +16,7 @@ end
 
 Finesses can also make use of stateful objects, as long as the objects stay 'inside' the dynamic scope of an invocation of the finesse. Only immutable objects can be passed in and out of a finesse.
 ```
-@finesse
+[finesse]
 def bubblesort( list ):
     vector := Vector( list )
     N := vector.length
