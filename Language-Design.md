@@ -1,6 +1,10 @@
+## Overview
+
+
+
 ## Functions
 
-Nutmeg provides support for defining pure functions out of the box. Pure functions have immutable inputs and return immutable outputs, cannot mutate existing store and cannot use procedural I/O. 
+Nutmeg provides support for defining pure functions out of the box. Pure functions have immutable inputs and return immutable outputs, cannot mutate existing store and cannot use procedural I/O. Functions are lazy by default, although this can be overridden.
 
 ```
 function nfib( n ) =>>
@@ -11,6 +15,7 @@ function nfib( n ) =>>
     endif
 endfunction
 ```
+
 
 
 ## Finesses - Hybrid Functions
