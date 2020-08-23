@@ -1,3 +1,5 @@
+## Overview
+
 Finesses are Nutmeg's mechanism for writing functions using side-effects safely. From the outside they look like functions but on the inside the programmer can use side-effecting updates freely, although procedural I/O is not allowed. 
 
 A finesse is a function that obeys the following rules:
@@ -17,5 +19,26 @@ To understand why this definition makes a finesse safe, it is important to bear 
 
 The upshot of this is that all mutable store allocated during the invocation of a finesse is local to the invocation of that finesse. It also means that a finesse is automatically exception-safe. The latter is a very important property of finesses.
 
+## Example
 
+@[finesse]                             ### Finesses are declared by an attribute, syntax TBD.
+def bubblesort( list ) =>>
+    vector := MutableList( **list )    ### **x means all the values of x, syntax TBD.
+    N := vector.length
+  
+    # Traverse through all array elements 
+    for i in [ 0 ..< N-1 ] do
+        ### Here: the elements from [ N-i ..< N ] are sorted.
+        for j in [ 0 ..< N-1-i ] do
+            ### Here: the biggest element in the range [ 0 ... j ] is at j.
+            if vector[ j ] > vector[ j+1 ] then
+                vector.swap( j, j+1 )
+            endif
+            ### Here: the biggest element in the range [ 0 ... j+1 ] is at j + 1.
+        endfor
+        ### Here: the elements from [ N-(i+1) ..< N ] are sorted.
+    endfor
+
+    List( vector )
+end
 
