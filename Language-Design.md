@@ -1,6 +1,6 @@
 ## Finesses - Hybrid Functions
 
-A key design objective of Nutmeg is to support a coding style that is halfway between functional and imperative. It is defined as functional-on-the-outside but imperative-on-the-inside. In other words, in the body of a hybrid-definition, or _finesse_, we can use some imperative programming features but they are encapsulated so that you can treat the result as purely functional.
+A key design objective of Nutmeg is to support a coding style that is halfway between functional and imperative. It is defined as functional-on-the-outside but imperative-on-the-inside. In other words, in the body of a hybrid-definition, or [_finesse_](Finesse), we can use some imperative programming features but they are encapsulated so that you can treat the result as purely functional.
 
 For example, we can write the classic iterative version of factorial as follows. (Incidentally, this motivates the design of the local assignment operator `<-` to only be allowed on non-captured local variables.)
 ```
