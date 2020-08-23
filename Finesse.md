@@ -19,7 +19,22 @@ To understand why this definition makes a finesse safe, it is important to bear 
 
 The upshot of this is that all mutable store allocated during the invocation of a finesse is local to the invocation of that finesse. It also means that a finesse is automatically exception-safe. The latter is a very important property of finesses.
 
-## Example
+
+## Simple Example showing use of 'var'
+
+For example, we can write the classic iterative version of factorial as follows. 
+```
+@[finesse]
+def factorial( n ) =>>
+    var sofar = 1
+    for n in [ 2 ... n ]:
+        sofar <- sofar * n
+    endfor
+    sofar
+end
+```
+
+## Example showing use of mutable store
 
 ```
 @[finesse]                             ### Finesses are declared by an attribute, syntax TBD.
