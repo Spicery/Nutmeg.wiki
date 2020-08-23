@@ -1,3 +1,18 @@
+## Functions
+
+Nutmeg provides support for defining pure functions out of the box. Pure functions have immutable inputs and return immutable outputs, cannot mutate existing store and cannot use procedural I/O. 
+
+```
+function nfib( n ) =>>
+    if n <= 1 then
+        1
+    else
+        nfib( n - 1 ) + nfib( n - 2 ) + 1
+    endif
+endfunction
+```
+
+
 ## Finesses - Hybrid Functions
 
 A key design objective of Nutmeg is to support a coding style that is halfway between functional and imperative. It is defined as functional-on-the-outside but imperative-on-the-inside. In other words, in the body of a hybrid-definition, or [_finesse_](Finesse), we can use some imperative programming features but they are encapsulated so that you can treat the result as purely functional.
