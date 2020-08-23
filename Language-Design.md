@@ -1,6 +1,8 @@
 ## Overview
 
-
+* Nutmeg is intended to help teach the core ideas of functional programming by supporting side-by-side functional and procedural programming.
+* In contrast to other cross-paradigm languages, the purity of Nutmeg functions is enforced and laziness is the default.
+* It also introduces the [finesse](Finesse), which teaches how to program procedurally with many of the benefits of the functional style.
 
 ## Functions
 
