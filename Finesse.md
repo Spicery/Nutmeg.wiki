@@ -21,6 +21,7 @@ The upshot of this is that all mutable store allocated during the invocation of 
 
 ## Example
 
+```
 @[finesse]                             ### Finesses are declared by an attribute, syntax TBD.
 def bubblesort( list ) =>>
     vector := MutableList( **list )    ### **x means all the values of x, syntax TBD.
@@ -41,4 +42,4 @@ def bubblesort( list ) =>>
 
     List( vector )
 end
-
+```
