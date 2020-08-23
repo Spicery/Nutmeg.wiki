@@ -14,6 +14,11 @@
 * We do not _require_ a statement terminator (semi-colon) but allow newlines to play that role.
   - A newline implies termination when a semi-colon would be legal _and_ 
   - The next token cannot not be a continuation.
+* Terse alternatives
+  - With interactive scripting in mind we allow the verbose outfix syntax to be shortened
+  - We allow `end` as an all-purpose closer e.g. `end` instead of `endswitch`
+  - We allow `:` as an all-purpose alternative to `then` or `do`
+  - And we also allow `:` to appear after any outfix keyword e.g. `else` as well as `then` and `do`
 
 ## About 'Outfix' Syntax
 
