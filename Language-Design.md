@@ -16,7 +16,7 @@ end
 
 Finesses can also make use of stateful objects, as long as the objects stay 'inside' the dynamic scope of an invocation of the finesse. Only immutable objects can be passed in and out of a finesse.
 ```
-@[finesse]
+@[finesse]                             ### Finesses are declared by an attribute, syntax TBD.
 def bubblesort( list ) =>>
     vector := MutableList( **list )    ### **x means all the values of x, syntax TBD
     N := vector.length
