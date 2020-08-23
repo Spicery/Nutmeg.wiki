@@ -1,6 +1,7 @@
 **Design Principles**
 
 - [Syntax Design](Syntax-Design)
+- [Language Design](Language-Design)
 
 **Language Features**
 
