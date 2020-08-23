@@ -1,8 +1,20 @@
 ## Overview
 
-* Nutmeg is intended to help teach the core ideas of functional programming by supporting side-by-side functional and procedural programming.
+* Nutmeg is intended to help teach the core ideas of functional programming to people familiar with procedural programming via side-by-side detailed comparisons of functional and procedural programming.
 * In contrast to other cross-paradigm languages, the purity of Nutmeg functions is enforced and laziness is the default.
 * It also introduces the [finesse](Finesse), which teaches how to program procedurally with many of the benefits of the functional style.
+
+## Procedures
+
+Nutmeg procedures provide unrestricted access to the full range of features of the language. 
+
+```
+def hello( name ) =>>
+    println( 'Hello, ', name )
+enddef
+```
+
+The conceit of functional programming is that unrestricted access is difficult to rigorously control and makes it impractical to reason about behaviour and that the cure is a radical return to our mathematical roots. 
 
 ## Functions
 
