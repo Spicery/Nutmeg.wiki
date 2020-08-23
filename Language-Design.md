@@ -3,6 +3,9 @@
 * Nutmeg is intended to help teach the core ideas of functional programming to people familiar with procedural programming via side-by-side detailed comparisons of functional and procedural programming.
 * In contrast to other cross-paradigm languages, the purity of Nutmeg functions is enforced and laziness is the default.
 * It also introduces the [finesse](Finesse), which teaches how to program procedurally with many of the benefits of the functional style.
+* Key features of functional programming, laziness and immutability are made available to the procedural programmer in fine-grained versions: [deferral](Deferral) and [locking](Locking).
+* Nutmeg emphasises the value of immutability and non-assignability by making these the default. For example, variables are either assignable variables (`var`) or non-assignable constants (`const`), the being the default.  
+* All built in data-types come in mutable and immutable flavours with the latter taking the short name e.g. MutableList vs List.
 
 ## Procedures
 
