@@ -12,6 +12,7 @@
 - [Declarations](Declarations)
 - [Identifiers](Identifiers)
 - [Strings](Strings)
+- [Finesses](Finesses)
 
 **Built-in Libraries and Functions**
 
