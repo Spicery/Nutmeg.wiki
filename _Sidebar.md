@@ -1,7 +1,7 @@
 **Design Principles**
 
+- [Nutmeg Design Goals](Nutmeg-Design-Goals)
 - [Syntax Design](Syntax-Design)
-- [Language Design](Language-Design)
 
 **Language Features**
 
