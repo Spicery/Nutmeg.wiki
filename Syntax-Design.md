@@ -1,6 +1,9 @@
 # Outline of Concepts
 
-* We can parse a standalone Nutmeg source file without reference to any other file.
+* We can parse a standalone Nutmeg source file without reference to any other files.
+  - Every construct can be unambiguously identified without any type information.
+* We can resolve a standalone Nutmeg source file without reference to any other files. 
+  - Every identifier in the file can be classified as local|private|captured|global.
 * As a basic guide we tend to borrow syntax from our key influences, which are Pop-11, Python, and Java. 
   - We aim to only invent syntax when there's no good precursor syntax in our influencing sources.
 * There are two main syntactic categories **Expressions** and **Statements**.
