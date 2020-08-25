@@ -8,7 +8,7 @@ The resolver has the job of annotating references to identifiers with critical i
 }
 ```
 
-The resolver will add extra fields to this to describe the scope, the protection level and whether they are referenced or assigned. These are described in more detail below.
+The resolver will add extra fields to this to describe the scope, unambiguously label local identifiers, the protection level and whether they are referenced or assigned. These are described in more detail below.
 
 ## Scope
 
@@ -29,20 +29,28 @@ We might expect this to generate annotations like:
 ```json
 {
     "kind": "binding",
-    "lhs": { "kind": "id", "name": "K", "reftype": "var", "scope": "global" },
+    "lhs": { "kind": "id", "name": "K", "reftype": "var", "scope": "global"  },
     "rhs": {
         "kind": "function",
-        "parameters": { "kind": "id", "name": "x", "reftype": "var", "scope": "captured" },
+        "parameters": { "kind": "id", "name": "x", "reftype": "var", "scope": "captured", "label#": 0 },
         "body": {
             "kind": "function",
-            "parameters": { "kind": "id", "name": "y", "reftype": "var", "scope": "local" },
-            "body": { "kind": "id", "name": "x", "reftype": "get", "scope": "captured" }
+            "parameters": { "kind": "id", "name": "y", "reftype": "var", "scope": "local", "label#": 1 },
+            "body": { "kind": "id", "name": "x", "reftype": "get", "scope": "captured", "label#": 0 }
         }
     }
 }
 ```
 
 N.B. Captured variables are eliminated entirely by the simplifier via a process analogous to lambda-lifting.
+
+## Label#
+
+With the introduction of [block-scope](Block-Scopes-and-the-Private-Modifier), determination of shadowing is noticeably more complicated. The resolver helps later phases of the compiler by allocating all local identifiers a numerical `label#`. Different identifiers receive different labels and the same identifiers receive the same labels. 
+
+The labelling algorithm is based on a recursive scan of the codetree, passing down a linked-list of scopes. Scopes can either be a normal lexical scope or a block-scope. 
+* When a binding is encountered, the left-hand-side is assigned a new label. The association between the identifier and label is then entered into the relevant scope: for a private variable that is the scope at the head of the chain (which must be a block scope); for a non-private variable that is the nearest lexical scope. 
+* When a reference is encountered, the scopes are linearly searched for a matching name and the associated label is used.
 
 ## Protection Level
 
@@ -58,11 +66,11 @@ In our example of the combinator "K", this would lead to the following additiona
     "lhs": { "kind": "id", "name": "K", "reftype": "var", "scope": "global", "protection": ["readonly", "immutable"] },
     "rhs": {
         "kind": "function",
-        "parameters": { "kind": "id", "name": "x", "reftype": "var", "scope": "captured", "protection": ["readonly"] },
+        "parameters": { "kind": "id", "name": "x", "reftype": "var", "scope": "captured", "protection": ["readonly"], "label#": 0 },
         "body": {
             "kind": "function",
-            "parameters": { "kind": "id", "name": "y", "reftype": "var", "scope": "local", "protection": ["readonly"] },
-            "body": { "kind": "id", "name": "x", "reftype": "get", "scope": "captured", "protection": ["readonly"] }
+            "parameters": { "kind": "id", "name": "y", "reftype": "var", "scope": "local", "protection": ["readonly"], "label#": 1 },
+            "body": { "kind": "id", "name": "x", "reftype": "get", "scope": "captured", "protection": ["readonly"], "label#": 0 }
         }
     }
 }
@@ -85,11 +93,11 @@ enddef
     "lhs": { "kind": "id", "name": "K", "reftype": "var", "scope": "global", "protection": ["readonly", "immutable"] },
     "rhs": {
         "kind": "function",
-        "parameters": { "kind": "id", "name": "x", "reftype": "var", "scope": "captured", "protection": ["readonly"] },
+        "parameters": { "kind": "id", "name": "x", "reftype": "var", "scope": "captured", "protection": ["readonly"], "label#": 0 },
         "body": {
             "kind": "function",
             "parameters": { "kind": "id", "name": "_", "reftype": "var", "scope": "local", "protection": ["readonly"], "discard": true },
-            "body": { "kind": "id", "name": "x", "reftype": "get", "scope": "captured", "protection": ["readonly"] }
+            "body": { "kind": "id", "name": "x", "reftype": "get", "scope": "captured", "protection": ["readonly"], , "label#": 0 }
         }
     }
 }
