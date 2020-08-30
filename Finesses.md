@@ -2,6 +2,7 @@
 
 Finesses are Nutmeg's mechanism for writing functions using side-effects safely. From the outside they look like functions but on the inside the programmer can use side-effecting updates freely, although procedural I/O is not allowed. 
 
+
 A finesse is a function that obeys the following rules:
 
 * A finesse is a function with immutable inputs and outputs.
