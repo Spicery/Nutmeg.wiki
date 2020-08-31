@@ -1,9 +1,9 @@
 ## Overview
 
-In Nutmeg, procedure calls do separate optional, keyword arguments from mandatory arguments. It looks like this:
+In Nutmeg, procedure calls have optional, keyword arguments that are applied separately from mandatory arguments. It looks like this:
 
 ```
-def incrBy{ increment = 1 }( n ):
+def incrBy{ increment = 1 }( n ):       ### define a procedure with optional argument 'increment'
     n + increment
 end
 
@@ -11,6 +11,7 @@ println( incrBy( 3 ) )                  ### prints 4
 
 println( incrBy{ increment=2 }( 3 ) )   ### prints 5
 
+### You can create new procedures by setting new values for the optional arguments
 const incrBy100 := incrBy{ increment=100 }
 println( incrBy100( 99 ) )              ### prints 199
 ```
@@ -24,6 +25,7 @@ To continue the above example, `incrBy100` can be used as a base to create `decr
 
 ```
 const decrBy1 := incrBy100{ increment = -1 }
+println( 100.decrBy1 )                  ### prints 99
 ```
 
 
