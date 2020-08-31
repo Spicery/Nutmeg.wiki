@@ -28,6 +28,28 @@ const decrBy1 := incrBy100{ increment = -1 }
 println( 100.decrBy1 )                  ### prints 99
 ```
 
+## Option flags
+
+Sometimes options are best regarded as boolean flags and there is a shorthand for that. Let's suppose we have a procedure that concatenates a list of strings into a single string using a separator, optionally trimming the strings. We might represent the optional trimming as follows:
+
+```
+def concatenate{ trim, sep='' }( list ):
+    if trim:
+        concatenate( list.map( trimString ) )
+    else:
+        String(
+            for i in list || f in trueThenFalses:
+                if not( f ): sep.explode end
+                i.explode
+            end
+        )
+    end
+end
+
+println( concatenate{ trim, sep=' ' }( ' the dog', 'sat on ', ' the cat' ) )  ### prints: "the dog sat on the cat" (without the quotes)
+```
+
+The fact that `trim` does not have an explicit default identifies it as a flag, which by default is `false`. When it is invoked with `trim` included by no value supplied, it defaults to `true`.
 
 
 ## Performance Guarantees
