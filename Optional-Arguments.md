@@ -46,7 +46,8 @@ def concatenate{ trim, sep='' }( list ):
     end
 end
 
-println( concatenate{ trim, sep=' ' }( ' the dog', 'sat on ', ' the cat' ) )  ### prints: "the dog sat on the cat" (without the quotes)
+### will print: "the dog sat on the cat" (without the quotes)
+println( concatenate{ trim, sep=' ' }( ' the dog', 'sat on ', ' the cat' ) )  
 ```
 
 The fact that `trim` does not have an explicit default identifies it as a flag, which by default is `false`. When it is invoked with `trim` included by no value supplied, it defaults to `true`.
