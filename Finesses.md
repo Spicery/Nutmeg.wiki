@@ -62,3 +62,34 @@ def bubblesort( list ) =>>
     List( vector )
 end
 ```
+
+## Quicksort As a Finesse
+
+```
+finesse quicksort( const list ):
+    A := Mutable( list )
+    quicksortInPlace( A, 0, A.length )
+    snapshot( A )
+end    
+
+def quicksortInPlace(A, lo, hi):
+    if lo < hi:
+        p := partition(A, lo, hi)
+        quicksort(A, lo, p - 1)
+        quicksort(A, p + 1, hi)
+    end
+end
+
+def partition(A, lo, hi):
+    var pivot := A[hi]
+    var i := lo
+    for j := lo to hi do
+        if A[j] < pivot:
+            A.swap( i, j )
+            i := i + 1
+        end
+    end
+    A.swap( i, hi )
+    i
+end
+```
