@@ -33,7 +33,7 @@ finesse factorial( n ) =>>
     for n in [ 2 ... n ]:
         sofar <- sofar * n
     endfor
-    return sofar
+    return( sofar )
 end
 ```
 
@@ -57,7 +57,7 @@ finesse bubblesort( list ) =>>
         ### Here: the elements from [ N-(i+1) ..< N ] are sorted.
     endfor
 
-    return List( vector )
+    return( snapshot( vector ) )
 end
 ```
 
@@ -67,7 +67,7 @@ end
 finesse quicksort( const list ):
     A := Mutable( list )
     quicksortInPlace( A, 0, A.length )
-    return snapshot( A )
+    return( snapshot( A ) )
 end    
 
 def quicksortInPlace( A, lo, hi ):
@@ -88,6 +88,6 @@ def partition( A, lo, hi ):
         end
     end
     A.swap( i, hi )
-    return i
+    return( i )
 end
 ```
