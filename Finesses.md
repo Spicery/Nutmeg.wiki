@@ -28,21 +28,18 @@ The upshot of this is that all mutable store allocated during the invocation of 
 
 For example, we can write the classic iterative version of factorial as follows. 
 ```
-@[finesse]
-def factorial( n ) =>>
+finesse factorial( n ) returns sofar =>>
     var sofar = 1
     for n in [ 2 ... n ]:
         sofar <- sofar * n
     endfor
-    sofar
 end
 ```
 
 ## Example showing use of mutable store
 
 ```
-@[finesse]                             ### Finesses are declared by an attribute, syntax TBD.
-def bubblesort( list ) =>>
+finesse bubblesort( list ) =>>
     vector := MutableList( **list )    ### **x means all the values of x, syntax TBD.
     N := vector.length
   
