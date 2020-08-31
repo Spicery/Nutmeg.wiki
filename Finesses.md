@@ -28,11 +28,12 @@ The upshot of this is that all mutable store allocated during the invocation of 
 
 For example, we can write the classic iterative version of factorial as follows. 
 ```
-finesse factorial( n ) returns sofar =>>
+finesse factorial( n ) =>>
     var sofar = 1
     for n in [ 2 ... n ]:
         sofar <- sofar * n
     endfor
+    return sofar
 end
 ```
 
@@ -56,7 +57,7 @@ finesse bubblesort( list ) =>>
         ### Here: the elements from [ N-(i+1) ..< N ] are sorted.
     endfor
 
-    List( vector )
+    return List( vector )
 end
 ```
 
@@ -66,7 +67,7 @@ end
 finesse quicksort( const list ):
     A := Mutable( list )
     quicksortInPlace( A, 0, A.length )
-    snapshot( A )
+    return snapshot( A )
 end    
 
 def quicksortInPlace( A, lo, hi ):
@@ -77,7 +78,7 @@ def quicksortInPlace( A, lo, hi ):
     end
 end
 
-def partition( A, lo, hi ) returns i:
+def partition( A, lo, hi ):
     var pivot := A[hi]
     var i := lo
     for j := lo to hi do
@@ -87,5 +88,6 @@ def partition( A, lo, hi ) returns i:
         end
     end
     A.swap( i, hi )
+    return i
 end
 ```
