@@ -72,15 +72,15 @@ finesse quicksort( const list ):
     snapshot( A )
 end    
 
-def quicksortInPlace(A, lo, hi):
+def quicksortInPlace( A, lo, hi ):
     if lo < hi:
-        p := partition(A, lo, hi)
-        quicksort(A, lo, p - 1)
-        quicksort(A, p + 1, hi)
+        p := partition( A, lo, hi )
+        quicksort( A, lo, p - 1 )
+        quicksort( A, p + 1, hi )
     end
 end
 
-def partition(A, lo, hi):
+def partition( A, lo, hi ) returns i:
     var pivot := A[hi]
     var i := lo
     for j := lo to hi do
@@ -90,6 +90,5 @@ def partition(A, lo, hi):
         end
     end
     A.swap( i, hi )
-    i
 end
 ```
