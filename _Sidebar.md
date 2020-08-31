@@ -15,6 +15,7 @@
 - [Identifiers](Identifiers)
 - [Strings](Strings)
 - [Finesses](Finesses)
+- [Return Statements](Return-Statements)
 
 **Built-in Libraries and Functions**
 
