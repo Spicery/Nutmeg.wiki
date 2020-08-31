@@ -8,7 +8,17 @@ It may appear as the last statement in a procedure and look like this - note tha
 ```
 In this case it means that the return expression is the only value to be returned from the procedure. In other words, any other results that were accumulating are to be discarded. This usage of the `return` statement should feel comfortable to most programmers.
 
-It is important to note that a return statement without options can only appear as the final statement of a procedure.
+It is important to note that a return statement without options can only appear as the final statement of a procedure. 
+```
+### Product of a list of numbers
+def product( list ):
+    var sofar := 0
+    for i in list:
+        sofar <- sofar + 1
+    endfor
+    return( sofar )
+end
+```
 
 ## With Options
 
