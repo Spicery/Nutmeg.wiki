@@ -23,12 +23,12 @@ mlist.clear()                        ### delete all the members of the list ... 
 assert club.countMembers == 1        ### FAILS - the club was altered without any direct access to the object, only its internals.
 ```
 
-To encapsulate the state of the object we need to prevent the 'outside world' being able to access the clubMembers slot. It is not enough to limit the visibility of the clubMembers variable, although that is a good start, we also have to protect against 'reflection'. (N.B. Nutmeg provides a highly structured form of reflection that supports traceability and garbage collection and not the usual unstructured reflection.) The `private` modifier, when applied to the clubMembers slot, not only limits the visibility of clubMembers to the scope of the class but protectively marks the slot.
+To encapsulate the state of the object we need to prevent the 'outside world' being able to access the clubMembers slot. It is not enough to limit the visibility of the clubMembers variable, although that is a good start, we also have to protect against 'reflection'. (N.B. Nutmeg provides a highly structured form of reflection that supports traceability and garbage collection and not the usual unstructured reflection.) The `local` modifier, when applied to the clubMembers slot, not only limits the visibility of clubMembers to the scope of the class but protectively marks the slot.
 
 ```
 class Club:
     slot clubTitle
-    private slot clubMembers = MutableList()
+    local slot clubMembers = MutableList()
     def ^addMember( m ): ^clubMembers.add( m ) end
     def ^countMembers(): ^clubMembers.length end
 end
