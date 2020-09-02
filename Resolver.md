@@ -46,10 +46,10 @@ N.B. Captured variables are eliminated entirely by the simplifier via a process 
 
 ## label
 
-With the introduction of [block-scope](Block-Scopes-and-the-Private-Modifier), determination of shadowing is noticeably more complicated. The resolver helps later phases of the compiler by allocating all local identifiers a numerical `label`. Different identifiers receive different labels and the same identifiers receive the same labels. 
+With the introduction of [block-scope](Block-Scopes-and-the-Local-Modifier), determination of shadowing is noticeably more complicated. The resolver helps later phases of the compiler by allocating all local identifiers a numerical `label`. Different identifiers receive different labels and the same identifiers receive the same labels. 
 
 The labelling algorithm is based on a recursive scan of the codetree, passing down a linked-list of scopes. Scopes can either be a normal lexical scope or a block-scope. 
-* When a binding is encountered, the left-hand-side is assigned a new label. The association between the identifier and label is then entered into the relevant scope: for a private variable that is the scope at the head of the chain (which must be a block scope); for a non-private variable that is the nearest lexical scope. 
+* When a binding is encountered, the left-hand-side is assigned a new label. The association between the identifier and label is then entered into the relevant scope: for a block-`local` variable that is the scope at the head of the chain (which must be a block scope); for a non-`local` variable that is the nearest lexical scope. 
 * When a reference is encountered, the scopes are linearly searched for a matching name and the associated label is used.
 
 ## Protection Level
