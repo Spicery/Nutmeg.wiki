@@ -1,5 +1,9 @@
 In reverse chronological order:
 
+---------------
+**02 Sep 2020**
+* Modifier `local` replaces `private` as the latter is reserved for actor-like semantics.
+
 -----------
 **30 Aug 2020:**
 * Modifiers `var`, `val` and `const` adopted meaning re-assignable, single-assignment, single-assignment-to-immutable value.
@@ -10,5 +14,5 @@ In reverse chronological order:
 
 -----------
 **24 Aug 2020:**
-* `private` modifier introduced along with `block` scope.
+* `private` modifier introduced along with `block` scope (renamed `local` 02 Sep 2020).
 * `class ... endclass` is implicitly a block scope.
