@@ -4,7 +4,7 @@ This page outlines a proposal for a compiler/runtime-enforced discipline for def
 
 Like regular class definitions, capsules have fields called 'slots' that appear inside the capsule definition which are `val` (read-only) by default but may have the `var`, `val` or `const` modifiers applied. Slots may have initial values.
 
-Methods that appear inside the capsule may have the modifiers `private` and `public`. Private methods may only be called from other private or public methods. Public methods may be called from anywhere but their inputs and outputs are restricted. The input arguments to public methods must be `const` _or_ an instance of the capsule class; the same condition applies to the results.
+Methods that appear inside the capsule may have the modifiers `private` and `public`. Private methods may only be called from other private or public methods. Public methods may be called from anywhere but their inputs and outputs are restricted. The input arguments to public methods must either be `const` or an instance of the capsule class; the same condition applies to the results.
 
 **TO BE CONTINUED**
 
