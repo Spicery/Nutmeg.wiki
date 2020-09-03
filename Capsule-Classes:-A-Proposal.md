@@ -2,11 +2,13 @@ This page outlines a proposal for a compiler/runtime-enforced discipline for def
 
 ## Capsule Definitions
 
-Like regular class definitions, capsules have fields called 'slots' that appear inside the capsule definition which are `val` (read-only) by default but may have the `var`, `val` or `const` modifiers applied. Slots may have initial values.
+Like regular class definitions, capsules have fields called 'slots' that appear inside the capsule definition which are `val` (read-only) by default but may have the `var`, `val` or `const` modifiers applied. Slots may have initial values. 
 
-Methods that appear inside the capsule may have the modifiers `private` and `public`, which may only appear in class definitions. Private methods may only be called from other private or public methods. Public methods may be called from anywhere but their inputs and outputs are restricted. The input arguments to public methods must either be `const` or an instance of the capsule class; the same condition applies to the results. 
+Methods that appear inside the capsule may have the modifiers `private` and `public`, modifiers that may only appear in class definitions. Private methods may only be called from other private or public methods. Public methods may be called from anywhere but their inputs and outputs are restricted. The input arguments to public methods must either be `const` or an instance of the capsule class; the same condition applies to the results. Slots count as methods but instead default to `private`.
 
 Note that methods inside the capsule that are not declare `private` or `public` are `independent`. Independent methods have no access to `private` methods - and in fact are perfectly ordinary procedures. Independence is the default. These are very useful for enriching the minimal interface established by the `public` methods.
+
+## How Capsules Protect their State
 
 **TO BE CONTINUED**
 
