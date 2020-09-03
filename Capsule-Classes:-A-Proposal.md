@@ -8,12 +8,9 @@ Methods that appear inside the capsule may have the modifiers `private` and `pub
 
 Note that methods inside the capsule that are not declare `private` or `public` are `independent`. Independent methods have no access to `private` methods - and in fact are perfectly ordinary procedures. Independence is the default. These are very useful for enriching the minimal interface established by the `public` methods.
 
-## How Capsules Protect their State
+### An Example of Capsule Syntax
 
-**TO BE CONTINUED**
-
-## Example of Capsule Syntax
-
+Just to give an idea of what capsules (might) look like, here's an example that uses the proposed syntax.
 ```
 capsule CLASSNAME:
 
@@ -36,9 +33,16 @@ capsule CLASSNAME:
     [independent]               ### Methods that are neither private or public faces of the class
     def ^bumpAndAddTwice( n ):  ### are independent. This is the default declaration. 
         ^bumpAndAdd( n )
+        ^bumpAndAdd( n )
     end
 
 endcapsule
 ```
+
+## How Capsules Protect their State
+
+**TO BE CONTINUED**
+
+
 
 
