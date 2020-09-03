@@ -45,6 +45,20 @@ The key principle is that all state S that is reachable from an encapsulated obj
 
 ![Diagram showing capsule as gatekeeper to capsule state](Capsules.png)
 
+This is achieved by:
+
+1. Constraining public methods so that there is no import of mutable state into the capsule's state, because the arguments are `const`.
+2. Constraining public methods from exporting mutable state from the capsule, because the results are `const`.
+3. Only allowing public & private methods to reference `const` values (this is the finesse helper side-condition that prevents them leaking store 'sideways').
+4. Constraining private methods, which may freely access the state of E, to return the values back through public methods of E.
+5. The extremely paranoid reader will note this leaves a loophole - see the next section for how the loophole is closed.
+
+## Cracking Down on State Smugglers
+
+The above constraints leave an easy-to-exploit loophole, which is that a public method might be able to return a 'smuggler' procedure that uses private methods to dig out some supposedly encapsulated state. Such a smuggler is potentially permitted because it doesn't leak sideways and hence is a permissible return value. The problem is that the smuggler ingeniously bypasses a key requirement that private methods are dynamically called within the context of the public method of the same object.
+
+It must be the case that on an invocation of a private method PRI on object E, a debugger could walk back up the callstack and would only see other non-public leakproof procedures that were topped by an invocation of a public method PUB on the same object E. 
+
 
 
 
