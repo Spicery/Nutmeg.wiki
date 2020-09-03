@@ -6,8 +6,13 @@ Like regular class definitions, capsules have fields called `slot`s that appear 
 
 Methods that appear inside the capsule may have the modifiers `private` and `public`. Private methods may only be called from other private or public methods. Public methods may be called from anywhere but their inputs and outputs are restricted. The input arguments to public methods must be `const` _or_ an instance of the capsule class; the same condition applies to the results.
 
+**TO BE CONTINUED**
+
+## Example of Capsule Syntax
+
 ```
 capsule CLASSNAME:
+
     var slot alpha = 99
     val slot beta = MutableList()
 
