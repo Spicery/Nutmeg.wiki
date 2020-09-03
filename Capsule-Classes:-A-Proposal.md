@@ -49,15 +49,31 @@ This is achieved by:
 
 1. Constraining public methods so that there is no import of mutable state into the capsule's state, because the arguments are `const`.
 2. Constraining public methods from exporting mutable state from the capsule, because the results are `const`.
-3. Only allowing public & private methods to reference `const` values (this is the finesse helper side-condition that prevents them leaking store 'sideways').
-4. Constraining private methods, which may freely access the state of E, to return the values back through public methods of E.
+3. Constraining both public and private methods to be leakproof (this is a side-condition that prevents them leaking store 'sideways').
+4. Constraining private methods, which may freely access the state of an object E, to return the values back through public methods of E.
 5. The extremely paranoid reader will note this leaves a loophole - see the next section for how the loophole is closed.
 
 ## Cracking Down on State Smugglers
 
 The above constraints leave an easy-to-exploit loophole, which is that a public method might be able to return a 'smuggler' procedure that uses private methods to dig out some supposedly encapsulated state. Such a smuggler is potentially permitted because it doesn't leak sideways and hence is a permissible return value. The problem is that the smuggler ingeniously bypasses a key requirement that private methods are dynamically called within the context of the public method of the same object.
 
-It must be the case that on an invocation of a private method PRI on object E, a debugger could walk back up the callstack and would a series of non-public, leakproof procedures that were topped by an invocation of a public method PUB on the same object E. In other words, the nearest enclosing public method is for the same object and none of the intervening methods are leaky.
+```
+capsule Broken:
+    slot myPrivateList = MutableList()
+
+    [public]
+    def ^getSmuggler():
+        myPrivateList                 ### Export an abstraction breaker.
+    end
+endcapsule
+
+val broken = Broken()
+val smuggler = broken.getSmuggler()   ### smuggler can now be used to get access to encapsulated private store!
+val muahaha = smuggler( broken )      ### The smuggler passes back the private state.
+muahaha.add( 'Now you are mine, all mine!' )
+```
+
+Smuggling completely breaks encapsulation because it allows a private method to be called outside the dynamic-scope of the public method. In fact for encapsulation to work, it must be the case that on an invocation of a private method on object E, a debugger could walk back up the call-stack and would a encounter a series of non-public, leakproof procedures that were topped by an invocation of a public method on the same object E. In other words, the nearest enclosing public method is for the same object and none of the intervening calls could leak.
 
 
 
