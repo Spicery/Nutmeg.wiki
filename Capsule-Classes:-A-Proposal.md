@@ -43,7 +43,7 @@ endcapsule
 
 The key principle is that all state S that is reachable from an encapsulated object E is only reachable from the outside by going through E. This is illustrated below.
 
-
+![Diagram showing capsule as gatekeeper to capsule state](Capsules.png)
 
 
 
