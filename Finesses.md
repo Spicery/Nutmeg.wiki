@@ -8,7 +8,7 @@ A finesse is a function that obeys the following rules:
 * A finesse is a function with immutable inputs and outputs.
 * Internally it may use 'var' variables, side-effecting functions and functions that allocate mutable store.
 * However any external constants that it references must be bound to immutable values. For clarity:
-  * This forbids procedures that directly or indirectly reference pre-existing mutable store.
+  * This forbids procedures that directly or indirectly reference pre-existing mutable store (aka [leakproof](Leakproof)).
   * This allows procedures that allocate or mutate store.
 * External constants may not directly or indirectly reference functions that perform I/O.
 
