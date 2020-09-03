@@ -57,7 +57,7 @@ This is achieved by:
 
 The above constraints leave an easy-to-exploit loophole, which is that a public method might be able to return a 'smuggler' procedure that uses private methods to dig out some supposedly encapsulated state. Such a smuggler is potentially permitted because it doesn't leak sideways and hence is a permissible return value. The problem is that the smuggler ingeniously bypasses a key requirement that private methods are dynamically called within the context of the public method of the same object.
 
-It must be the case that on an invocation of a private method PRI on object E, a debugger could walk back up the callstack and would only see other non-public leakproof procedures that were topped by an invocation of a public method PUB on the same object E. 
+It must be the case that on an invocation of a private method PRI on object E, a debugger could walk back up the callstack and would a series of non-public, leakproof procedures that were topped by an invocation of a public method PUB on the same object E. In other words, the nearest enclosing public method is for the same object and none of the intervening methods are leaky.
 
 
 
