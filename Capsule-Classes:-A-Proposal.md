@@ -1,14 +1,30 @@
-This page outlines a proposal for a compiler-enforced discipline for defining classes. Classes that obey this discipline are called capsule classes (or 'capsules') and have the attractive property that their mutable state is fully isolated from all other state. This means that capsules are ideal units for safe, threaded computation.
+This page outlines a proposal for a compiler/runtime-enforced discipline for defining classes. Classes that obey this discipline are called capsule classes (or 'capsules') and have the attractive property that their mutable state is fully isolated from all other state. This means that capsules are an ideal basis for safe, threaded computation.
 
 ## Capsule Definitions
 
-Like regular class definitions, capsules have fields called `slot`s that appear inside the capsule definition which are `val` (read-only) by default but may have the `var` or `const` modifiers applied. Slots always have initial values.
+Like regular class definitions, capsules have fields called `slot`s that appear inside the capsule definition which are `val` (read-only) by default but may have the `var`, `val` or `const` modifiers applied. Slots may have initial values.
 
-TO BE CONTINUED
+Methods that appear inside the capsule may have the modifiers `private` and `public`. Private methods may only be called from other private or public methods. Public methods may be called from anywhere but their inputs and outputs are restricted. The input arguments to public methods must be `const` _or_ an instance of the capsule class; the same condition applies to the results.
 
 ```
 capsule CLASSNAME:
     var slot alpha = 99
     val slot beta = MutableList()
+
+    [private]
+    def ^addItem( x ):          ### ^ is simply syntactic sugar for 'this.'
+        if x > ^alpha:
+            ^beta.Add( x )
+        end
+    end
+
+    [public]
+    def ^bumpAndAdd( n ):
+        ^alpha <- ^alpha + 1
+        ^addItem( n )
+    end
+
 endcapsule
 ```
+
+
