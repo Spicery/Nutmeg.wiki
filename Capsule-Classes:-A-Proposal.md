@@ -4,7 +4,9 @@ This page outlines a proposal for a compiler/runtime-enforced discipline for def
 
 Like regular class definitions, capsules have fields called 'slots' that appear inside the capsule definition which are `val` (read-only) by default but may have the `var`, `val` or `const` modifiers applied. Slots may have initial values.
 
-Methods that appear inside the capsule may have the modifiers `private` and `public`. Private methods may only be called from other private or public methods. Public methods may be called from anywhere but their inputs and outputs are restricted. The input arguments to public methods must either be `const` or an instance of the capsule class; the same condition applies to the results.
+Methods that appear inside the capsule may have the modifiers `private` and `public`. Private methods may only be called from other private or public methods. Public methods may be called from anywhere but their inputs and outputs are restricted. The input arguments to public methods must either be `const` or an instance of the capsule class; the same condition applies to the results. 
+
+Note that methods inside the capsule that are not declare `private` or `public` are `independent`. Independent methods have no access to `private` methods - and in fact are perfectly ordinary procedures. Independence is the default. These are very useful for enriching the minimal interface established by the `public` methods.
 
 **TO BE CONTINUED**
 
@@ -13,7 +15,7 @@ Methods that appear inside the capsule may have the modifiers `private` and `pub
 ```
 capsule CLASSNAME:
 
-    var slot alpha = 99
+    var slot alpha = 99         ### slots default to private
     val slot beta = MutableList()
 
     [private]
@@ -27,6 +29,11 @@ capsule CLASSNAME:
     def ^bumpAndAdd( n ):
         ^alpha <- ^alpha + 1
         ^addItem( n )
+    end
+
+    [independent]               ### Methods that are neither private or public faces of the class
+    def ^bumpAndAddTwice( n ):  ### are independent. This is the default declaration. 
+        ^bumpAndAdd( n )
     end
 
 endcapsule
