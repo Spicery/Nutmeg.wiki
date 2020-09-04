@@ -9,7 +9,7 @@
 
 - [Assignments](Assignments)
 - [Bindings](Bindings)
-- [Capsules](Capsules-a-proposed-feature-for-Nutmeg)
+- [Capsules](Capsules)
 - [Comments](Comments)
 - [Copy by Snapshot](Copy-by-Snapshot)
 - [Declarations](Declarations)
