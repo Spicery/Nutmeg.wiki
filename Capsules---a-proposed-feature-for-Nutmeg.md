@@ -73,9 +73,9 @@ val muahaha = smuggler( broken )      ### The smuggler passes back the private s
 muahaha.add( 'Now you are mine, all mine!' )
 ```
 
-Smuggling completely breaks encapsulation because it allows a private method to be called outside the dynamic-scope of the public method. It highlights the fact that for encapsulation to work, private methods can only operate inside a public methods scope. One way to see this is to imagine using a debugger and putting a break point on a private method. When the private method is invoked on object E, we go into the debugger and can walk back up the call-stack and we encounter a series of non-public, leakproof procedures that are capped by an invocation of a public method on the same object E. In other words, the nearest enclosing public method is for the same object and none of the intervening calls can leak.
+Smuggling completely breaks encapsulation because it allows a private method to be called outside the dynamic-scope of the public method. It highlights the fact that, in order for encapsulation to work, private methods can only operate inside a public methods scope. One way to see this rule is to imagine using a debugger and putting a break point on a private method. When the private method is invoked on object E, we go into the debugger and can walk back up the call-stack and we encounter a series of non-public, leakproof procedures that are capped by an invocation of a public method on the same object E. In other words, the nearest enclosing public method is for the same object and none of the intervening calls can leak.
 
-
+This also tells us how to beat the smugglers - by arranging that private methods check the call-stack and ensure they are only called in the right circumstances. Of course, ordinary calls to private methods can dispense with the checking. If the compiler can see that the private method is being called in the right context, which they almost always can, then no runtime check is required.
 
 
 
