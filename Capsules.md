@@ -1,4 +1,4 @@
-This page outlines a proposal for a compiler/runtime-enforced discipline for defining classes. Classes that obey this discipline are called capsule classes (or 'capsules') and have the attractive property that their mutable state is fully isolated from all other state. This means that capsules are an ideal basis for safe, threaded computation.
+This page outlines a proposal for a compiler/runtime-enforced discipline for defining a new kind of class. Classes that obey this discipline are called capsule classes (or 'capsules') and have the attractive property that their mutable state is fully isolated from all other state. This means that capsules are an ideal basis for safe, threaded computation.
 
 ## Capsule Definitions
 
