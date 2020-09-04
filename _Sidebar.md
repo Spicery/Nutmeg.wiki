@@ -9,7 +9,7 @@
 
 - [Assignments](Assignments)
 - [Bindings](Bindings)
-- [Capsules](Capsules)
+- [Capsules (Proposed)](Capsules)
 - [Comments](Comments)
 - [Copy by Snapshot](Copy-by-Snapshot)
 - [Declarations](Declarations)
