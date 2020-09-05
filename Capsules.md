@@ -47,7 +47,7 @@ The key principle is that all state S that is reachable from an encapsulated obj
 
 This is achieved by:
 
-1. Constraining public methods so that there is no import of mutable state into the capsule's state, because the arguments are `const`.
+1. Constraining public methods so that there is no import of shared mutable state into the capsule's state, because the arguments are `const`.
 2. Constraining public methods from exporting mutable state from the capsule, because the results are `const`.
 3. Constraining both public and private methods to be leakproof (this is a side-condition that prevents them leaking store 'sideways').
 4. Constraining private methods, which may freely access the state of an object E, to return the values back through public methods of E.
@@ -77,5 +77,18 @@ Smuggling completely breaks encapsulation because it allows a private method to 
 
 This also tells us how to beat the smugglers - by arranging that private methods check the call-stack and ensure they are only called in the right circumstances. Of course, ordinary calls to private methods can dispense with the checking. If the compiler can see that the private method is being called in the right context, which they almost always can, then no runtime check is required.
 
+## Ruptures and End-of-life
+
+Quite often we only need a capsule to perform a single job and, after that, it will never be used again. In this case we can reuse the internal store of the capsule. This is what _ruptures_ are for. A rupture is a special kind of public method. It has access to private methods but none of the other limitations associated with public methods. 
+
+Calling a method marked as a [rupture] will immediately mark a capsule as 'dead' and this will block all subsequent public method calls. Ruptures cannot be called from other public methods and, if necessary, will scan the call-stack to verify that they are being used correctly. Aside: if a rupture needs to call a public method, that method needs be additionally marked as private. 
+
+Typically the rupture is used to return a portion of the capsule's mutable state that has been carefully prepared. Rather than needlessly copy the internal state, the rupture is used to 'kill' the capsule and raid the contents freely.
+
+## Public Returns
+
+Up to this point, we have stated that public methods only return `const` values (or the capsule itself). However there _is_ a way that a public can return mutable store via the `return` statement - hence the phrase 'public return'. The idea is simple enough: within a return statement we allow the use of a category of procedures called [allocators](Allocators). Allocators are leakproof and can only be passed `const` values but are allowed to return mutable state; the alert reader should be able to see they are a slightly relaxed [finesse](Finesses).
+
+Although it would be a little unusual, you can put if statements and for loops inside return statements. However, any code inside the `return` statement may only refer to `const` variables. In other words, the return statement is a boundary through which no mutable state can be smuggled. However, once you are inside, you're free to allocate new mutable state. And because everything is leakproof, we know that the returned state is guaranteed to be unshared.
 
 
