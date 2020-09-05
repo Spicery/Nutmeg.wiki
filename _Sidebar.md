@@ -25,7 +25,7 @@
 * [Ranges](Ranges)
 * [System Functions](System-Functions)
 
-**Implementation Features**
+**Implementation**
 
 * [Autoconversion](Autoconversion)
 * [Bundle Files](Bundle-Files)
