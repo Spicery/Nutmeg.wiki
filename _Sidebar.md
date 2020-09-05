@@ -7,16 +7,17 @@
 
 **Language Features**
 
+- [Allocators](Allocators)
 - [Assignments](Assignments)
 - [Bindings](Bindings)
 - [Capsules (Proposed)](Capsules)
 - [Comments](Comments)
 - [Copy by Snapshot](Copy-by-Snapshot)
 - [Declarations](Declarations)
-- [Identifiers](Identifiers)
-- [Strings](Strings)
 - [Finesses](Finesses)
+- [Identifiers](Identifiers)
 - [Return Statements](Return-Statements)
+- [Strings](Strings)
 
 **Built-in Libraries and Functions**
 
