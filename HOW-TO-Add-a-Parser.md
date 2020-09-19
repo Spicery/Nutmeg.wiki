@@ -118,6 +118,11 @@ def csv_nutmeg_parser( file_object, match ):
    yield BindingCodelet( lhs=lhs, rhs=rhs )  # Cute way of returning an iterator!
 ```
 
+## Criticisms
+
+* This article does not make it clear that a header row is required - how could that be made optional?
+* If the CSV file is empty this would give an unpleasant failure message.
+* Discarding the first row seems like a bad idea. Wouldn't it be better to use named tuples for the rows, using the header row to pick the names?
 
 
 
