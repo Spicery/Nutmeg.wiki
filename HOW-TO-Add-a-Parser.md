@@ -30,7 +30,7 @@ And we need to edit `launcher.py` to import this file. We don't need to do anyth
 import csv_nutmeg_parser
 ```
 
-## Implementing the CSV Parser
+## What does the CSV Parser need to do?
 
 This lets us get on with the main task of actually parsing the file. Roughly speaking if we have a small CSV file `abbrevs.csv` that looks like this:
 
@@ -42,8 +42,13 @@ This lets us get on with the main task of actually parsing the file. Roughly spe
 
 We need it translated into codetrees that are the equivalent of this:
 ```
-const abbrevs = 
-    [['LOL','Lots of Love','Acronym'],['OMG','Opened My Gob','Initialism'],['KISS','Kept It Stupid, Sweet!','Acronym']];
+const abbrevs = (
+    [
+        ['LOL','Lots of Love','Acronym'],
+        ['OMG','Opened My Gob','Initialism'],
+        ['KISS','Kept It Stupid, Sweet!','Acronym']
+    ]
+);
 ```
 
 The codetree for `const abbrevs = ...` will be be a `BindingCodelet`, which has a left-hand side (lhs) and a right-hand side (rhs).
@@ -51,6 +56,39 @@ The codetree for `const abbrevs = ...` will be be a `BindingCodelet`, which has 
 BindingCodelet( 
    lhs = IdCodelet( name='abbrevs', reftype='const' ), 
    rhs = ...
+)
+```
+
+Lists are created using the built-in function "List". This are invoked through the `SyscallCodelet` which has two parameters - the name of the built-in and the arguments. A sequence of values is produced using the `SeqCodelet`. Our list of lists would look like this:
+```
+SyscallCodelet(
+    name = "List",
+    arguments = SeqCodelet(
+        SyscallCodelet( 
+            name = "List",
+            arguments = SeqCodelet(
+                StringConstantCodelet( 'LOL' ),
+                StringConstantCodelet( 'Lots of Love' ),
+                StringConstantCodelet( 'Acronym' )
+            )
+        ),        
+        SyscallCodelet( 
+            name = "List",
+            arguments = SeqCodelet(
+                StringConstantCodelet( 'OMG' ),
+                StringConstantCodelet( 'Opened My Gob' ),
+                StringConstantCodelet( 'Initialism' )
+            )
+        ),        
+        SyscallCodelet( 
+            name = "List",
+            arguments = SeqCodelet(
+                StringConstantCodelet( 'KISS' ),
+                StringConstantCodelet( 'Kept It Stupid, Sweet!' ),
+                StringConstantCodelet( 'Acronym' )
+            )
+        )
+    )
 )
 ```
 
