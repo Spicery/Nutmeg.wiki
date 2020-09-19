@@ -113,7 +113,7 @@ def csv_nutmeg_parser( file_object, match ):
        inner_lists.append( syscall )
    rhs = SyscallCodelet( name = "List", arguments = SeqCodelet( *inner_lists ) )
    lhs = IdCodelet( name=varname, reftype='const' )
-   return BindingCodelet( lhs=lhs, rhs=rhs )
+   yield BindingCodelet( lhs=lhs, rhs=rhs )  # Cute way of returning an iterator!
 ```
 
 
