@@ -1,5 +1,7 @@
 The Nutmeg compiler can compile a variety of files into the final program-bundle. It uses the file-extension to select a parser, whose job it is to generate a codetree. This gives us the ability to add special purpose mini-languages, or simply ingest file objects into the bundle, or even create  entirely new front-end languages for Nutmeg. In this how-to, we show how to add a parser for CSV ([comma-separated value](https://tools.ietf.org/html/rfc4180)) files.
 
+**WARNING: The API described in this page is a proposal that we are reviewing. It's not ready yet! (But hopefully will be very soon!)**
+
 ## The Goal
 
 When we have done this how-to, we will be able to compile CSV files into the program-bundle using the nutmegc command. At runtime this will make a variable available, with the same name as the CSV file, that contains a list of list of strings.
