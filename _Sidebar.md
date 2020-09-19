@@ -37,6 +37,10 @@
 * [Recursive Descent Parser](Recursive-Descent-Parser)
 * [Resolver](Resolver)
 
+**How-Tos**
+
+* [HOW TO Add a Parser](HOW_TO_Add_a_Parser)
+
 **Process**
 
 - [Contributing](Contributing)
