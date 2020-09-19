@@ -15,13 +15,13 @@ At the top-level, a Nutmeg parser is a Python function that will take a readable
 ```
 type NutmegParser = TextFileObject * Match -> Iterator<CodeTree>
 ```
-This function is then installed into the Nutmeg system using the [decorator](https://docs.python.org/3/glossary.html#term-decorator) `@NutmegParserExtension(REGEX_STRING)`, where the supplied regex is used to match the filename. This decorator can be loaded from the module `nutmeg_extensions`. The code that defines the extension also needs to be imported into the main-program of the nutmeg compiler, which is `launcher.py`.
+This function is then installed into the Nutmeg system using the [decorator](https://docs.python.org/3/glossary.html#term-decorator) `@NutmegParserExtension(REGEX_STRING)`, where the supplied regex is used to match the filename (using [fullmatch](https://docs.python.org/3/library/re.html?highlight=fullmatch#re.fullmatch)). This decorator can be loaded from the module `nutmeg_extensions`. The code that defines the extension also needs to be imported into the main-program of the nutmeg compiler, which is `launcher.py`.
 
 So our running CSV example will start with a CSV-parser file called (say) 'csv_nutmeg_parser.py` which defines a function csv_nutmeg_parser like this:
 ```
 from nutmeg_extensions import NutmegParserExtension
 
-@NutmegParserExtension('^(.*).csv$')
+@NutmegParserExtension(r'(.*)\.csv$')
 def csv_nutmeg_parser( file_object, match ):
    ...code returning codetree iterator...
 ```
@@ -67,30 +67,59 @@ SyscallCodelet(
         SyscallCodelet( 
             name = "List",
             arguments = SeqCodelet(
-                StringConstantCodelet( 'LOL' ),
-                StringConstantCodelet( 'Lots of Love' ),
-                StringConstantCodelet( 'Acronym' )
+                StringCodelet( value = 'LOL' ),
+                StringCodelet( value = 'Lots of Love' ),
+                StringCodelet( value = 'Acronym' )
             )
         ),        
         SyscallCodelet( 
             name = "List",
             arguments = SeqCodelet(
-                StringConstantCodelet( 'OMG' ),
-                StringConstantCodelet( 'Opened My Gob' ),
-                StringConstantCodelet( 'Initialism' )
+                StringCodelet( value = 'OMG' ),
+                StringCodelet( value = 'Opened My Gob' ),
+                StringCodelet( value = 'Initialism' )
             )
         ),        
         SyscallCodelet( 
             name = "List",
             arguments = SeqCodelet(
-                StringConstantCodelet( 'KISS' ),
-                StringConstantCodelet( 'Kept It Stupid, Sweet!' ),
-                StringConstantCodelet( 'Acronym' )
+                StringCodelet( value = 'KISS' ),
+                StringCodelet( value = 'Kept It Stupid, Sweet!' ),
+                StringCodelet( value = 'Acronym' )
             )
         )
     )
 )
 ```
+
+## Implementing the CSV Parser
+
+At this point we are ready to write the CSV parser in its entirety. We will use the `csv` Python library to do the heavy work of parsing the CSV file, so all we are left with is 'plumbing'.
+
+```
+import csv
+from nutmeg_extensions import NutmegParserExtension
+
+@NutmegParserExtension(r'(.*)\.csv$')
+def csv_nutmeg_parser( file_object, match ):
+   varname = match.group(1)
+   row_reader = csv.reader(file_object)
+   # Skip the first row
+   first_row = next( row_reader )
+   inner_lists = []
+   for row in row_reader:
+       seq = SeqCodelet( StringCodelet( value = rowitem ) for rowitem in row )
+       syscall = SyscallCodelet( name = "List", arguments = seq )
+       inner_lists.append( syscall )
+   rhs = SyscallCodelet( name = "List", arguments = SeqCodelet( *inner_lists ) )
+   lhs = IdCodelet( name=varname, reftype='const' )
+   return BindingCodelet( lhs=lhs, rhs=rhs )
+```
+
+
+
+
+
 
 
 
