@@ -11,24 +11,45 @@ For example, the following command will add a variable `data` to the `myprog.bun
 
 **Top Level**
 
-At the top-level, a Nutmeg parser is a Python function that will take a readable [text-file object](https://docs.python.org/3/glossary.html#term-file-object) and returns a code-tree iterator. Loosely speaking:
+At the top-level, a Nutmeg parser is a Python function that will take a readable [text-file object](https://docs.python.org/3/glossary.html#term-file-object) and a [match](https://docs.python.org/3/library/re.html?highlight=re#match-objects) against a file name and returns a code-tree iterator. Loosely speaking:
 ```
-type NutmegParser = TextFileObject -> Iterator<CodeTree>
+type NutmegParser = TextFileObject * Match -> Iterator<CodeTree>
 ```
 This function is then installed into the Nutmeg system using the [decorator](https://docs.python.org/3/glossary.html#term-decorator) `@NutmegParserExtension(REGEX_STRING)`, where the supplied regex is used to match the filename. This decorator can be loaded from the module `nutmeg_extensions`. The code that defines the extension also needs to be imported into the main-program of the nutmeg compiler, which is `launcher.py`.
 
 So our running CSV example will start with a CSV-parser file called (say) 'csv_nutmeg_parser.py` which defines a function csv_nutmeg_parser like this:
 ```
 from nutmeg_extensions import NutmegParserExtension
-...
-@NutmegParserExtension('.csv$')
-def csv_nutmeg_parser( file_object ):
+
+@NutmegParserExtension('^(.*).csv$')
+def csv_nutmeg_parser( file_object, match ):
    ...code returning codetree iterator...
 ```
 And we need to edit `launcher.py` to import this file. We don't need to do anything more than import the file because the decorator links the function into the necessary tables.
 ```
 import csv_nutmeg_parser
 ```
+
+***Implementing the CSV Parser***
+
+This lets us get on with the main task of actually parsing the file. Roughly speaking if we have a small CSV file `abbrevs.csv` that looks like this:
+
+| Abbreviation | Expansion              | Comment    |
+| :----------- | :--------              | :------    |
+| LOL          | Lots of Love           | Acronym    |
+| OMG          | Opened My Gob          | Initialism |
+| KISS         | Kept It Stupid, Sweet! | Acronym    |
+
+We need it translated into codetrees that are the equivalent of this:
+```
+const abbrevs = [['LOL','Lots of Love','Acronym'],['OMG','Opened My Gob','Initialism'],['KISS','Kept It Stupid, Sweet!','Acronym']];
+```
+
+
+
+
+
+
 
 
 
