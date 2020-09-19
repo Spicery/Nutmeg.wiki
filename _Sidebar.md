@@ -39,7 +39,7 @@
 
 **How-Tos**
 
-* [HOW TO Add a Parser](HOW_TO_Add_a_Parser)
+* [HOW TO Add a Parser](HOW-TO-Add-a-Parser)
 
 **Process**
 
