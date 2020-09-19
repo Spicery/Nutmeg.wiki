@@ -1,6 +1,6 @@
 The Nutmeg compiler can compile a variety of files into the final program-bundle. It uses the file-extension to select a parser, whose job it is to generate a codetree. This gives us the ability to add special purpose mini-languages, or simply ingest file objects into the bundle, or even create  entirely new front-end languages for Nutmeg. In this how-to, we show how to add a parser for CSV ([comma-separated value](https://tools.ietf.org/html/rfc4180)) files.
 
-**The Goal**
+## The Goal
 
 When we have done this how-to, we will be able to compile CSV files into the program-bundle using the nutmegc command. At runtime this will make a variable available, with the same name as the CSV file, that contains a list of list of strings.
 
@@ -9,7 +9,7 @@ For example, the following command will add a variable `data` to the `myprog.bun
 % nutmegc myprog.bundle data.csv myprog.nutmeg
 ```
 
-**Top Level**
+## Top Level
 
 At the top-level, a Nutmeg parser is a Python function that will take a readable [text-file object](https://docs.python.org/3/glossary.html#term-file-object) and a [match](https://docs.python.org/3/library/re.html?highlight=re#match-objects) against a file name and returns a code-tree iterator. Loosely speaking:
 ```
@@ -30,7 +30,7 @@ And we need to edit `launcher.py` to import this file. We don't need to do anyth
 import csv_nutmeg_parser
 ```
 
-***Implementing the CSV Parser***
+## Implementing the CSV Parser
 
 This lets us get on with the main task of actually parsing the file. Roughly speaking if we have a small CSV file `abbrevs.csv` that looks like this:
 
@@ -42,7 +42,16 @@ This lets us get on with the main task of actually parsing the file. Roughly spe
 
 We need it translated into codetrees that are the equivalent of this:
 ```
-const abbrevs = [['LOL','Lots of Love','Acronym'],['OMG','Opened My Gob','Initialism'],['KISS','Kept It Stupid, Sweet!','Acronym']];
+const abbrevs = 
+    [['LOL','Lots of Love','Acronym'],['OMG','Opened My Gob','Initialism'],['KISS','Kept It Stupid, Sweet!','Acronym']];
+```
+
+The codetree for `const abbrevs = ...` will be be a `BindingCodelet`, which has a left-hand side (lhs) and a right-hand side (rhs).
+```
+BindingCodelet( 
+   lhs = IdCodelet( name='abbrevs', reftype='const' ), 
+   rhs = ...
+)
 ```
 
 
