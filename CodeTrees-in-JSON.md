@@ -13,7 +13,7 @@ when writing documents. However it is really a synonym for being a subtype.
  *  Every codelet has a (required) property "kind".
 
 ## Literal Constants 
- * Constants uniquely have the (required) property "value".
+ * Constants uniquely have the (required) property "value", _which is always string-valued_, even for integers or booleans.
  * No other codelet may have that property.
  * Constants may have auxilliary properties that tell us how to decode the "value" property e.g. "radix" or "format"
  * Examples 
