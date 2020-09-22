@@ -26,6 +26,7 @@ when writing documents. However it is really a synonym for being a subtype.
 
 ## Identifiers (IDs)
  * Identifiers can be introduced (var, val, const), used for their value (get) or may be assigned to (set). This is described by the "reftype" property.
+ * Resolving will remove "const" and "val" reftypes in favour of "var" and two boolean properties: "nonassignable" and "immutable". The "val" reftype adds `"nonassignable": true` and "const" adds `"immutable": true`.
  * Examples
    - `{ "kind" : "id", "name" : "x", "reftype" : "get|set|var|val|const" }`
  * Python constructors (from codetree)
