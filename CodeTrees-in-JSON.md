@@ -13,25 +13,23 @@ when writing documents. However it is really a synonym for being a subtype.
  *  Every codelet has a (required) property "kind".
 
 ## Literal Constants 
- *	Constants uniquely have the (required) property "value".
- * 	No other codelet may have that property.
- *	Constants may have auxilliary properties that tell us how to 
-	decode the "value" property e.g. "radix" or "format"
+ * Constants uniquely have the (required) property "value".
+ * No other codelet may have that property.
+ * Constants may have auxilliary properties that tell us how to decode the "value" property e.g. "radix" or "format"
  * Examples 
-	- `{ "kind": "string", "value" : "hello, world!" }`
-	- `{ "kind": "int", "radix": 10, "value": "727823" }`
-	- `{ "kind": "date", "format": "YYYY-MM-DD", "value": "2020-06-04" }`
+   - `{ "kind": "string", "value" : "hello, world!" }`
+   - `{ "kind": "int", "radix": 10, "value": "727823" }`
+   - `{ "kind": "date", "format": "YYYY-MM-DD", "value": "2020-06-04" }`
  * Python constructors
-        - `StringCodelet( "hello, world!" ), StringCodelet( value="hello, world!" )`
-        - `IntCodelet(727823), IntCodelet(radix='10', value='727823')`
+   - `StringCodelet( "hello, world!" ), StringCodelet( value="hello, world!" )`
+   - `IntCodelet(727823), IntCodelet(radix='10', value='727823')`
 
 ## Identifiers (IDs)
- *	Identifiers can be introduced (var), used for their value (get) or
-	may be assigned to (set). This is described by the "reftype" property.
- * 	Examples
-	 - `{ "kind" : "id", "name" : "x", "reftype" : "get|set|var|val|const" }`
- *      Python constructors
-         - `IdCodelet( name='x', reftype='const' )`
+ * Identifiers can be introduced (var), used for their value (get) or may be assigned to (set). This is described by the "reftype" property.
+ * Examples
+   - `{ "kind" : "id", "name" : "x", "reftype" : "get|set|var|val|const" }`
+ * Python constructors
+   - `IdCodelet( name='x', reftype='const' )`
 
 ## Sequences (seq)
 
@@ -49,9 +47,9 @@ when writing documents. However it is really a synonym for being a subtype.
 
 
 ## Binding
- * 	Bindings perform a one-way pattern-matching. 
- *	Examples
-	 - `{ "kind" : "bind", "lhs" : PATTERN, "rhs" : EXPRESSION }`
+ * Bindings perform a one-way pattern-matching. 
+ * Examples
+   - `{ "kind" : "bind", "lhs" : PATTERN, "rhs" : EXPRESSION }`
 
 ## If
 
