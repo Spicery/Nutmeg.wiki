@@ -25,7 +25,7 @@ when writing documents. However it is really a synonym for being a subtype.
    - `IntCodelet(727823), IntCodelet(radix='10', value='727823')`
 
 ## Identifiers (IDs)
- * Identifiers can be introduced (var), used for their value (get) or may be assigned to (set). This is described by the "reftype" property.
+ * Identifiers can be introduced (var, val, const), used for their value (get) or may be assigned to (set). This is described by the "reftype" property.
  * Examples
    - `{ "kind" : "id", "name" : "x", "reftype" : "get|set|var|val|const" }`
  * Python constructors (from codetree)
