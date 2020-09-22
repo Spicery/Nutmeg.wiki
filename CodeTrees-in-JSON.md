@@ -20,7 +20,7 @@ when writing documents. However it is really a synonym for being a subtype.
    - `{ "kind": "string", "value" : "hello, world!" }`
    - `{ "kind": "int", "radix": 10, "value": "727823" }`
    - `{ "kind": "date", "format": "YYYY-MM-DD", "value": "2020-06-04" }`
- * Python constructors
+ * Python constructors (from codetree)
    - `StringCodelet( "hello, world!" ), StringCodelet( value="hello, world!" )`
    - `IntCodelet(727823), IntCodelet(radix='10', value='727823')`
 
@@ -28,7 +28,7 @@ when writing documents. However it is really a synonym for being a subtype.
  * Identifiers can be introduced (var), used for their value (get) or may be assigned to (set). This is described by the "reftype" property.
  * Examples
    - `{ "kind" : "id", "name" : "x", "reftype" : "get|set|var|val|const" }`
- * Python constructors
+ * Python constructors (from codetree)
    - `IdCodelet( name='x', reftype='const' )`
 
 ## Sequences (seq)
@@ -40,7 +40,7 @@ when writing documents. However it is really a synonym for being a subtype.
 * Examples
   - `{ "kind": "seq", "body": [ { "kind": "int", "value": "1" }, { "kind": "int", "value": "2" } }`
   - `{ "kind": "seq", "body": [] }` - the empty sequence
-* Python constructors
+* Python constructors (from codetree)
   - `SeqCodelet( IntCodelet( 1 ), IntCodelet( 2 ) )`
   - `SeqCodelet( body=[ IntCodelet( 1 ), IntCodelet( 2 ) ] )`
   - `SeqCodelet() ### the empty sequence`
