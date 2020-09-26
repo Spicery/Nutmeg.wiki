@@ -5,6 +5,8 @@
   * https://code.visualstudio.com/api/get-started/your-first-extension
   * https://code.visualstudio.com/api/language-extensions/syntax-highlight-guide
   * https://code.visualstudio.com/api/language-extensions/language-configuration-guide
+* Textmate grammar
+  * And unfortunately you need to understand this https://macromates.com/manual/en/language_grammars
 
 ## Experimenting
 
