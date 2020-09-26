@@ -35,7 +35,20 @@ The full pipeline is illustrated in the next picture, which gives snapshots of t
 
 ![Full pipeline of compiler components](pipeline1.png)
 
+## The Bundle File
 
+The bundle file is a SQLITE database, which is to say a single file that can be used like a SQL database. The bundle contains the compiled Nutmeg source code _plus_ file-like assets (images, CSV data etc) that the program might need at run-time. This is intended to make it possible to deliver a wide variety of programs as a single file.
+
+The key table is called Bindings, which maps the name of variables from the source files into their compiled JSON form. 
+
+| IdName | Value |
+| :----- | :---- |
+| hello  | { "kind": "function", "parameters": { "kind": "seq", "body": [] }, "body": { "kind": "syscall", "name": "println", "arguments": { "kind": "id", "name": "msg", "reftype": "get" } } } |
+| msg    | { "kind": "string", "value": "hello, world!" } |
+
+Another table called EntryPoints, tells the runner which variables needed to be loaded from the Bindings table for a given entry-point. This means that a single bundle can contain multiple programs (entry-points) that have a lot of shared libraries but when a particular program runs only the stuff that it needs actually gets loaded.
 
 ## The Runner
+
+The runner 
 
