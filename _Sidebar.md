@@ -7,15 +7,17 @@
 
 **Language Features**
 
+- [Allocators](Allocators)
 - [Assignments](Assignments)
 - [Bindings](Bindings)
+- [Capsules (Proposed)](Capsules)
 - [Comments](Comments)
 - [Copy by Snapshot](Copy-by-Snapshot)
 - [Declarations](Declarations)
-- [Identifiers](Identifiers)
-- [Strings](Strings)
 - [Finesses](Finesses)
+- [Identifiers](Identifiers)
 - [Return Statements](Return-Statements)
+- [Strings](Strings)
 
 **Built-in Libraries and Functions**
 
@@ -23,7 +25,7 @@
 * [Ranges](Ranges)
 * [System Functions](System-Functions)
 
-**Implementation Features**
+**Implementation**
 
 * [Autoconversion](Autoconversion)
 * [Bundle Files](Bundle-Files)
@@ -34,6 +36,10 @@
 * [Peekable Pushable Generators](Peekable-Pushable-Generators)
 * [Recursive Descent Parser](Recursive-Descent-Parser)
 * [Resolver](Resolver)
+
+**How-Tos**
+
+* [HOW TO Add a Parser](HOW-TO-Add-a-Parser)
 
 **Process**
 

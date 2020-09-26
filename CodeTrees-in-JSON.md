@@ -13,20 +13,24 @@ when writing documents. However it is really a synonym for being a subtype.
  *  Every codelet has a (required) property "kind".
 
 ## Literal Constants 
- *	Constants uniquely have the (required) property "value".
- * 	No other codelet may have that property.
- *	Constants may have auxilliary properties that tell us how to 
-	decode the "value" property e.g. "radix" or "format"
+ * Constants uniquely have the (required) property "value", _which is always string-valued_, even for integers or booleans.
+ * No other codelet may have that property.
+ * Constants may have auxilliary properties that tell us how to decode the "value" property e.g. "radix" or "format"
  * Examples 
-	- `{ "kind": "string", "value" : "hello, world!" }`
-	- `{ "kind": "int", "radix": 10, "value": "727823" }`
-	- `{ "kind": "date", "format": "YYYY-MM-DD", "value": "2020-06-04" }`
+   - `{ "kind": "string", "value" : "hello, world!" }`
+   - `{ "kind": "int", "radix": 10, "value": "727823" }`
+   - `{ "kind": "date", "format": "YYYY-MM-DD", "value": "2020-06-04" }`
+ * Python constructors (from codetree)
+   - `StringCodelet( "hello, world!" ), StringCodelet( value="hello, world!" )`
+   - `IntCodelet(727823), IntCodelet(radix='10', value='727823')`
 
 ## Identifiers (IDs)
- *	Identifiers can be introduced (var), used for their value (get) or
-	may be assigned to (set). This is described by the "reftype" property.
- * 	Examples
-	 - `{ "kind" : "id", "name" : "x", "reftype" : "get|set|var" }`
+ * Identifiers can be introduced (var, val, const), used for their value (get) or may be assigned to (set). This is described by the "reftype" property.
+ * Resolving will remove "var", "const" and "val" reftypes in favour of "new" and two boolean properties: "nonassignable" and "immutable". The "val" reftype adds `"nonassignable": true` and "const" adds `"immutable": true`.
+ * Examples
+   - `{ "kind" : "id", "name" : "x", "reftype" : "val" }` which becomes after resolution `{ "kind" : "id", "name" : "x", "reftype" : "new", "nonassignable": true, "immutable": false }`
+ * Python constructors (from codetree)
+   - `IdCodelet( name='x', reftype='const' )`
 
 ## Sequences (seq)
 
@@ -37,12 +41,16 @@ when writing documents. However it is really a synonym for being a subtype.
 * Examples
   - `{ "kind": "seq", "body": [ { "kind": "int", "value": "1" }, { "kind": "int", "value": "2" } }`
   - `{ "kind": "seq", "body": [] }` - the empty sequence
+* Python constructors (from codetree)
+  - `SeqCodelet( IntCodelet( 1 ), IntCodelet( 2 ) )`
+  - `SeqCodelet( body=[ IntCodelet( 1 ), IntCodelet( 2 ) ] )`
+  - `SeqCodelet() ### the empty sequence`
 
 
 ## Binding
- * 	Bindings perform a one-way pattern-matching. 
- *	Examples
-	 - `{ "kind" : "bind", "lhs" : PATTERN, "rhs" : EXPRESSION }`
+ * Bindings perform a one-way pattern-matching. 
+ * Examples
+   - `{ "kind" : "bind", "lhs" : PATTERN, "rhs" : EXPRESSION }`
 
 ## If
 
