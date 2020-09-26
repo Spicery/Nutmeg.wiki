@@ -59,5 +59,5 @@ The runner will load all the bindings that are required by the entry-point into 
 ## Secondary Use - Visualising the Runlet Graphs
 
 To help with debugging, Runlet graphs can be dumped in graphviz format, which is an ASCII format, using the `--graphviz` option. Here is an output showing the code generated for an iteration over a half-open range:
-
+<img src="loop.jpg" height="300">
 ![Loop visualized as a graph via the dot program](loop.jpg)
