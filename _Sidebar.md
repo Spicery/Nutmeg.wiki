@@ -27,6 +27,7 @@
 
 **Implementation**
 
+* [Architecture in one page](Architecture)
 * [Autoconversion](Autoconversion)
 * [Bundle Files](Bundle-Files)
 * [Code-Trees](CodeTrees-in-JSON)
