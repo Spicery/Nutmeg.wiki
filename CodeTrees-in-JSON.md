@@ -73,8 +73,14 @@ when writing documents. However it is really a synonym for being a subtype.
 
 * Used to represent calls to built-in functions
 * Examples
-  - `{"kind": "syscall", "name": "currentDirectory", "arguments: [] }`
+  - `{"kind": "syscall", "name": "currentDirectory", "arguments": [] }`
   - See [Extended Example](https://github.com/Spicery/Nutmeg/wiki/Codetree-Examples:-Syscall)
+
+## Call (kind: call)
+
+* Used to represent calls to variables
+* Examples
+  - `{"kind": "call", "function": { "kind": "id", "name": "f", "reftype": "get"}, "arguments": [] }`
 
 
 ## Function Objects
