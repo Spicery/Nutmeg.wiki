@@ -12,6 +12,12 @@ Name of an identifier | Code-tree value (JSON)
 
 ## Table EntryPoints
 
-IdName | LoadSequence
+| IdName |
+| -------|
+| Name of an identifier that may be used as an entry-point |
+
+# Table DependsOn
+
+IdName | Needs
 -------|-------------
-Name of an identifier that may be used as an entry-point | List of identifiers to load (JSON Array<String>)
+Name of an identifier that may be used as an entry-point | Identifier that must be loaded to support it
