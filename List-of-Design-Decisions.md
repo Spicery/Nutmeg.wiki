@@ -1,6 +1,10 @@
 In reverse chronological order:
 
 ---------------
+**04 Oct 2020**
+* To reduce the overuse of the word 'function' the "kind":"function" is now "kind":"lambda"
+
+---------------
 **02 Sep 2020**
 * Modifier `local` replaces `private` as the latter is reserved for actor-like semantics.
 
