@@ -31,7 +31,7 @@ We might expect this to generate annotations like:
     "kind": "binding",
     "lhs": { "kind": "id", "name": "K", "reftype": "var", "scope": "global"  },
     "rhs": {
-        "kind": "function",
+        "kind": "lambda",
         "parameters": { "kind": "id", "name": "x", "reftype": "var", "scope": "captured", "label": 0 },
         "body": {
             "kind": "function",
@@ -65,7 +65,7 @@ In our example of the combinator "K", this would lead to the following additiona
     "kind": "binding",
     "lhs": { "kind": "id", "name": "K", "reftype": "var", "scope": "global", "protection": ["readonly", "immutable"] },
     "rhs": {
-        "kind": "function",
+        "kind": "lambda",
         "parameters": { "kind": "id", "name": "x", "reftype": "var", "scope": "captured", "protection": ["readonly"], "label": 0 },
         "body": {
             "kind": "function",
@@ -92,10 +92,10 @@ enddef
     "kind": "binding",
     "lhs": { "kind": "id", "name": "K", "reftype": "var", "scope": "global", "protection": ["readonly", "immutable"] },
     "rhs": {
-        "kind": "function",
+        "kind": "lambda",
         "parameters": { "kind": "id", "name": "x", "reftype": "var", "scope": "captured", "protection": ["readonly"], "label": 0 },
         "body": {
-            "kind": "function",
+            "kind": "lambda",
             "parameters": { "kind": "id", "name": "_", "reftype": "var", "scope": "local", "protection": ["readonly"], "discard": true },
             "body": { "kind": "id", "name": "x", "reftype": "get", "scope": "captured", "protection": ["readonly"], , "label": 0 }
         }
