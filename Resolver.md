@@ -34,7 +34,7 @@ We might expect this to generate annotations like:
         "kind": "lambda",
         "parameters": { "kind": "id", "name": "x", "reftype": "var", "scope": "captured", "label": 0 },
         "body": {
-            "kind": "function",
+            "kind": "lambda",
             "parameters": { "kind": "id", "name": "y", "reftype": "var", "scope": "local", "label": 1 },
             "body": { "kind": "id", "name": "x", "reftype": "get", "scope": "captured", "label": 0 }
         }
