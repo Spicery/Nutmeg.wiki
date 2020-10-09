@@ -37,6 +37,7 @@
 * [Peekable Pushable Generators](Peekable-Pushable-Generators)
 * [Recursive Descent Parser](Recursive-Descent-Parser)
 * [Resolver](Resolver)
+* [Walkthrough of Hello-World](Walkthrough-of-How-Nutmeg-Compiles-and-Runs-%22Hello-World%22)
 
 **How-Tos**
 
