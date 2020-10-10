@@ -210,13 +210,23 @@ In this case, Optimization simply adds `"nargs": 0` and `"nlocals": 0` to the la
 }
 ```
 
-## Bundler
+## Bundling
 
 The bundler's job is to insert the output of the code-generator into the `Bindings` table of the bundle file. To do this, it finds top-level "bind" objects, splits them into variable name and body, and adds them as a row in the table. Here's a picture of the Bindings table for this program.
 
 ![Shows the Bindings table for the hello.nutmeg program](Bindings_Table.png)
 
+## Tracing
 
+It is desirable to limit the code loaded by the runtime engine at startup to code that's actually required. The Tracer's job is to pre-compute the complete set of dependencies for any declared entry-point. This speeds up loading and reduces the size of the runtime and it is needed for a couple of use cases e.g. (1) a bundle that support multiple programs (entry-points) that share a big library or (2) when you only need a few functions from a large library.
+
+An entry-point is created by the -e option for the `nutmegc` command. You can use this option as many times as you like and each one adds an entry into the EntryPoints table. 
+
+![A screenshot of the EntryPoint table as shown by DB Browser for SQLITE](EntryPoint_Table.png)
+
+For each entrypoint, the Tracer records all the variables it directly or indirectly depends on in the `DependsOn` table. Obviously in the case of Hello-World, the `hello` function does not depend on anything else, other than itself. So this is a particularly short table!
+
+![Screenshot of the single row of the DependsOn table for the hello-world program](DependsOn_Table.png)
 
 
 
