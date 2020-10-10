@@ -74,7 +74,7 @@ For each source file, the compiler selects an _appropriate_ parser based on the 
 | *.nutmeg       | dot_nutmeg_parser.py | The main custom syntax for writing Nutmeg programs  |
 | *.txt          | dot_txt_parser.py    | An example for defining a static text variable      |
 
-In this case, there's only one source file, `hello.nutmeg` and that is transformed. The output of all parsers has to be a [codetree](CodeTrees-in-JSON). Subsequent stages to parsing add extra information into the tree and can even transform it radically. Codetrees have a canonical JSON export format. In this case the `hello.nutmeg` code is transformed into the following codetree.
+In this case, there's only one source file, `hello.nutmeg` and that is transformed. The output of all parsers has to be a [codetree](CodeTrees-in-JSON). Subsequent stages to parsing add extra information into the tree and can even transform it radically. Codetrees have a canonical JSON export format. In this case the `hello.nutmeg` code is transformed into the following codetree - as we can see, even a small program generates quite a verbose result!
 
 ```json
 {
@@ -105,6 +105,80 @@ In this case, there's only one source file, `hello.nutmeg` and that is transform
     }
 }
 ```
+
+## Resolution
+
+The primary purpose of the Resolver is to annotate the variables (kind "id") of the code-tree, so that stages know whether they are global or local and whether they have special properties, such as non-assignability. 
+
+In this case the Resolver makes two changes to the code-tree - it marks the variable `hello` as having `"scope": "global"` and similarly it marks the variable `println`. The latter change is important as it allows the Optimizer to identify `println` as a built-in function (and we haven't got a better mechanism in place yet.)
+
+```json
+{
+    "kind": "binding",
+    "lhs": {
+        "kind": "id",
+        "name": "hello",
+        "reftype": "val",
+        "scope": "global"
+    },
+    "rhs": {
+        "body": {
+            "arguments": {
+                "kind": "string",
+                "value": "Hello, world!"
+            },
+            "function": {
+                "kind": "id",
+                "name": "println",
+                "reftype": "get",
+                "scope": "global"
+            },
+            "kind": "call"
+        },
+        "kind": "lambda",
+        "parameters": {
+            "body": [],
+            "kind": "seq"
+        }
+    }
+}
+```
+
+## Optimization
+
+At this time, the optimizer has only a single job, which is identifying built-in functions; obviously this will be expanded in the future! In our example, this spots that the call of `println` can be transformed into a call to a built-in.
+
+```json
+{
+    "kind": "binding",
+    "lhs": {
+        "kind": "id",
+        "name": "hello",
+        "reftype": "val",
+        "scope": "global"
+    },
+    "rhs": {
+        "body": {
+            "arguments": {
+                "kind": "string",
+                "value": "Hello, world!"
+            },
+            "kind": "syscall",
+            "name": "println"
+        },
+        "kind": "lambda",
+        "parameters": {
+            "body": [],
+            "kind": "seq"
+        }
+    }
+}
+```
+
+
+
+
+
 
 
 
