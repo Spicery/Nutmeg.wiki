@@ -1,6 +1,6 @@
 # Overview
 
-In this wiki article, we show how the `nutmegc` and `nutmeg` commands work together to compile and then run the very simple program `hello.nutmeg`. Here's the code for the program. Even though it is a simple program, the compiler has a lot of work to do :)
+In this developer-oriented article, we show how the `nutmegc` and `nutmeg` commands work together to compile and then run the very simple program `hello.nutmeg`. Here's the code for the program. Even though it is a simple program, the compiler has a lot of work to do :)
 ```
 def hello():
     println( 'Hello, world!' )
@@ -48,10 +48,9 @@ case $1 in
 esac
 ```
 
-
 # Compilation
 
-The nutmeg compiler invoked by `nutmegc` runs the code through a sequence of transformations, namely:
+The nutmeg compiler invoked by `nutmegc` coordinates a pipeline of transformations, whose effect is to digest the source code and populate the bundle with the results. The transformations are:
 
   * Parser
   * Resolver
@@ -60,9 +59,10 @@ The nutmeg compiler invoked by `nutmegc` runs the code through a sequence of tra
   * Bundler
   * Tracer
 
-Each of these stages can be individually invoked and tested, so you can follow what is happening without too much trouble.
+Each of these stages can be individually invoked and tested, so you can troubleshoot an individual stage without too much trouble. In addition to these stages the compiler (currently) inserts a copy of the compiled source into the bundle in the table SourceFiles, as shown in the image below.
 
-TO BE CONTINUED
+![Screen capture of the SourceFiles table in hello.bundle](SourceFiles.png)
+
 
 
 
