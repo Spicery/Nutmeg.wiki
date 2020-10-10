@@ -266,6 +266,33 @@ This can be turned into a PNG image like this:
 
 ![Graphviz image of the runlet graph for hello-world program](hello.png)
 
+The above image shows that the `hello` function turns into 5 runlets aka instructions. [Aside: this is not very good but hey, early days! In particular the lock/unlock instructions are there to protect 'bad' access to the stack and a bit of analysis would eliminate them.]
+
+Executing this graph simply runs through until the return instruction is encountered, which will then cause the RuntimeEngine to return to a previously invisible system function. This secret function throws a special exception which is neatly trapped, bringing the whole engine to a timely halt. Here's the code that does that, slightly edited for clarity hee.
+
+```cs
+try {
+    //  Add secret function to bring machine to halt!
+    Runlet currentInstruction = new LockRunlet( new CallQRunlet( fwc, new HaltRunlet( usePrint ) ) );    
+    //  Main loop
+    while (true) {
+        currentInstruction = currentInstruction.ExecuteRunlet( this );
+    }
+} catch (NormalExitNutmegException) {
+    //  Normal exit.
+} finally {
+    if (Debug) stdErr.WriteLine( $"Bye, bye ..." );
+}
+```
+
+The net effect is for the running program to do exactly what is expected ....
+
+```bash
+% nutmeg hello.bundle 
+Hello, world!
+% 
+```
+
 
 
 
