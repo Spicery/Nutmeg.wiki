@@ -175,6 +175,42 @@ At this time, the optimizer has only a single job, which is identifying built-in
 }
 ```
 
+## Code Generation
+
+Nutmeg doesn't generate native code! So code-generation means annotating the code-tree with any analysis needed for the runtime engine to execute the code using it's simple execution model. At the time of writing this means determining how many arguments are consumed by a function and how big the call-stack frame needs to be for a function. It also associates local variables with call-stack slots but that isn't actually used in this walkthrough.
+
+In this case, Optimization simply adds `"nargs": 0` and `"nlocals": 0` to the lambda-object. 
+
+```json
+{
+    "kind": "binding",
+    "lhs": {
+        "kind": "id",
+        "name": "hello",
+        "reftype": "val",
+        "scope": "global"
+    },
+    "rhs": {
+        "body": {
+            "arguments": {
+                "kind": "string",
+                "value": "Hello, world!"
+            },
+            "kind": "syscall",
+            "name": "println"
+        },
+        "kind": "lambda",
+        "nargs": 0,
+        "nlocals": 0,
+        "parameters": {
+            "body": [],
+            "kind": "seq"
+        }
+    }
+}
+```
+
+## Bundler
 
 
 
