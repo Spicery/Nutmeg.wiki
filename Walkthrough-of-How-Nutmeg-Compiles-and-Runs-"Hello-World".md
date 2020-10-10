@@ -50,7 +50,7 @@ esac
 
 # Compilation
 
-The nutmeg compiler invoked by `nutmegc` coordinates a pipeline of transformations, whose effect is to digest the source code and populate the bundle with the results. The transformations are:
+The nutmeg compiler invoked by `nutmegc` processes each supplied source-file in turn. For each file, it coordinates a pipeline of transformations, whose effect is to digest the source code and populate the bundle with the results. The transformations are:
 
   * Parser
   * Resolver
@@ -59,9 +59,52 @@ The nutmeg compiler invoked by `nutmegc` coordinates a pipeline of transformatio
   * Bundler
   * Tracer
 
-Each of these stages can be individually invoked and tested, so you can troubleshoot an individual stage without too much trouble. In addition to these stages the compiler (currently) inserts a copy of the compiled source into the bundle in the table SourceFiles, as shown in the image below.
+Each of these stages can be individually invoked and tested, so you can troubleshoot an individual stage without too much trouble. 
+
+In addition to these stages the compiler (currently) inserts a copy of the compiled source into the bundle in the table SourceFiles, which is mainly intended to provide context for runtime errors. Here's a screenshot of that table in the final bundle, taken using ['DB Browser for SQLITE'](https://sqlitebrowser.org/).
 
 ![Screen capture of the SourceFiles table in hello.bundle](SourceFiles.png)
+
+## Parsing
+
+For each source file, the compiler selects an _appropriate_ parser based on the file extension. At the present time there are just two parsers:
+
+| File Extension | Defined In           | Meaning                                             |
+| -------------- | -------------------- | ----------------------------------------------------|
+| *.nutmeg       | dot_nutmeg_parser.py | The main custom syntax for writing Nutmeg programs  |
+| *.txt          | dot_txt_parser.py    | An example for defining a static text variable      |
+
+In this case, there's only one source file, `hello.nutmeg` and that is transformed. The output of all parsers has to be a [codetree](CodeTrees-in-JSON). Subsequent stages to parsing add extra information into the tree and can even transform it radically. Codetrees have a canonical JSON export format. In this case the `hello.nutmeg` code is transformed into the following codetree.
+
+```json
+{
+    "kind": "binding",
+    "lhs": {
+        "kind": "id",
+        "name": "hello",
+        "reftype": "val"
+    },
+    "rhs": {
+        "body": {
+            "arguments": {
+                "kind": "string",
+                "value": "Hello, world!"
+            },
+            "function": {
+                "kind": "id",
+                "name": "println",
+                "reftype": "get"
+            },
+            "kind": "call"
+        },
+        "kind": "lambda",
+        "parameters": {
+            "body": [],
+            "kind": "seq"
+        }
+    }
+}
+```
 
 
 
