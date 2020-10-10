@@ -229,6 +229,43 @@ For each entrypoint, the Tracer records all the variables it directly or indirec
 ![Screenshot of the single row of the DependsOn table for the hello-world program](DependsOn_Table.png)
 
 
+# Runner
+
+Having completed the compilation of the hello-world program, we are now in a position to run it. Because there is only a single entry-point, the runner is able to start the program without an explicit entry-point being specified. The runner starts by loading all the bindings that are named by the `DependsOn` table for the given entry-point. In our example, this is simply the `hello` bindings itself!
+
+Each binding is loaded into a runtime global-dictionary. This global-dictionary maps from the name of a global variable into an `Ident` object, which is essentially just a trivial reference that points to the runnable-code or `Runlet`, which is the runtime-form of a code-tree. Loading the global-dictionary is actually a fairly complicated process.
+
+The first phase is that blank `Ident` objects are inserted into the global-dictionary for each variable. This pre-population helps to avoids problems with recursive functions. The second phase is to compile each code-tree into a `Runlet`. `Runlet`s are instruction-like objects that are threaded together into a graph that mimics the control flow of a program - each `Runlet` linking to the next. This threading makes the innermost execution loop simple:
+
+```cs
+// Taken from RuntimeEngine.cs, method RuntimeEngine#StartFromCodelet 
+while (true) {
+    currentInstruction = currentInstruction.ExecuteRunlet( this );
+}
+```
+
+Because the Runlets form complicated graphs, they can't easily be rendered as a JSON object. Instead we are able to render them using [graphviz](https://graphviz.org/). The option `--graphviz=_VARIABLE_` is used to do this:
+
+```bash
+% nutmeg --graphviz=hello hello.bundle
+digraph hello {
+"0. Function" -> { "1. Lock" }
+"1. Lock" -> { "2. PushQ Hello, world!" }
+"2. PushQ Hello, world!" -> { "3. SysPrintln" }
+"3. SysPrintln" -> { "4. Unlock" }
+"4. Unlock" -> { "5. Return" }
+"5. Return" -> { }
+}
+```
+
+This can be turned into a PNG image like this:
+
+```bash
+% nutmeg --graphviz=hello hello.bundle | dot -Tpng > hello.png
+```
+
+![Graphviz image of the runlet graph for hello-world program](hello.png)
+
 
 
 
