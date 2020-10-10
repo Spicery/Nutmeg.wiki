@@ -21,13 +21,32 @@ This command is implemented via a bash-script that is installed on a folder on t
 
 The launcher is installed in Nutmeg's main installation folder. For the purposes of this article, this is referred to as `${NUTMEG_HOME}` and by default this is '/opt/nutmeg'. The actual location is buried in `/opt/nutmeg/libexec/nutmeg/compiler`- and this somewhat complicated looking path has been selected for compatibility with both Ubuntu Snap installs and RPM-style installs.
 
+Here's what the script looks like. Note that the subcommand `compile` is passed through to the Python launcher; these subcommands tell the launcher what to do. In this case it is running the compiler.
+```bash
+#!/bin/bash
+exec /opt/nutmeg/libexec/nutmeg/compiler/nutmeg compile $*
+```
+
 ## The nutmeg command
 
 The command for running the compiled program is:
 ```bash
 % nutmeg hello.bundle
 ```
-This command is also implemented by a bash-script. This script checks if the next argument is a subcommand for the compiler or not. If it is for the compiler, it uses `exec` to chain into the nutmeg launcher. In this case, there is not a compiler-subcommand and the script uses exec to chain into Nutmeg's runner. This is also a native executable under ${NUTMEG_HOME}
+This command is also implemented by a bash-script. This script checks if the next argument is a subcommand for the compiler or not. If it is for the compiler, it uses `exec` to chain into the nutmeg launcher. In this case, there is not a compiler-subcommand and the script uses exec to chain into Nutmeg's runner. This is also a native executable under ${NUTMEG_HOME}.
+
+Here's what the script looks like:
+```bash
+#!/bin/bash
+case $1 in
+    compile|parse|resolve|optimize|codegen|bundle|trace)
+    exec /opt/nutmeg/libexec/nutmeg/compiler/nutmeg $*
+    ;;
+    *)
+    exec /opt/nutmeg/libexec/nutmeg/runner/NutmegRunner $*
+    ;;
+esac
+```
 
 
 # Compilation
