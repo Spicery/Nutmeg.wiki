@@ -212,7 +212,9 @@ In this case, Optimization simply adds `"nargs": 0` and `"nlocals": 0` to the la
 
 ## Bundler
 
+The bundler's job is to insert the output of the code-generator into the `Bindings` table of the bundle file. To do this, it finds top-level "bind" objects, splits them into variable name and body, and adds them as a row in the table. Here's a picture of the Bindings table for this program.
 
+![Shows the Bindings table for the hello.nutmeg program](Bindings_Table.png)
 
 
 
