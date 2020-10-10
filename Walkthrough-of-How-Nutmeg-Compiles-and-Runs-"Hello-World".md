@@ -63,7 +63,7 @@ Each of these stages can be individually invoked and tested, so you can troubles
 
 In addition to these stages the compiler (currently) inserts a copy of the compiled source into the bundle in the table SourceFiles, which is mainly intended to provide context for runtime errors. Here's a screenshot of that table in the final bundle, taken using ['DB Browser for SQLITE'](https://sqlitebrowser.org/).
 
-![Screen capture of the SourceFiles table in hello.bundle](SourceFiles.png)
+![Screen capture of the SourceFiles table in hello.bundle](SourceFiles_Table.png)
 
 ## Parsing
 
@@ -222,7 +222,7 @@ It is desirable to limit the code loaded by the runtime engine at startup to cod
 
 An entry-point is created by the -e option for the `nutmegc` command. You can use this option as many times as you like and each one adds an entry into the EntryPoints table. 
 
-![A screenshot of the EntryPoint table as shown by DB Browser for SQLITE](EntryPoint_Table.png)
+![A screenshot of the EntryPoint table as shown by DB Browser for SQLITE](EntryPoints_Table.png)
 
 For each entrypoint, the Tracer records all the variables it directly or indirectly depends on in the `DependsOn` table. Obviously in the case of Hello-World, the `hello` function does not depend on anything else, other than itself. So this is a particularly short table!
 
