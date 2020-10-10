@@ -27,7 +27,7 @@ The command for running the compiled program is:
 ```bash
 % nutmeg hello.bundle
 ```
-This command also runs a bash-script. This script checks if the next argument is a subcommand for the compiler or not. If it is for the compiler, it uses `exec` to chain into the nutmeg launcher. In this case, there is not a compiler-subcommand and the script uses exec to chain into Nutmeg's runner. This is also a native executable under ${NUTMEG_HOME}
+This command is also implemented by a bash-script. This script checks if the next argument is a subcommand for the compiler or not. If it is for the compiler, it uses `exec` to chain into the nutmeg launcher. In this case, there is not a compiler-subcommand and the script uses exec to chain into Nutmeg's runner. This is also a native executable under ${NUTMEG_HOME}
 
 
 # Compilation
