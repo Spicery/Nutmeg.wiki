@@ -4,6 +4,7 @@
 - [Syntax Design](Syntax-Design)
 - [State Encapsulation](State-Encapsulation)
 - [List of Design Decisions](List-of-Design-Decisions)
+- [Influences](Influences)
 
 **Language Features**
 
