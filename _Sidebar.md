@@ -17,6 +17,7 @@
 - [Declarations](Declarations)
 - [Finesses](Finesses)
 - [Identifiers](Identifiers)
+- [Locking](Locking)
 - [Return Statements](Return-Statements)
 - [Strings](Strings)
 
