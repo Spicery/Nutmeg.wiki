@@ -66,12 +66,12 @@ In particular you are entirely free to invent your own stylistic guidelines e.g.
 
 Strings can be thought of as [vectors](Vectors) (1D-arrays) of [characters](Characters). The characters are considered to be [part of](Part-of) the vector, which means that they cannot be shared. When you access a character you get back an immutable [snapshot](Copy-by-Snapshot). Like all built-in types, they come in different favours of mutability: mutable strings, limited strings and immutable strings. 
 
-* Immutable strings are vectors of characters, which means they can't change at all. Locking has no effect and unlocking will lead to an escape.
-* Limited strings allow you to update their parts but not add or remove existing parts. Locking a limited string prevents the characters being updated, until the string is unlocked. Limited strings are almost as efficient as immutable strings and often provide all the flexibility you need.
+* Immutable strings are vectors of characters, which means they can't change at all. Locking has no effect.
+* Limited strings allow you to update their parts but not add or remove existing parts. Locking a limited string prevents the characters being updated. Limited strings are almost as efficient as immutable strings and often provide all the flexibility you need.
 * Mutable strings are the most general form of string. They are mutable, lockable vectors of owned-characters, which means:
  - You can add, remove and update characters. 
  - Because the characters are owned, you cannot get access to the character-object. When you access the character you get an immutable version of the character, which may or may not be a copy (the terminology for this is snapshot). When you update a character at a position with a new character C, a snapshot is taken first. 
- - Once it is locked no changes are allowed until it is unlocked. Locking can optionally be irreversible, in which case the string is treated as immutable from then on.
+ - Once it is locked no further changes are allowed and the string may be treated as immutable*.
 
 Literal strings, like all literals in Nutmeg, are immutable. Not only are they immutable but equal literal strings may (or may not) be the same object. 
 
