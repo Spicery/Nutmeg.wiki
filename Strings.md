@@ -66,7 +66,7 @@ In particular you are entirely free to invent your own stylistic guidelines e.g.
 
 Strings can be thought of as [vectors](Vectors) (1D-arrays) of [characters](Characters). The characters are considered to be [part of](Part-of) the vector, which means that they cannot be shared. When you access a character you get back an immutable [snapshot](Copy-by-Snapshot). Like all built-in types, they come in different favours of mutability: mutable strings, limited strings and immutable strings. 
 
-* Immutable strings are vectors of characters, which means they can't change at all. Locking has no effect.
+* Immutable strings are vectors of characters, which means they can't change at all. [Locking](Locking) has no effect.
 * Limited strings allow you to update their parts but not add or remove existing parts. Locking a limited string prevents the characters being updated. Limited strings are almost as efficient as immutable strings and often provide all the flexibility you need.
 * Mutable strings are the most general form of string. They are mutable, lockable vectors of owned-characters, which means:
  - You can add, remove and update characters. 
