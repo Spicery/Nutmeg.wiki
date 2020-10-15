@@ -6,3 +6,5 @@ The first step is designing the new feature. We do this by writing a wiki page d
 
  * An overview of the new feature, explaining its typical use, its meaning, some examples and providing some motivation.
  * EBNF grammar for the feature. This should be checked using https://bottlecaps.de/rr/ui and turned into a railroad diagram. This snippet will be included into the manual page in a later step.
+
+TO BE CONTINUED
