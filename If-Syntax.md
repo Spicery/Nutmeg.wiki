@@ -15,13 +15,13 @@ condition (i.e. `tough(steak)`).  If this evaluates to `false` then
 syntax of allowable conditional commands is quite complex.  An `if`
 statement has the form:
 <pre><code>
-    if <i>CONDITION</i>
-        then <i>CONSEQUENT</i>
-    elseif <i>CONDITION</i>
-        then <i>CONSEQUENT</i>
-            ...
-    <i>[any number of additional </i>elseif<i>...</i>then<i>.... clauses]</i>
-            ...
+    if <i>CONDITION</i> then 
+        <i>CONSEQUENT</i>
+    elseif <i>CONDITION</i> then 
+         <i>CONSEQUENT</i>
+    ...
+    <i>[any number of additional </i>elseif<i> ... </i>then<i> ... clauses]</i>
+    ...
     else
         <i>CONSEQUENT</i>
     endif
