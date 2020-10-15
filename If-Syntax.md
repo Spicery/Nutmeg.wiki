@@ -68,8 +68,11 @@ all, for example:
 ```
 IfExpression ::= 
     'if' Expression ('then'|':') Statements 
-    ( 'elseif' Expression ('then'|':') Statments )* ('else' ':'? Statements)? 
+    ( 'elseif' Expression ('then'|':') Statements )* ('else' ':'? Statements)? 
     ('endif'|'end')
 ```
 ![Railroad diagram for EBNF grammar](https://raw.githubusercontent.com/wiki/Spicery/Nutmeg/If-Syntax-railroad.svg)
 
+# Behaviour
+
+An `if` statement is essentially a sequence of condition-action pairs. The conditions are evaluated in order and must evaluate to true or false. As soon as a condition evaluates to true the matching action is evaluated and then the statement finishes.
