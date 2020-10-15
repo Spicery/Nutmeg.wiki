@@ -6,5 +6,6 @@ The first step is designing the new feature. There's no recipe for this except t
 
  * An overview of the new feature, explaining its typical use, its meaning, some examples and providing some motivation.
  * Since the `if` statement has its own feature, it should include a EBNF grammar for the feature. This should be checked using https://bottlecaps.de/rr/ui and turned into a railroad diagram. This snippet will be included into the manual page in a later step.
+ * A more formal explanation of its behaviour.
 
 TO BE CONTINUED
