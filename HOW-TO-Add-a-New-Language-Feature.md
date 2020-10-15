@@ -1,3 +1,8 @@
 In this article we walkthrough how we added the if-syntax to Nutmeg. This gives a fairly good idea of the work involved when adding a new, basic feature to the language. 
 
-TO BE CONTINUED
+## Design
+
+The first step is designing the new feature. We do this by writing a wiki page describing the feature, so in this case we create a page "If Syntax" and add the description to that. This wiki page does not have to be perfect first time. But it should provide 
+
+ * An overview of the new feature, explaining its typical use, its meaning, some examples and providing some motivation.
+ * EBNF grammar for the feature. This should be checked using https://bottlecaps.de/rr/ui and turned into a railroad diagram. This snippet will be included into the manual page in a later step.
