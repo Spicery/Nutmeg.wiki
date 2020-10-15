@@ -17,6 +17,7 @@
 - [Declarations](Declarations)
 - [Finesses](Finesses)
 - [Identifiers](Identifiers)
+- [If Syntax](If-Syntax)
 - [Locking](Locking)
 - [Return Statements](Return-Statements)
 - [Strings](Strings)
