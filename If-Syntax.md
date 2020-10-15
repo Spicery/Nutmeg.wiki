@@ -68,5 +68,5 @@ all, for example:
 ```
 IfExpression ::= 'if' Expression ('then'|':') Statements ( 'elseif' Expression ('then'|':') Statments )* ('else' ':'? Statements)? ('endif'|'end')
 ```
-![Railroad diagram for EBNF grammar](./If-syntax-railroad.svg)
+![Railroad diagram for EBNF grammar](https://raw.githubusercontent.com/wiki/Spicery/Nutmeg/If-Syntax-railroad.svg)
 
