@@ -8,4 +8,22 @@ The first step is designing the new feature. There's no recipe for this except t
  * Since the `if` statement has its own feature, it should include a EBNF grammar for the feature. This should be checked using https://bottlecaps.de/rr/ui and turned into a railroad diagram. This snippet will be included into the manual page in a later step.
  * A more formal explanation of its behaviour.
 
-TO BE CONTINUED
+## Syntax Colouring
+
+When a new feature introduces new syntax, the VS Code syntax-colouring extension will need updating. This lives in [its own repository](https://github.com/Spicery/nutmeg-syntax-highlighter). The `if` syntax introduces the following keywords: `if`, `then`, `elseif`, `else`, `endif`. These need to be added to the [syntaxes/nutmeg.tmLanguage.json](https://github.com/Spicery/nutmeg-syntax-highlighter/blob/master/syntaxes/nutmeg.tmLanguage.json) page in the "keywords" section, highlighted below.
+
+<pre><code>
+"keywords": {
+	"patterns": [{
+		"name": "keyword.control.nutmeg",
+		"match": "\\b(def|enddef|<b>if</b>|<b>then</b>|<b>else</b>|<b>elseif</b>|<b>endif</b>|while|for|do|endfor|return|begin|end|let|in|var)\\b"
+	}]
+},
+</code></pre>
+
+## Create a Feature Branch
+
+All the other work that is required is best done in a 'feature branch'. This is a relatively short-lived branch that will contain the code changes and also the addition to the [Nutmeg in a Nutshell](https://spicery.github.io/Nutmeg/) programmer's guide.
+
+
+TO BE CONTINUED ...
