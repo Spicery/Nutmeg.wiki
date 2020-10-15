@@ -18,7 +18,7 @@ statement has the form:
     if <i>CONDITION</i> then 
         <i>CONSEQUENT</i>
     elseif <i>CONDITION</i> then 
-         <i>CONSEQUENT</i>
+        <i>CONSEQUENT</i>
     ...
     <i>[any number of additional </i>elseif<i> ... </i>then<i> ... clauses]</i>
     ...
