@@ -63,3 +63,10 @@ all, for example:
         endif
     enddef
 ```
+
+# EBNF Grammar
+```
+IfExpression ::= 'if' Expression ('then'|':') Statements ( 'elseif' Expression ('then'|':') Statments )* ('else' ':'? Statements)? ('endif'|'end')
+```
+![Railroad diagram for EBNF grammar](If-syntax-railroad.svg)
+
