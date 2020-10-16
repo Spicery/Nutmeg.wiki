@@ -27,6 +27,10 @@ All the other work that is required is best done in a 'feature branch'. This is 
 
 The feature branch for this work is `v0.1/41_if_syntax`. Branches are named according to the scheme should be in the form "v{version}/{issueNumber}_{descriptiveTitle}", which is set out in the [definition of ready](Definition-of-Ready).
 
+# Add IfCodelet in codetree.py
+
+Fortunately this was already done for us. However, in general, we might need to add another type of Codelet. 
+
 
 ## Add the keywords to tokenizer.py
 
@@ -70,6 +74,7 @@ def test_if_syntax():
     assert __isPunctuation( ts[4], "END_IF" )
 ```
 
+
 # Add the mini-parser for if-syntax to parser.py
 
 The next step is to implement the mini-parser, which will be invoked when the `if` token is encountered by the parser. This is a prefix mini-parser which is a function with this signature `mini_parser(parser: Parser, token: Token, source: PeekablePushable<Token>) -> codelet`. It will need to build codetree using the `IfCodelet` class.
@@ -111,7 +116,7 @@ def ifPrefixMiniParser( parser, token, source ):
         return codetree.IfCodelet( testPart=testPart, thenPart=thenPart, elsePart=elsePart )
 ```
 
-We also need to write some unit tests to go with this. These a bit more verbose, so I only include the shortest of the tests.
+We also need to write some unit tests to go with this. These are a bit more verbose, so I only include the shortest of the tests.
 ```python
 def test_if2_ifPrefixMiniParser():
     if2 = parseOne( "if x then y endif" )
@@ -121,5 +126,18 @@ def test_if2_ifPrefixMiniParser():
     assert isinstance( if2.elsePart(), codetree.SeqCodelet )
     assert len(if2.elsePart().body()) == 0
 ```
+
+
+TO BE CONTINUED ....
+
+# Extend the resolver to correctly handle the lexical-scopes of an if-then-else in resolver.py
+
+# Add any optimization rules needed in optimize.py
+
+Actually there are a lot of potential optimizations associated with if-syntax. In this walkthrough we only add the simplest optimization, which is to collapse the 
+
+# Add the IfCodelet to the C# runner
+
+Again, this has already been done for us, so in this walkthrough we skip it.
 
 
