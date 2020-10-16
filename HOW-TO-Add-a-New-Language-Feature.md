@@ -128,13 +128,23 @@ def test_if2_ifPrefixMiniParser():
 ```
 
 
-TO BE CONTINUED ....
-
 # Extend the resolver to correctly handle the lexical-scopes of an if-then-else in resolver.py
+
+**TO BE CONTINUED**
+
+```python
+    def visitIfCodelet( self, if_codelet, scopes ):
+        """
+        Fix up if-expression e.g. if t then x else y endif
+        """
+        if_codelet.testPart().visit( self, scopes )
+        if_codelet.thenPart().visit( self, LexicalScope( previous = scopes ) )
+        if_codelet.elsePart().visit( self, LexicalScope( previous = scopes ) )
+```
 
 # Add any optimization rules needed in optimize.py
 
-Actually there are a lot of potential optimizations associated with if-syntax. In this walkthrough we only add the simplest optimization, which is to collapse the 
+Actually there are a lot of potential optimizations associated with if-syntax. In this walkthrough we only add the simplest optimization, which is to collapse the IfCodelet when the test is a constant.
 
 # Add the IfCodelet to the C# runner
 
