@@ -28,4 +28,39 @@ All the other work that is required is best done in a 'feature branch'. This is 
 The feature branch for this work is `v0.1/41_if_syntax`. Branches are named according to the scheme should be in the form "v{version}/{issueNumber}_{descriptiveTitle}", which is set out in the [definition of ready](Definition-of-Ready).
 
 
+## Add the keywords to tokenizer.py
+
+The first change we need to make is to add the keywords (`if`, `then`, `elseif`, `else`, `endif`) to the tokenizer. The parser is driven by the token attributes, so we need to set the attributes correctly. The `if` keyword will a _prefix_ syntax-word that is responsible for starting the "mini-parser" that will read if-expressions. The other keywords are simply punctuation.
+
+The tokenizer is extended by adding `TokenType` objects to the `token_spec` table. Each entry to the table needs at least a regular expression that has a named capture group and a function for constructing the token. The `if` keyword additionally needs to be marked as starting a prefix expression. In our case, these entries should go ahead of the `end` token; order matters as we want to try to match `endif` before `end`.
+
+We already have convenience functions available for common cases such as being a syntax-word or a punctuation-token.
+```
+        TokenType( r"(?P<IF>if)", prefix=True, make=SyntaxToken.make ),
+        TokenType( r"(?P<THEN>then)", make=PunctuationToken.make ),
+        TokenType( r"(?P<ELSEIF>elseif)", make=PunctuationToken.make ),
+        TokenType( r"(?P<ELSE>else)", make=PunctuationToken.make ),
+        TokenType( r"(?P<END_IF>endif)", make=PunctuationToken.make ),
+        TokenType( r"(?P<END>end)", make=PunctuationToken.make ),                           # MUST come after all other end... token types.
+```
+When the tokenizer runs, it will use the supplied `make` function to build the `Token` object. These are called with the token-type object and the string that got matched and must return the new token.
+<pre><code>
+make( <i>TOKEN_TYPE</i>, <i>MATCHED_TEXT</i> ) -> TokenType
+</code></pre>
+
+The correct tokenisation of these keywords needs to be checked by writing a suitable unit test in `test/test_tokenizer.py`. In this case we verify all the keywords' tokenization in one test.
+```
+def __isPunctuation( token, category ):
+    return not token.isPrefixer() and not token.isPostfixer() and isinstance( token, PunctuationToken ) and token.category() == category
+
+def test_if_syntax():
+    ts = tokenize( "if then elseif else endif" )
+    assert 5 == len( ts )
+    assert ts[0].isPrefixer() and isinstance( ts[0], SyntaxToken ) and ts[0].category() == "IF"
+    assert __isPunctuation( ts[1], "THEN" )
+    assert __isPunctuation( ts[2], "ELSEIF" )
+    assert __isPunctuation( ts[3], "ELSE" )
+    assert __isPunctuation( ts[4], "END_IF" )
+```
+
 TO BE CONTINUED ...
