@@ -30,11 +30,18 @@ The feature branch for this work is `v0.1/41_if_syntax`. Branches are named acco
 
 ## Add the keywords to tokenizer.py
 
-The first change we need to make is to add the keywords (`if`, `then`, `elseif`, `else`, `endif`) to the tokenizer. The parser is driven by the token attributes, so we need to set the attributes correctly. The `if` keyword will a _prefix_ syntax-word that is responsible for starting the "mini-parser" that will read if-expressions. The other keywords are simply punctuation.
+The first change we need to make is to add the keywords (`if`, `then`, `elseif`, `else`, `endif`) to the tokenizer. The parser is driven by the token attributes, so we need to set the attributes correctly. The attributes are:
 
-The tokenizer is extended by adding `TokenType` objects to the `token_spec` table. Each entry to the table needs at least a regular expression that has a named capture group and a function for constructing the token. The `if` keyword additionally needs to be marked as starting a prefix expression. In our case, these entries should go ahead of the `end` token; order matters as we want to try to match `endif` before `end`.
+* isPrefix: Can this token appear at the start of an expression?
+* isPostfix: Can this token appear after an expression?
+* precedence: Only meaningful for postfix tokens; 0 for loose bindings, 1000 for tight binding.
+* category: A key that is used to pick the right mini-parser & is typically the name of the named capture group.
 
-We already have convenience functions available for common cases such as being a syntax-word or a punctuation-token.
+Tokens get their attributes from a TokenType object, whose main role is holding these attributes but also provides a token-factory. The tokenizer is extended by adding `TokenType` objects to the `token_spec` table. Each entry to the table needs at least a regular expression that has a named capture group and a function for constructing the token. 
+
+The `if` keyword will be a _prefix_ syntax-word that is responsible for starting the "mini-parser" that will read if-expressions (prefix). The other keywords are simply punctuation (not prefix & not postfix). All these entries should go ahead of the `end` token; order matters as we want the regex engine to match `endif` before `end`.
+
+We already have convenience functions available for common cases such as being a syntax-word or a punctuation-token. The `make` keyword specifies the token factory.
 ```
         TokenType( r"(?P<IF>if)", prefix=True, make=SyntaxToken.make ),
         TokenType( r"(?P<THEN>then)", make=PunctuationToken.make ),
