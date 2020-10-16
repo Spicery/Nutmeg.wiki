@@ -34,7 +34,7 @@ The first change we need to make is to add the keywords (`if`, `then`, `elseif`,
 
 * isPrefix: Can this token appear at the start of an expression?
 * isPostfix: Can this token appear after an expression?
-* precedence: Only meaningful for postfix tokens; 0 for loose bindings, 1000 for tight binding.
+* precedence: Only meaningful for postfix tokens; 1000 for loose bindings, 0 for the tightest binding.
 * category: A key that is used to pick the right mini-parser & is typically the name of the named capture group.
 
 Tokens get their attributes from a TokenType object, whose main role is holding these attributes but also provides a token-factory. The tokenizer is extended by adding `TokenType` objects to the `token_spec` table. Each entry to the table needs at least a regular expression that has a named capture group and a function for constructing the token. 
@@ -56,7 +56,7 @@ make( <i>TOKEN_TYPE</i>, <i>MATCHED_TEXT</i> ) -> TokenType
 </code></pre>
 
 The correct tokenisation of these keywords needs to be checked by writing a suitable unit test in `test/test_tokenizer.py`. In this case we verify all the keywords' tokenization in one test.
-```
+```python
 def __isPunctuation( token, category ):
     return not token.isPrefixer() and not token.isPostfixer() and isinstance( token, PunctuationToken ) and token.category() == category
 
@@ -88,4 +88,25 @@ PREFIX_TABLE = {
 </code></pre>
 Note that this table is keyed off the token category. Here this is the string "IF" which was defined in the regex `r"(?P\<IF\>if)"`. When the parser encounters an if-token, it will find the category "IF" and run the function `ifPrefixMiniParser`.
 
-
+The mini-parser itself needs a bit of care but is largely self-explanatory:
+```python
+def ifPrefixMiniParser( parser, token, source ):
+    # Reads an expression up to the next punctuation, math.inf = loosest precedence.
+    testPart = parser.readExpr( math.inf, source ) 
+    # Check we have the keyword `then`
+    mustRead( source, "THEN" )
+    # Read the statements up to the next punctation.
+    thenPart = parser.readStatements( source )
+    # It can continue with endif, elseif or else
+    if tryRead( source, "END_IF" ):
+        return codetree.IfCodelet( testPart=testPart, thenPart=thenPart, elsePart=codetree.SeqCodelet() )
+    elif tryRead( source, "ELSE_IF" ):
+        # Invoke the mini-parser recursively, which will consume up to the endif.
+        elsePart = ifPrefixMiniParser( parser, None, source )
+        return codetree.IfCodelet( testPart=testPart, thenPart=thenPart, elsePart=elsePart )
+    else 
+        mustRead( source, "ELSE" ):
+        elsePart = parser.readStatements( source )
+        mustRead( source, "ENDIF" )
+        return codetree.IfCodelet( testPart=testPart, thenPart=thenPart, elsePart=elsePart )
+```
