@@ -1,4 +1,4 @@
-In this article we walkthrough how we added the if-syntax to Nutmeg. This gives a fairly good idea of the work involved when adding a new, basic feature to the language. 
+In this article we walkthrough how we added the if-syntax to Nutmeg. This gives a rough idea of the work involved when adding a new feature to the language. 
 
 ## Design
 
@@ -23,7 +23,9 @@ When a new feature introduces new syntax, the VS Code syntax-colouring extension
 
 ## Create a Feature Branch
 
-All the other work that is required is best done in a 'feature branch'. This is a relatively short-lived branch that will contain the code changes and also the addition to the [Nutmeg in a Nutshell](https://spicery.github.io/Nutmeg/) programmer's guide.
+All the other work that is required is best done in a 'feature branch'. This is a fairly short-lived branch that will contain the code changes and also the addition to the [Nutmeg in a Nutshell](https://spicery.github.io/Nutmeg/) programmer's guide. Once the new feature is working in the branch, a pull-request is issued, reviewed and completed.
+
+The feature branch for this work is `v0.1/41_if_syntax`. Branches are named according to the scheme should be in the form "v{version}/{issueNumber}_{descriptiveTitle}", which is set out in the [definition of ready](Definition-of-Ready).
 
 
 TO BE CONTINUED ...
