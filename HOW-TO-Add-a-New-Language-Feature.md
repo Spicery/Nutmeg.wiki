@@ -70,4 +70,22 @@ def test_if_syntax():
     assert __isPunctuation( ts[4], "END_IF" )
 ```
 
-TO BE CONTINUED ...
+# Add the mini-parser for if-syntax to parser.py
+
+The next step is to implement the mini-parser, which will be invoked when the `if` token is encountered by the parser. This is a prefix mini-parser which is a function with this signature `mini_parser(parser: Parser, token: Token, source: PeekablePushable<Token>) -> codelet`. It will need to build codetree using the `IfCodelet` class.
+
+Our first step is to insert the soon-to-be-written mini-parser into the table for prefix mini-parsers. This looks like:
+<pre><code>
+PREFIX_TABLE = {
+    "LPAREN": lparenPrefixMiniParser,
+    "DEC_FUNCTION_1": defPrefixMiniParser,
+    <b>"IF": ifPrefixMiniParser,</b>
+    BasicToken: lambda parser, token, source: codetree.StringCodelet( value=token.value() ),
+    IdToken: lambda parser, token, source: codetree.IdCodelet( name=token.value(), reftype="get" ),
+    IntToken: lambda parser, token, source: codetree.IntCodelet( value=token.value() ),
+    StringToken: lambda parser, token, source: codetree.StringCodelet( value=token.literalValue() ),
+}
+</code></pre>
+Note that this table is keyed off the token category. Here this is the string "IF" which was defined in the regex `r"(?P\<IF\>if)"`. When the parser encounters an if-token, it will find the category "IF" and run the function `ifPrefixMiniParser`.
+
+
