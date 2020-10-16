@@ -45,7 +45,7 @@ We already have convenience functions available for common cases such as being a
 ```
         TokenType( r"(?P<IF>if)", prefix=True, make=SyntaxToken.make ),
         TokenType( r"(?P<THEN>then)", make=PunctuationToken.make ),
-        TokenType( r"(?P<ELSEIF>elseif)", make=PunctuationToken.make ),
+        TokenType( r"(?P<ELSE_IF>elseif)", make=PunctuationToken.make ),
         TokenType( r"(?P<ELSE>else)", make=PunctuationToken.make ),
         TokenType( r"(?P<END_IF>endif)", make=PunctuationToken.make ),
         TokenType( r"(?P<END>end)", make=PunctuationToken.make ),                           # MUST come after all other end... token types.
@@ -65,7 +65,7 @@ def test_if_syntax():
     assert 5 == len( ts )
     assert ts[0].isPrefixer() and isinstance( ts[0], SyntaxToken ) and ts[0].category() == "IF"
     assert __isPunctuation( ts[1], "THEN" )
-    assert __isPunctuation( ts[2], "ELSEIF" )
+    assert __isPunctuation( ts[2], "ELSE_IF" )
     assert __isPunctuation( ts[3], "ELSE" )
     assert __isPunctuation( ts[4], "END_IF" )
 ```
@@ -110,3 +110,16 @@ def ifPrefixMiniParser( parser, token, source ):
         mustRead( source, "ENDIF" )
         return codetree.IfCodelet( testPart=testPart, thenPart=thenPart, elsePart=elsePart )
 ```
+
+We also need to write some unit tests to go with this. These a bit more verbose, so I only include the shortest of the tests.
+```python
+def test_if2_ifPrefixMiniParser():
+    if2 = parseOne( "if x then y endif" )
+    assert isinstance( if2, codetree.IfCodelet )
+    assert isinstance( if2.testPart(), codetree.IdCodelet )
+    assert isinstance( if2.thenPart(), codetree.IdCodelet )
+    assert isinstance( if2.elsePart(), codetree.SeqCodelet )
+    assert len(if2.elsePart().body()) == 0
+```
+
+
