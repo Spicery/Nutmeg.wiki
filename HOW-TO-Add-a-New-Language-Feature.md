@@ -192,10 +192,69 @@ def test_if3_visitIfCodelet():
 
 # Add any optimization rules needed in optimize.py
 
-Actually there are a lot of potential optimizations associated with if-syntax. In this walkthrough we only add the simplest optimization, which is to collapse the IfCodelet when the test is a constant.
+Actually there are a lot of potential optimizations associated with if-syntax. In this walkthrough we only add the simplest optimization, which is to collapse the IfCodelet when the test is a constant. This is one of a group of straightforward simplifications and so we add a simplifying pass. This is a recursive transformation done by coordinating the `transform` and `visit` methods. This starts off like this:
+
+```python
+class Simplify( codetree.CodeletVisitor ):
+    
+    def __call__( self, tree ):
+        return tree.visit( self )
+
+    def visitCodelet( self, codelet ):
+        return codelet.transform( self )
+```
+
+To this basic shell we need to add an visitIfCodelet specialisation.
+```python
+    def visitIfCodelet( self, if_codelet ):
+        test_part = if_codelet.testPart()
+        if isinstance( test_part, codetree.BoolCodelet )
+            if test_part.valueAsBool():
+                return if_codelet.thenPart()
+            else:
+                return if_codelet.elsePart()
+        else:
+            return self.visitCodelet( if_codelet )
+```
+
+To check this works we should add a few units test. In this case our code-trees are so simple we can hand-code them from JSON. Here's the first such test.
+
+```python
+def test_if3_simplification():
+    # Arrange
+    jcodelet = {
+        "kind": "if",
+        "test": {
+            "kind": "bool",
+            "value": "true"
+        },
+        "then": {
+            "kind": "id",
+            "name": "x",
+            "reftype": "get"
+        },
+        "else": {
+            "kind": "id",
+            "name": "y",
+            "reftype": "get"
+        }
+    }
+    tree = codetree.codeTreeFromJSONObject( jcodelet )
+    # Act
+    after = optimizer.Simplify()( tree )
+    # Assert
+    assert isinstance( after, codetree.IdCodelet )
+    assert after.name() == 'x'
+```
+
+We also added unit tests for `false` and also a negative test when no transformation was applied.
+
+
+
+
 
 # Add the IfCodelet to the C# runner
 
-Again, this has already been done for us, so in this walkthrough we skip it.
+Well done for reading this far. As it happens, this had already been done for us, so this is the end of the walkthrough. But if you would like to hear how the IfCodelet was added to the runner, do bug me (Steve Leach) and I will write this up as well. But for now, enjoy the break!
 
 
