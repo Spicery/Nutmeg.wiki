@@ -130,7 +130,9 @@ def test_if2_ifPrefixMiniParser():
 
 # Extend the resolver to correctly handle the lexical-scopes of an if-then-else in resolver.py
 
-**TO BE CONTINUED**
+A key detail of the if-syntax is that a new lexical scope is introduced for each action. Lexical scopes are handled by the Resolver in `resolver.py`. The Resolver scans the entire tree and annotates all variables (`"kind": "id"`). We use the [visitor pattern](https://en.wikipedia.org/wiki/Visitor_pattern) to ensure that the correct action is taken for each different type of codelet. 
+
+Here's the appropriate code for the IfCodelet. Note that `LexicialScope`s are linked to their enclosing-scopes via the `previous` keyword parameter.
 
 ```python
     def visitIfCodelet( self, if_codelet, scopes ):
@@ -140,6 +142,52 @@ def test_if2_ifPrefixMiniParser():
         if_codelet.testPart().visit( self, scopes )
         if_codelet.thenPart().visit( self, LexicalScope( previous = scopes ) )
         if_codelet.elsePart().visit( self, LexicalScope( previous = scopes ) )
+```
+
+To test this, we can use a test such as this, where the three x's should all be labelled separately.
+```
+def f(): x := 0; if t then x := 1; x else x := 2; x endif enddef
+```
+The catch is that the `:=` operator has not been implemented yet! This is a typical problem when developing a programming language where so many elements need to be developed in parallel. The answer we choose here is to write the test but to defer it using the decoration `@pytest.mark.skip(reason="no way of currently testing this")`.
+
+This test is complicated by the fact that we don't, as yet, have a convenient way of navigating to the variables in the tree produced by the parse. We hand-code the path navigation and, because this is so verbose and easy to make mistakes in, pepper it with assertions. 
+
+```python
+@pytest.mark.skip(reason="no way of currently testing this")
+def test_if3_visitIfCodelet():
+    # Arrange
+    tree = parseOne( "def f(): x := 0; if t then x := 1; x else x := 2; x endif enddef" )
+    # Act
+    resolveCodeTree( tree )
+    # Re-arrange for Assert
+    _function = tree.rhs()
+    assert isinstance( _function, codetree.LambaCodelet )
+    _seq = _function.body()
+    assert isinstance( _seq, codetree.SeqCodelet )
+    _binding0 = _seq[0]
+    assert isinstance( _binding0, codetree.BindingCodelet )
+    _x0 = _binding0.lhs()
+    assert isinstance( _x0, codetree.IdCodelet )
+    _if3 = _seq[1]
+    assert isinstance( _if3, codetree.IfCodelet )
+    _seqThen = _if3.thenPart()
+    assert isinstance( _seqThen, codetree.SeqCodelet )
+    _x1_decl = _seqThen[0].lhs()
+    assert isinstance( _x1_decl, codetree.IdCodelet )
+    _x1_ref = _seqThen[1]
+    assert isinstance( _x1_ref, codetree.IdCodelet )
+    _seqElse = _if3.elsePart()
+    assert isinstance( _seqElse, codetree.SeqCodelet )
+    _x2_decl = _seqElse[0].lhs()
+    assert isinstance( _x2_decl, codetree.IdCodelet )
+    _x2_ref = _seqElse[1]
+    assert isinstance( _x2_ref, codetree.IdCodelet )
+    # Assert
+    assert _x1_decl.label() == _x1_ref.label()
+    assert _x2_decl.label() == _x2_ref.label()
+    assert _x1_decl.label() != _x2_decl.label()
+    assert _x0.label() != _x1_decl.label()
+    assert _x0.label() != _x2_decl.label()
 ```
 
 # Add any optimization rules needed in optimize.py
