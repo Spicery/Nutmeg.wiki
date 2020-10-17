@@ -250,11 +250,8 @@ def test_if3_simplification():
 We also added unit tests for `false` and also a negative test when no transformation was applied.
 
 
-
-
-
 # Add the IfCodelet to the C# runner
 
-Well done for reading this far. As it happens, this had already been done for us, so this is the end of the walkthrough. But if you would like to hear how the IfCodelet was added to the runner, do bug me (Steve Leach) and I will write this up as well. But for now, enjoy the break!
+Thanks for sticking with me this far. As it happens, this had already been done for us, so this is the end of the walkthrough. But if you would like to hear how the IfCodelet was added to the runner, do bug me (Steve Leach) and I will write this up as well. But for now, enjoy the break!
 
 
