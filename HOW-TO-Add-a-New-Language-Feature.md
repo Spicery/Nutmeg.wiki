@@ -254,4 +254,13 @@ We also added unit tests for `false` and also a negative test when no transforma
 
 Thanks for sticking with me this far. As it happens, this had already been done for us, so this is the end of the walkthrough. But if you would like to hear how the IfCodelet was added to the runner, do bug me (Steve Leach) and I will write this up as well. But for now, enjoy the break!
 
+# Final Touches
+
+All the work is now done. Run the unit tests and make sure that everything compiles and runs. In the `compiler` subfolder run:
+```bash
+% pytest tests/
+```
+And then, having reviewed all your changes in the feature branch locally, push your branch to GitHub and create a pull-request. I always create pull-requests in a web browser. If you get comments, respond to them all, push the changes up and your work is done!
+
+
 
