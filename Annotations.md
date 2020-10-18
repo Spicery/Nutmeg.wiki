@@ -1,6 +1,6 @@
 ## Overview
 
-Annotations are additional information or modifications applied to a variable that typically conveys the intent of the coder for how that variable is to be used. You can stack as many annotations as you like in front of a variable declaration. e.g.
+Annotations are additional information or modifications applied to a procedure that typically conveys the intent of the coder for how that funprocedurection is to be used. You can stack as many annotations as you like in front of a procedure definition. e.g.
 ```
 @clean 
 @const(in) 
@@ -10,13 +10,13 @@ def add1( n ): n + 1 enddef
 At this time there is no support for adding user annotations. This would count as a user-defined language extension, which is a planned feature. 
 
 ## List of Annotations
-* [@allocator](Allocators)
-* [@clean](Clean)
-* [@finesse](Finesses)
-* [@function](Functions)
-* [@leakproof](Leakproof)
-* @const(in), @const(out), @const
-* @val(in), @val(out), @val
+* [@allocator](Allocators) - the procedure is an allocator (clean, consts in)
+* [@clean](Clean) - the procedure is side-effect free
+* [@finesse](Finesses) - the procedure is a finesse
+* [@function](Functions) - the procedure is a function
+* [@leakproof](Leakproof) - the procedure does not effect non-local store
+* @const(in), @const(out), @const - the procedure only has const inputs, const outputs or consts throughout
+* @val(in), @val(out), @val - the procedure only has val (or const) inputs, val (or const) outputs or vals/consts throughout
 
 
 ## Fundamental Annotations
