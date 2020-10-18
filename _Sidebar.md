@@ -9,6 +9,7 @@
 **Language Features**
 
 - [Allocators](Allocators)
+- [Annotations](Annotations)
 - [Assignments](Assignments)
 - [Bindings](Bindings)
 - [Capsules (Proposed)](Capsules)
