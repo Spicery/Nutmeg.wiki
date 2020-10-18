@@ -46,5 +46,14 @@ To implement a story, create a feature branch off `integration` for each story. 
 
 Branch naming convention for stories: `v{version}/{issueNumber}_{descriptiveTitle}`, where the version number is the version we are working towards.
 
+## Mitigation for slow turnaround of pull-request reviews
 
+At this early stage of development of a compiler, features tend to be heavily interlinked, each building on the progress made in the previous pull-request. Since we're working at low-intensity, review times can be very extended. To prevent long review times impacting on progress, I have the following mitigations:
 
+ * Very simple changes are made directly to the integration branch and the review-process is skipped. For example, @Phil pointed out the source of the deprecated use of regex flags in  tokenizer.py, which was a single-line update. So even if things go wrong, fixing it is no biggie.
+ * Dependent user-stories are branched from the feature-branch in review rather than the integration branch (!).
+ * When it is time to check-in a feature-on-feature branch, the pull-request for the parent feature-branch is timed out. That avoids a wobbly chain building up any further.
+ * When a feature-branch is timed out we have the following ritual: pull integration; checkout feature branch and pull; rebase feature-branch against the integration branch; rerun tests; force push with lease; complete pull-request; checkout integration branch & pull; checkout feature-on-feature branch; rebase on integration branch; force push with lease (if already pushed).
+ * If any rebase fails or has conflicts, a simple merge is used instead.
+
+Once we have the bread-and-butter features nailed down, the user-stories will become less inter-dependent and there won't be any need for mitigation.
