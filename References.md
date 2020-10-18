@@ -31,7 +31,7 @@ def upto( n ):
     val i := Ref( 0 );      ### val can be used in nested lambdas
     lambda:
         if i < n:
-            i!;             ### Allowed :)
+            i!              ### Allowed :)
             i! <-- i! + 1   ### Must use <--
         else:
             return Stop()
