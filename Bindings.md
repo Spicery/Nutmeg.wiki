@@ -21,3 +21,7 @@ Why are `var` variables prevented from being referenced in nested lambdas? Many 
 
 Why is the `val` the default? Because in today's programming style, the majority of variables are never assigned to after their initial binding. And assigning to a variable is a big deal in terms of how you reason about a function. So we wanted to give Nutmeg coder's the reassurance that, unless otherwise stated, variables have the same value throughout their lifetime. It also allows us to write in a functional style when dealing with mutable objects. Side-effect free procedures are said to be [clean](Clean). 
 
+Why are recursively immutable variables worth marking specially with the `const` modifier? The simple reason is that `const` objects are 100% safe to share and hence have a lot of efficiency benefits as well as eliminating common errors. But there is a more subtle reason too that is connected with wanting Nutmeg coders to be able to get the full advantage of functional programming style.
+
+In pure functional programming languages such as Haskell, there is no mutable state and hence all functions have the property that when they are applied to the same arguments they return the same results. We want Nutmeg's functions to enjoy the same privilege. And we can achieve that by ensuring that their inputs must be `const`. (Simply being a [clean](Clean) procedure doesn't give the same assurance because cleanliness allows returning functions that reference mutable store.) 
+
