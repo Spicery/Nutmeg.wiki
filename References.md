@@ -8,3 +8,34 @@ x! <-- "Bye for now"
 println( x! )
 ### Prints: Bye for now
 ```
+
+## Key Use-Case for Operators: Assignment to Shared Variable
+
+Because Nutmeg does not provide assignable variables that are accessible in nested lambdas, a well-know idiom for generators needs adapting. Here's the idiom being used for a generator for the half-open interval 0 to n:
+```
+def upto( n ):
+    var i := 0;
+    lambda:
+        if i < n:
+            i;             ### NOT ALLOWED
+            i <- i + 1
+        else:
+            return Stop()
+        endif 
+    end
+end
+```
+References provide the way around this:
+```
+def upto( n ):
+    var i := Ref( 0 );
+    lambda:
+        if i < n:
+            i!;           ### Allowed :)
+            i! <- i! + 1
+        else:
+            return Stop()
+        endif 
+    end
+end
+```
