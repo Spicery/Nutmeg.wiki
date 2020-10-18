@@ -28,11 +28,11 @@ end
 References provide the way around this:
 ```
 def upto( n ):
-    var i := Ref( 0 );
+    val i := Ref( 0 );      ### val can be used in nested lambdas
     lambda:
         if i < n:
-            i!;           ### Allowed :)
-            i! <- i! + 1
+            i!;             ### Allowed :)
+            i! <-- i! + 1   ### Must use <--
         else:
             return Stop()
         endif 
