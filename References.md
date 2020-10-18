@@ -17,8 +17,8 @@ def upto( n ):
     var i := 0;
     lambda:
         if i < n:
-            i;             ### NOT ALLOWED
-            i <- i + 1
+            i              ### NOT ALLOWED
+            i <- i + 1     ### NOR THIS
         else:
             return Stop()
         endif 
