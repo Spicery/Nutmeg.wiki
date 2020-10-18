@@ -1,6 +1,13 @@
 ## Overview
 
-Annotations are additional information or modifications applied to procedure that typically conveys the intent of the coder for how that procedure is to be used.
+Annotations are additional information or modifications applied to a variable that typically conveys the intent of the coder for how that variable is to be used. You can stack as many annotations as you like in front of a variable declaration. e.g.
+```
+@clean 
+@const(in) 
+@leakproof
+def add1( n ): n + 1 enddef
+```
+At this time there is no support for adding user annotations. This would count as a user-defined language extension, which is a planned feature. 
 
 ## List of Annotations
 * [@allocator](Allocators)
