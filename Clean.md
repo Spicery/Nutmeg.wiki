@@ -17,9 +17,9 @@ def sumList( list ):
 end
 ```
 
-Of course assignment is not allowed in pure functional style and you might prefer to explicitly exclude the use of `var` variables. To do this you require declarations to be `val` or better with the @val annotation, that only allows `val` or `const` modifiers.
+Of course assignment is not allowed in pure functional style and you might prefer to explicitly exclude the use of `var` variables. To do this you require declarations to be `val` or better with the @inputs(val) annotation, that only allows `val` or `const` modifiers.
 ```
-@clean @val
+@clean @inputs(val)
 def sumList( list ):
     reduce( nonop +, list, 0 )
 end
