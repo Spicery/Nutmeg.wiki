@@ -21,10 +21,12 @@ At this time there is no support for adding user annotations. This would count a
 
 ## Fundamental Annotations
 
-* @clean
-* @leakproof
-* @const(in), @const(out), @const
-* @val(in), @val(out), @val
+The following annotations relate to core concepts in Nutmeg.
+
+* `@clean`
+* `@leakproof`
+* `@const(in), @const(out), @const`
+* `@val(in), @val(out), @val`
 
 
 Procedures fall into a rough hierarchy of function-ness in Nutmeg:
