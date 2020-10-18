@@ -1,11 +1,11 @@
-In a nutshell, _allocators_ are procedures that are both [leakproof](Leakproof) and only accept `const` arguments. Their significance to the compiler is that any store that is returned is guaranteed to be either `const` or unshared. This enables the compiler eliminate superfluous copying when it knows that it has the only copy.
+In a nutshell, _allocators_ are procedures that return store but do not mutate any pre-existing store. In Nutmeg's terms, they are both [leakproof](Leakproof) and only accept `const` arguments. Their significance to the compiler is that any store that is returned is guaranteed to be either `const` or unshared. This enables the compiler to eliminate superfluous copying when it knows that it has the only copy.
 
-Allocators are closely related to finesses. All finesses are allocators, by definition. But allocators can return mutable store whereas a finesse cannot. 
+Allocators can be marked using the @allocator annotation, which is equivalent to the two annotations `@leakproof @inputs(const)`.
 
 ## Example
 
 ```
-[allocator]
+@allocator
 def pairOfRefs( const x, const y ):
     tuple( ref( x ), ref( y ) )
 end
@@ -13,10 +13,9 @@ end
 
 ## No Obligation
 
-Allocators are not obliged to allocate new store, although typically they will be a finesse or even a function if they don't.
-
+Procedures marked as @allocator are not absolutely obliged to allocate new store, although that's likely to be a bit confusing. If it's not allocating store it can almost certainly be marked as a @finesse, which is a bit more helpful to the reader.
 ```
-[allocator]
+@allocator 
 def reallyAFunction( const x ):
      x
 end
