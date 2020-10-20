@@ -39,6 +39,7 @@
 * [Compiler Pipeline](Compiler-Pipeline)
 * [Components of the Compiler](Components-of-the-Compiler)
 * [Installation File Structure](Installation-File-Structure)
+* [Mishaps](Mishaps)
 * [Peekable Pushable Generators](Peekable-Pushable-Generators)
 * [Recursive Descent Parser](Recursive-Descent-Parser)
 * [Resolver](Resolver)
