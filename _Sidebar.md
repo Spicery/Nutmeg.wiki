@@ -22,6 +22,7 @@
 - [Locking](Locking)
 - [References](References)
 - [Return Statements](Return-Statements)
+- [Semicolons](Semicolons)
 - [Strings](Strings)
 
 **Built-in Libraries and Functions**
