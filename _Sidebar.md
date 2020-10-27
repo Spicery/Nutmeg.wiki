@@ -17,7 +17,7 @@
 - [Copy by Snapshot](Copy-by-Snapshot)
 - [Declarations](Declarations)
 - [Finesses](Finesses)
-- [For Syntax)(For-Syntax)
+- [For Syntax](For-Syntax)
 - [Identifiers](Identifiers)
 - [If Syntax](If-Syntax)
 - [Locking](Locking)
