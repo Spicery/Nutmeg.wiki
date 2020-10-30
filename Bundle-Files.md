@@ -6,9 +6,9 @@ Under the hood a bundle-file is a SQLITE database. A key table is the BINDINGS t
 
 ## Table Bindings
 
-IdName | Value
--------|------
-Name of an identifier | Code-tree value (JSON)
+IdName | Value | FileName
+-------|------ | --------
+Name of an identifier | Code-tree value (JSON) | Source file
 
 ## Table EntryPoints
 
@@ -21,3 +21,9 @@ Name of an identifier | Code-tree value (JSON)
 IdName | Needs
 -------|-------------
 Name of an identifier that may be used as an entry-point | Identifier that must be loaded to support it
+
+# Table SourceFiles
+
+FileName | Contents
+---------|---------
+Source file | Contents of the source file
