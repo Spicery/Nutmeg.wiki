@@ -2,6 +2,7 @@
 
 In this developer-oriented article, we show how the `nutmegc` and `nutmeg` commands work together to compile and then run the very simple program `hello.nutmeg`. Here's the code for the program. Even though it is a simple program, the compiler has a lot of work to do :)
 ```
+@command
 def hello():
     println( 'Hello, world!' )
 enddef
@@ -13,9 +14,9 @@ enddef
 
 The command for compiling this program is shown below, where `%` represents the command-line prompt for bash. 
 ```bash
-% nutmegc -e hello -b hello.bundle hello.nutmeg
+% nutmegc -b hello.bundle hello.nutmeg
 ```
-The option -e tells the compiler that the variable `hello` will be the entry point. The option -b instructs it to put the output in the file `hello.bundle`, which is Nutmeg's compiled format (and a [SQLITE](https://sqlite.org/) file under the hood.) The final argument is a list of files to compile into the bundle; in this case it is a single file called nutmeg.
+The annotation `@command` tells the compiler that the variable `hello` will be the entry point. The option -b instructs it to put the output in the file `hello.bundle`, which is Nutmeg's compiled format (and a [SQLITE](https://sqlite.org/) file under the hood.) The final argument is a list of files to compile into the bundle; in this case it is a single file called nutmeg.
 
 This command is implemented via a bash-script that is installed on a folder on the default `${PATH}`. At the time of writing the default path for the script is `/usr/local/bin/nutmeg`. This script uses 'exec' to chain into the nutmeg "launcher", which is a native executable (produced using `pyinstaller`). Aside: These kind of executables produced by compiling Python code often have trouble with symlinks, which is why we indirect via a bash script rather than simply symlinking to the script.
 
@@ -40,11 +41,19 @@ Here's what the script looks like:
 #!/bin/bash
 case $1 in
     compile|parse|resolve|optimize|codegen|bundle|trace)
-    exec /opt/nutmeg/libexec/nutmeg/compiler/nutmeg $*
-    ;;
+        exec /opt/nutmeg/libexec/nutmeg/compiler/nutmeg $*
+        ;;
+    test)
+        shift
+        exec /opt/nutmeg/libexec/nutmeg/runner/NutmegRunner --test $*
+        ;;
+    run)
+        shift
+        exec /opt/nutmeg/libexec/nutmeg/runner/NutmegRunner $*
+        ;;
     *)
-    exec /opt/nutmeg/libexec/nutmeg/runner/NutmegRunner $*
-    ;;
+        exec /opt/nutmeg/libexec/nutmeg/runner/NutmegRunner $*
+        ;;
 esac
 ```
 
@@ -220,11 +229,11 @@ The bundler's job is to insert the output of the code-generator into the `Bindin
 
 It is desirable to limit the code loaded by the runtime engine at startup to code that's actually required. The Tracer's job is to pre-compute the complete set of dependencies for any declared entry-point. This speeds up loading and reduces the size of the runtime and it is needed for a couple of use cases e.g. (1) a bundle that support multiple programs (entry-points) that share a big library or (2) when you only need a few functions from a large library.
 
-An entry-point is created by the -e option for the `nutmegc` command. You can use this option as many times as you like and each one adds an entry into the EntryPoints table. 
+An entry-point is created by `@command` annotation (or the -e option). You can use this annotation as many times as you like and each one adds an entry into the Annotations table. 
 
 ![A screenshot of the EntryPoint table as shown by DB Browser for SQLITE](EntryPoints_Table.png)
 
-For each entrypoint, the Tracer records all the variables it directly or indirectly depends on in the `DependsOn` table. Obviously in the case of Hello-World, the `hello` function does not depend on anything else, other than itself. So this is a particularly short table!
+For each entry-point, the Tracer records all the variables it directly or indirectly depends on in the `DependsOn` table. Obviously in the case of Hello-World, the `hello` function does not depend on anything else, other than itself. So this is a particularly short table!
 
 ![Screenshot of the single row of the DependsOn table for the hello-world program](DependsOn_Table.png)
 
@@ -268,7 +277,7 @@ This can be turned into a PNG image like this:
 
 The above image shows that the `hello` function turns into 5 runlets aka instructions. [Aside: this is not very good but hey, early days! In particular the lock/unlock instructions are there to protect 'bad' access to the stack and a bit of analysis would eliminate them.]
 
-Executing this graph simply runs through until the return instruction is encountered, which will then cause the RuntimeEngine to return to a previously invisible system function. This secret function throws a special exception which is neatly trapped, bringing the whole engine to a timely halt. Here's the code that does that, slightly edited for clarity hee.
+Executing this graph simply runs through until the return instruction is encountered, which will then cause the RuntimeEngine to return to a previously invisible system function. This secret function throws a special exception which is neatly trapped, bringing the whole engine to a timely halt. Here's the code that does that, slightly edited for clarity here.
 
 ```cs
 try {
@@ -292,9 +301,3 @@ The net effect is for the running program to do exactly what is expected ....
 Hello, world!
 % 
 ```
-
-
-
-
-
-
