@@ -231,7 +231,7 @@ It is desirable to limit the code loaded by the runtime engine at startup to cod
 
 An entry-point is created by `@command` annotation (or the -e option). You can use this annotation as many times as you like and each one adds an entry into the Annotations table. 
 
-![A screenshot of the EntryPoint table as shown by DB Browser for SQLITE](EntryPoints_Table.png)
+![A screenshot of the Annotations table as shown by DB Browser for SQLITE](Annotations_Table.png)
 
 For each entry-point, the Tracer records all the variables it directly or indirectly depends on in the `DependsOn` table. Obviously in the case of Hello-World, the `hello` function does not depend on anything else, other than itself. So this is a particularly short table!
 
