@@ -10,11 +10,13 @@ IdName | Value | FileName
 -------|------ | --------
 Name of an identifier | Code-tree value (JSON) | Source file
 
-## Table EntryPoints
+## Table Annotations
 
-| IdName |
-| -------|
-| Name of an identifier that may be used as an entry-point |
+This table records important annotations such as `@command` and `@unittest`. The composite primary key is the identifier name plus the annotation-key. This table makes the old EntryPoints table obsolete.
+
+IdName | AnnotationKey | AnnotationValue
+-------|---------------|----------------
+Identifier name | An annotation name | A JSON value (not used at present)
 
 # Table DependsOn
 
