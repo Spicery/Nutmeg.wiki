@@ -11,8 +11,8 @@ At this time there is no support for adding user annotations. This would count a
 
 ## List of Annotations
 
-* [@command](Command) - the procedure is an entry-point for the program when called from the terminal
-* [@unittest](Unittest) - the procedure is a unit test
+* [@command](Commands) - the procedure is an entry-point for the program when called from the terminal
+* [@unittest](Unittests) - the procedure is a unit test
 * [@allocator](Allocators) - the procedure is an allocator (clean, consts in)
 * [@clean](Clean) - the procedure is side-effect free
 * [@finesse](Finesses) - the procedure is a finesse
