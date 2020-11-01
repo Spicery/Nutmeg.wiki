@@ -33,4 +33,9 @@ You can launch an Extension Development Host window using F5 (or Run > Starting 
 }
 ```
 
+## Tips
+
+* I copied this extension into my `~/.vscode/extensions/` folder and that completely messes up development. Move it out first.
+* http://apeth.com/nonblog/stories/textmatebundle.html
+
 
