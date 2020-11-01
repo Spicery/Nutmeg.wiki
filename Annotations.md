@@ -10,9 +10,9 @@ def add1( n ): n + 1 enddef
 At this time there is no support for adding user annotations. This would count as a user-defined language extension, which is a planned feature. 
 
 ## List of Annotations
+
 * [@command](Command) - the procedure is an entry-point for the program when called from the terminal
 * [@unittest](Unittest) - the procedure is a unit test
-
 * [@allocator](Allocators) - the procedure is an allocator (clean, consts in)
 * [@clean](Clean) - the procedure is side-effect free
 * [@finesse](Finesses) - the procedure is a finesse
