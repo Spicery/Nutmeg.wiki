@@ -17,20 +17,20 @@ capsule CLASSNAME:
     var slot alpha = 99         ### slots default to private
     val slot beta = MutableList()
 
-    [private]
+    @private
     def ^addItem( x ):          ### ^ is simply syntactic sugar for 'this.'
         if x > ^alpha:
             ^beta.Add( x )
         end
     end
 
-    [public]
+    @public
     def ^bumpAndAdd( n ):
         ^alpha <- ^alpha + 1
         ^addItem( n )
     end
 
-    [independent]               ### Methods that are neither private or public faces of the class
+    @independent               ### Methods that are neither private or public faces of the class
     def ^bumpAndAddTwice( n ):  ### are independent. This is the default declaration. 
         ^bumpAndAdd( n )
         ^bumpAndAdd( n )
@@ -61,7 +61,7 @@ The above constraints leave an easy-to-exploit loophole, which is that a public 
 capsule Broken:
     slot myPrivateList = MutableList()
 
-    [public]
+    @public
     def ^getSmuggler():
         myPrivateList                 ### Export an abstraction breaker.
     end
@@ -81,7 +81,7 @@ This also tells us how to beat the smugglers - by arranging that private methods
 
 Quite often we only need a capsule to perform a single job and, after that, it will never be used again. In this case we can reuse the internal store of the capsule. This is what _ruptures_ are for. A rupture is a special kind of public method. It has access to private methods but none of the other limitations associated with public methods. 
 
-Calling a method marked as a [rupture] will immediately mark a capsule as 'dead' and this will block all subsequent public method calls. Ruptures cannot be called from other public methods and, if necessary, will scan the call-stack to verify that they are being used correctly. Aside: if a rupture needs to call a public method, that method needs be additionally marked as private. 
+Calling a method marked as a `@rupture` will immediately mark a capsule as 'dead' and this will block all subsequent public method calls. Ruptures cannot be called from other public methods and, if necessary, will scan the call-stack to verify that they are being used correctly. Aside: if a rupture needs to call a public method, that method needs be additionally marked as private. 
 
 Typically the rupture is used to return a portion of the capsule's mutable state that has been carefully prepared. Rather than needlessly copy the internal state, the rupture is used to 'kill' the capsule and raid the contents freely.
 
