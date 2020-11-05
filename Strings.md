@@ -40,10 +40,12 @@ It is occasionally necessary to write strings that contain one or more backslash
 
 Long-strings are used to include a string that consists of several of lines. They are loosely modelled after the Java long-string proposal and are indentation sensitive. 
 
-* Long strings are started and finished by triple-quotes (either single-or-double) that occupy a line on its own. 
+* Long strings are started and finished by triple-quotes (either single-or-double) that occupy a line on its own. (Triple quotes that are opened and closed on the same line are allowed but do not count as long strings.)
 * The indentation of the opening triple and the closing triple must match. In this context, indentation means a sequence of whitespace characters and they match if they are an identical sequence (e.g. space-space-space-space does not match tab even if the indentation level is 4).
 * The lines between the opening and closing marks must start with the same indentation as the opening/closing marks. This indentation is removed from the front of the lines.
 * Trailing spaces must be escaped or will be automatically trimmed.
+* Escapes are introduced by backslash and work as normal.
+* Within the opening/closing triple quotes any occurrences of the triple quotes must be escaped.
 
 ```
 ### The lines of this poem will not start with whitespace.
