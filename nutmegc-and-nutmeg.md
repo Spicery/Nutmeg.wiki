@@ -5,14 +5,15 @@ nutmegc myprog.bundle file1.nutmeg file2.nutmeg # run the compiler to create the
 nutmeg myprog.bundle                            # run the bundle file
 ```
 
-The `nutmeg` command can optionally be followed by a command-option which may be one of the following. Note that the `nutmegc` command is the same as `nutmeg compile` and that `nutmeg run` is the default.
+The `nutmeg` command can optionally be followed by a subcommand-option which may be one of the following. Note that the `nutmegc` command is the same as `nutmeg compile` and that `nutmeg run` is the default.
 
 * `nutmeg compile` - Compiles nutmeg files to produce a bundle-file. 
+* `nutmeg help <subcommand>` - Prints out help for a subcommand. 
 * `nutmeg run` - Runs a named bundle-file, the default. (Default: use this if there is no command-option.)
 * `nutmeg script` - Compiles nutmeg files into a temporary bundle-file and immediately runs it
 * `nutmeg unittest` - Runs the unit-tests contained by a bundle-file.
 
-Developers will also be interested in being able to run individual compiler phases using these less familiar commands:
+Nutmeg developers will also be interested in being able to run individual compiler phases using these less common subcommands:
 
 * `nutmeg parse` - Parses nutmeg source code to generate a tree
 * `nutmeg resolve` - Annotates a tree with scope information
