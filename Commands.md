@@ -27,7 +27,3 @@ N.B. You can only select procedures that have already been marked with `@command
 Note that a bundle file does not need to have any entry-points at all. This is appropriate when the bundle is a library file or is simply at an early point of development. 
 
 
-
-
-
-```
