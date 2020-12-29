@@ -1,0 +1,134 @@
+## "-"
+
+* x:int - y:int -> int 
+* Returns the numerical difference of x and y
+
+## "!="
+
+* object != object -> bool
+* Not-equal-to
+
+## "..."
+
+* m:int ... n:int -> range
+* Closed range from m to n
+
+## "..<"
+
+* m:int ..< n:int -> range
+* Half-open range from m to n, not including n
+
+
+## "[x...y]"
+
+* Synonym for `...`
+
+## "[x..<y]"
+
+* Synonym for `..<`
+
+## "*"
+
+* x:int * y:int -> int
+* Computes the product of two numbers
+
+## "+"
+
+* x:int + y:int -> int
+* Computes the sum of two numbers
+
+## "++"
+
+* x:iterable ++ y:iterable -> x:iterable
+* Returns an iterable of the same type as x that iterates over the values of x and then y.
+
+## "<"
+
+* x:int < y:int -> bool
+* Numerical less-than operator
+
+## "<="
+
+* x:int <= y:int -> bool
+* Numerical less-than-or-equal-to operator
+
+
+## "=="
+
+* object == object -> bool
+* Structural equality
+
+## ">"
+
+* x:int > y:int -> bool
+* Numerical greater-than operator
+
+## ">="
+
+* x:int >= y:int -> bool
+* Numerical greater-than-or-equal-to operator
+
+## "contains"
+
+* contains( x:string, y:char ) -> bool
+* contains( x:string, y:string ) -> bool
+* String x contains character or string y as a substring
+
+## "endsWith"
+
+* endsWith( x:string, y:string ) -> bool
+* String x ends-with string y
+
+## "get"
+
+* endsWith( x:string, n:int ) -> char
+* Gets the n-th character of string x
+
+
+## "indexOf"
+
+* indexOf( x:string, y:char ) -> int
+* indexOf( x:string, y:string ) -> int
+* Finds where a char/string y appears in x
+
+## "length"
+
+* length( x:string ) -> int
+* Returns the length of a string
+
+## "newString"
+
+* newString( x:string|char, ... ) -> string
+* Constructs a new string from the supplied strings and characters
+
+## "not"
+
+* not( bool ) -> bool
+* Maps true to false and vice versa
+
+## "println"
+
+* println( x, ... )
+* Prints a series of values to stdout, suitable for formatting the output
+
+## "showMe"
+
+* showMe( x )
+* Prints a faithful representation of x to stdout, suitable for developers e.g. strings gets quoted.
+
+## "startsWith"
+
+* startsWith( x:string, y:string ) -> bool
+* String x starts-with string y
+
+
+## "sum"
+
+* sum( int, ... ) -> int
+* Finds the sum of the supplied numbers.
+* If no numbers are supplied it returns zero.
+
+## "trim"
+
+* trim( string ) -> string
+* Strips leading/trailing whitespace from a string.
