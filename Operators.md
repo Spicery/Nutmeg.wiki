@@ -16,6 +16,7 @@ Infix operators in Nutmeg are ordered by precedence, higher precedences binding 
 | x / y      | 200        | A    | Floating point division |
 | x // y     | 200        | A    | Integer division c.f. `x.div(y)` |
 | x ^ y      | 300        | A    | x to the power of y c.f. `x.exp(y)` |  
+| x ++ y     | 500        | R    | Append operator |
 
 ## Bands
 
@@ -28,7 +29,7 @@ In addition, operators are grouped into bands and may only be compared if their 
 | C    | ABC      | Comparison operator                    |
 | R    | A        | Range operator                         |
 
-Another way of visualising the 'overlaps' relatinonship is shown below as a matrix.
+Another way of visualising the 'overlaps' relationship is shown below as a matrix.
 
 |Band  | A | B | C | R |
 |:-----|:--|:--|:--|:--|
