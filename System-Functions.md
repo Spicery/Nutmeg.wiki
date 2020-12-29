@@ -1,3 +1,5 @@
+The following is a list of system-functions that have been implemented along with short explanations of what they do.
+
 ## "-"
 
 * x:int - y:int -> int 
