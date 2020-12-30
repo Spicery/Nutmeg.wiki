@@ -134,6 +134,10 @@ The following is a list of system-functions that have been implemented along wit
 * startsWith( x:string, y:string ) -> bool
 * String x starts-with string y
 
+## "substring"
+
+* string.substring( (range|int)* ) -> string
+* Given a source string, composes a new string based on sub-ranges of the source or single characters from the source
 
 ## "sum"
 
