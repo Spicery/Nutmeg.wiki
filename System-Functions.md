@@ -83,8 +83,9 @@ The following is a list of system-functions that have been implemented along wit
 
 ## "get"
 
-* endsWith( x:string, i:int, j:int, ... ) -> char
+* x.get( (range|int)* ) -> char*
 * Gets the i-th, j-th ... characters by position in x
+* Arguments are either numerical positions or a streamable<int>
 
 
 ## "indexOf"
