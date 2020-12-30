@@ -83,8 +83,8 @@ The following is a list of system-functions that have been implemented along wit
 
 ## "get"
 
-* endsWith( x:string, n:int ) -> char
-* Gets the n-th character of string x
+* endsWith( x:string, i:int, j:int, ... ) -> char
+* Gets the i-th, j-th ... characters by position in x
 
 
 ## "indexOf"
