@@ -93,6 +93,11 @@ The following is a list of system-functions that have been implemented along wit
 * indexOf( x:string, y:string ) -> int
 * Finds where a char/string y appears in x
 
+## "join"
+
+* sep:string.join( string, ... ) -> string
+* Joins multiple strings together, separated by sep, into a single string
+
 ## "length"
 
 * length( x:string ) -> int
@@ -117,6 +122,12 @@ The following is a list of system-functions that have been implemented along wit
 
 * showMe( x )
 * Prints a faithful representation of x to stdout, suitable for developers e.g. strings gets quoted.
+
+## "split"
+
+* string.split() -> string*
+* Splits a string at whitespace boundaries into multiple strings
+* When we figure out how to add in optional parameters we'll allow the separator to be specified.
 
 ## "startsWith"
 
