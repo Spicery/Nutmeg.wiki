@@ -94,6 +94,16 @@ The following is a list of system-functions that have been implemented along wit
 * indexOf( x:string, y:string ) -> int
 * Finds where a char/string y appears in x
 
+## "isLowercase"
+
+* isLowercase( char|string ) -> bool
+* Returns true if the character is lowercase or all the characters of the string are lowercase
+
+## "isUppercase"
+
+* isUppercase( char|string ) -> bool
+* Returns true if the character is uppercase or all the characters of the string are uppercase
+
 ## "join"
 
 * sep:string.join( string, ... ) -> string
@@ -103,6 +113,11 @@ The following is a list of system-functions that have been implemented along wit
 
 * length( x:string ) -> int
 * Returns the length of a string
+
+## "lowercase"
+
+* lowercase( char|string ) -> char|string
+* Converts a character or string to lowercase
 
 ## "newString"
 
@@ -150,3 +165,8 @@ The following is a list of system-functions that have been implemented along wit
 
 * trim( string ) -> string
 * Strips leading/trailing whitespace from a string.
+
+## "uppercase"
+
+* uppercase( char| string ) -> char|string
+* Convert a character or string to an uppercase version.
