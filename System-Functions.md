@@ -121,6 +121,16 @@ The following is a list of system-functions that have been implemented along wit
 * lowercase( char|string ) -> char|string
 * Converts a character or string to lowercase
 
+## "max"
+
+* max( int+ ) -> int
+* Finds the maximum of one or more ints.
+
+## "min"
+
+* min( int+ ) -> int
+* Finds the minimum of one or more ints.
+
 ## "newString"
 
 * newString( x:string|char, ... ) -> string
@@ -135,6 +145,11 @@ The following is a list of system-functions that have been implemented along wit
 
 * println( x, ... )
 * Prints a series of values to stdout, suitable for formatting the output
+
+## "product"
+
+* product( int* )
+* Returns the product of ints, defaulting to 1 if there are no arguments.
 
 ## "showMe"
 
