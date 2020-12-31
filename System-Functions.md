@@ -97,12 +97,14 @@ The following is a list of system-functions that have been implemented along wit
 ## "isLowercase"
 
 * isLowercase( char|string ) -> bool
-* Returns true if the character is lowercase or all the characters of the string are lowercase
+* Returns true if the character is lowercase.
+* Returns true if all cased characters of the string are lowercase.
 
 ## "isUppercase"
 
 * isUppercase( char|string ) -> bool
-* Returns true if the character is uppercase or all the characters of the string are uppercase
+* Returns true if the character is uppercase.
+* Returns true if all cased characters of the string are uppercase.
 
 ## "join"
 
