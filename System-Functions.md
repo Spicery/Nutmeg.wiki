@@ -83,10 +83,8 @@ The following is a list of system-functions that have been implemented along wit
 
 ## "get"
 
-* x.get( (range|int)* ) -> char*
+* x.get( int* ) -> char*
 * Gets the i-th, j-th ... characters by position in x
-* Arguments are either numerical positions or a streamable<int>
-
 
 ## "indexOf"
 
