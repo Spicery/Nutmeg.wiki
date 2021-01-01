@@ -169,8 +169,8 @@ The following is a list of system-functions that have been implemented along wit
 
 ## "substring"
 
-* string.substring( (range|int)* ) -> string
-* Given a source string, composes a new string based on sub-ranges of the source or single characters from the source
+* string.substring( (range|seq<int>)* ) -> string
+* Given a source string, composes a new string based on ranges over the source (or arbitrary sequences of positions)
 
 ## "sum"
 
