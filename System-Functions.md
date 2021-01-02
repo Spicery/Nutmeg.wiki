@@ -76,6 +76,11 @@ The following is a list of system-functions that have been implemented along wit
 * contains( x:string, y:string ) -> bool
 * String x contains character or string y as a substring
 
+## "dup"
+
+* x.dup( n ) -> ( x0, ..., xn )
+* returns n shared instances of x 
+
 ## "endsWith"
 
 * endsWith( x:string, y:string ) -> bool
