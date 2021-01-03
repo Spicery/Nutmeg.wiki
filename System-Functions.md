@@ -70,6 +70,36 @@ The following is a list of system-functions that have been implemented along wit
 * x:int >= y:int -> bool
 * Numerical greater-than-or-equal-to operator
 
+## "AND"
+
+* int.AND(int) -> int
+* bitwise AND of two ints
+
+## "LSHIFT"
+
+* x:int.LSHIFT( y:int ) -> int
+* bitwise left-shift of x by y
+
+## "NOT"
+
+* x:int.NOT -> int
+* bitwise negation of x
+
+## "OR"
+
+* int.OR(int) -> int
+* bitwise OR of two ints
+
+## "RSHIFT"
+
+* x:int.RSHIFT( y:int ) -> int
+* bitwise right-shift of x by y
+
+## "XOR"
+
+* int.XOR(int) -> int
+* bitwise XOR of two ints
+
 ## "contains"
 
 * contains( x:string, y:char ) -> bool
