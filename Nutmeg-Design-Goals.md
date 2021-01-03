@@ -21,7 +21,7 @@ The conceit of functional programming is that unrestricted access is difficult t
 
 ## Functions
 
-Nutmeg provides support for defining pure functions out of the box. Pure functions have immutable inputs and return immutable outputs, cannot mutate existing store and cannot use procedural I/O. Functions are lazy by default, although this can be overridden.
+Nutmeg provides support for defining pure functions out of the box. Pure functions have recursively immutable (const) inputs and return recursively immutable outputs, cannot mutate existing store and cannot use procedural I/O. Functions are lazy by default, although this can be overridden.
 
 ```
 function nfib( n ) =>>
@@ -63,5 +63,3 @@ def bubblesort( list ) =>>
     List( vector )
 end
 ```
-
-
