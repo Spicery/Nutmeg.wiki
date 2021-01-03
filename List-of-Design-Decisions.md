@@ -1,6 +1,10 @@
 In reverse chronological order:
 
 ---------------
+**02 Jan 2021**
+* Adopting the term `const` in preference to "fully immutable" or "recursively immutable".
+
+---------------
 **04 Oct 2020**
 * To reduce the overuse of the word 'function' the "kind":"function" is now "kind":"lambda"
 
