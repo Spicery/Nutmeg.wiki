@@ -6,7 +6,7 @@ The Nutmeg compiler can compile a variety of files into the final program-bundle
 
 When we have done this how-to, we will be able to compile CSV files into the program-bundle using the nutmegc command. At runtime this will make a variable available, with the same name as the CSV file, that contains a list of list of strings.
 
-For example, the following command will add a variable `data` to the `myprog.bundle` file that has type `List<List<String>>` and an immutable* value.
+For example, the following command will add a variable `data` to the `myprog.bundle` file that has type `List<List<String>>` and a const (recursively immutable) value.
 ```
 % nutmegc myprog.bundle data.csv myprog.nutmeg
 ```
