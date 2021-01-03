@@ -4,7 +4,7 @@ In Nutmeg, every built-in mutable type implements the `lock` method, which modif
 lock{ reversible=false, optimize=LEVEL:number }( OBJECT )
 ```
 
-If an object is locked permanently, if its related objects are all immutable, then the locked-object will count as immutable for now on. 
+If an object is locked permanently, if its related objects are all const (fully immutable), then the locked-object will count as const as well.
 
 If the coder believes that optimization is likely to be worth it, they can set a hint to encourage the class to make that optimization, which is an number indicating the order of magnitude that the algorithm should fall below to make this a practical tradeoff. 0 and 1 are intended to be the common options.
 
