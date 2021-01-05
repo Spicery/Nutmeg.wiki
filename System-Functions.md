@@ -184,6 +184,16 @@ The following is a list of system-functions that have been implemented along wit
 * product( int* )
 * Returns the product of ints, defaulting to 1 if there are no arguments.
 
+## "quot"
+
+* x:int.quot( y:int ) -> q:int
+* Returns the integer quotient of x and y, defined as floor( x/y ).
+
+## "rem" 
+
+* x:int.rem( y:int ) -> r:int
+• Returns the integer remainder of x/y, defined as x - y*floor( x/y ).
+
 ## "showMe"
 
 * showMe( x )
