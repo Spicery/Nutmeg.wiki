@@ -92,3 +92,20 @@ when writing documents. However it is really a synonym for being a subtype.
 * Examples
   - See [Extended Example](https://github.com/Spicery/Nutmeg/wiki/Codetree-Examples:-Function)
 
+## For and In
+
+* Used to represent loops 
+* Examples
+  - { "kind": "for", "query": { "kind": "in", "pattern": { "kind": "id", "name": "i", "reftype": "val" }, "streamable": { "kind": "id", "name": "L", "reftype": "get" } }
+
+## Wuntil = While/Until
+
+* Used to filter a query
+* Example
+  - { "kind": "wuntil", "query": { "kind": "nonstop" }, "result": { "body": [], "kind": "seq" }, "sense": false, "test": { "kind": "bool", "value": "true" } }
+
+# Do
+
+* Used to provide an action for each solution of a query
+* Examples
+  - { "kind": "do", "body": { "kind": "seq", "body": [] }, "query": { "kind": "nonstop" } }
