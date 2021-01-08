@@ -104,8 +104,14 @@ when writing documents. However it is really a synonym for being a subtype.
 * Example
   - { "kind": "wuntil", "query": { "kind": "nonstop" }, "result": { "body": [], "kind": "seq" }, "sense": false, "test": { "kind": "bool", "value": "true" } }
 
-# Do
+## Do
 
 * Used to provide an action for each solution of a query
 * Examples
   - { "kind": "do", "body": { "kind": "seq", "body": [] }, "query": { "kind": "nonstop" } }
+
+## Nonstop
+
+* Defines a query with an infinite number of solutions that binds no variables
+* Examples
+  - { "kind": "nonstop" }
