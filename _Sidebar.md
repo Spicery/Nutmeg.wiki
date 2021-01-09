@@ -21,6 +21,7 @@
 - [Identifiers](Identifiers)
 - [If Syntax](If-Syntax)
 - [Locking](Locking)
+- [Queries](Queries)
 - [References](References)
 - [Return Statements](Return-Statements)
 - [Semicolons](Semicolons)
