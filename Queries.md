@@ -31,6 +31,8 @@ def has_x( s ):
 enddef
 ```
 
+Note that the `afterwards` clause modifies the main query `ch in a`. Consequently only gets executed if `ch in s` manages to complete. The `until` clause modifies `ch in s afterwards false` and, if it finds an `x`, will cut off all the remainder, including the `afterwards` action.
+
 
 
 
