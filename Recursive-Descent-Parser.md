@@ -16,7 +16,7 @@ Syntax-words have mini-parser-functions associated with them. They come in two f
   - prefixers e.g. `if`, `[`, `let`, `(`
   - postfixers e.g. `+`, `*`, `,`, `(`
 
-Prefix-words are allowed to start expressions and postfix-words allow expressions to be continued. The trick is to implement operator precedence. To do this we give postfix-words numerical precedences, which conventionally is in a fixed range (e.g. 0 to 100). These are used to determine binding. Higher precedences bind more tightly and, by convention, the precedence of general expressions is a fixed value (e.g. 10). For example, the `+` token might have a precedence of (say) 30 and `*` might have a precedence of (say) 60. This would mean that in the expression `a * b + c` the parser will group it the way we want as `(a * b) + c`.
+Prefix-words are allowed to start expressions and postfix-words allow expressions to be continued. The trick is to implement operator precedence. To do this we give postfix-words numerical precedences, which conventionally is in a fixed range (e.g. 0 to 100). These are used to determine binding. A lower numerical precedence binds more tightly and, by convention, the precedence of general expressions might be a fixed value (e.g. 100). For example, the `+` token might have a precedence of (say) 60 and `*` might have a precedence of (say) 30. This would mean that in the expression `a * b + c` the parser will group it the way we want as `(a * b) + c`.
 
 ## Recursive Descent
 
@@ -38,7 +38,7 @@ def readExpression( prec, source ):
                 token = source.peekOrElse()
                 if not token or not token.isPostfixer(): break
                 p = token.precedence()
-                if not p >= prec: break
+                if not p <= prec: break
                 source.pop()
                 sofar = token.runPostfixMiniParser( p, sofar, source )
             return sofar
@@ -88,11 +88,11 @@ class Token:
 
     def precedence(self):
       if self._token == '+':
-        return 30
-      elif self._token == '*':
         return 60
+      elif self._token == '*':
+        return 30
       else:
-        return 10
+        return 100
 ```
 
 You can now test it out like this:
