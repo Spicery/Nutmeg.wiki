@@ -46,7 +46,7 @@ def readExpression( prec, source ):
         raise Exception( 'Unexpected end of input' )
 ```
 
-We can show this working on the expression `a * b + c * d` if we hard-code the token-source as follows:
+We can show this working on the expression `a * b + c * d`. First, we cheat a bit by hard-coding the token-source as shown below:
 
 ```python
 class TokenSource:
