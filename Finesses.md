@@ -3,9 +3,9 @@
 Finesses are Nutmeg's mechanism for writing function-like procedures that use side-effects safely. From the outside they look like functions but on the inside the programmer can use side-effecting updates freely, although procedural I/O is not allowed. 
 
 
-A finesse is a function that obeys the following rules:
+A finesse is a procedure that obeys the following rules:
 
-* A finesse is a function with const inputs and outputs.
+* A finesse is a procedure with const inputs and outputs.
 * Internally it may use 'var' variables, side-effecting functions and functions that allocate mutable store.
 * However any external constants that it references must be bound to const values. For clarity:
   * This forbids procedures that directly or indirectly reference pre-existing mutable store (aka [leakproof](Leakproof)).
