@@ -13,6 +13,7 @@
 - [Assignments](Assignments)
 - [Bindings](Bindings)
 - [Capsules (Proposed)](Capsules)
+- [Clean Procedures](Clean)
 - [Comments](Comments)
 - [Copy by Snapshot](Copy-by-Snapshot)
 - [Declarations](Declarations)
