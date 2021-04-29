@@ -1,7 +1,7 @@
 In Nutmeg, every built-in mutable type implements the `lock` method, which modifies the object so that it no longer allow modification. By default, locking is a one-way operation. It is also an opportunity to optimize the object for store. 
 
 ```
-lock{ reversible=false, optimize=LEVEL:number }( OBJECT )
+lockObject{ reversible=false, optimize=LEVEL:number }( OBJECT )
 ```
 
 If an object is locked permanently, if its related objects are all const (fully immutable), then the locked-object will count as const as well.
