@@ -12,8 +12,9 @@ If the coder believes that optimization is likely to be worth it, they can set a
 | ----- | ------- |
 | 0 | Optimization should have a fixed cost |
 | 1 | Optimization of O(N) would be OK |
-| 2 | Optimization of O(N**2) would be OK |
-| K | Optimization of O(N**K) would be OK |
+| 2 | Optimization of O(N<sup>2</sup>) would be OK |
+| *k* | Optimization of O(N<sup>*k*</sup>) would be OK |
+| ∞ | Make the optimisation unconditionally |
 
 
 
