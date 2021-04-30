@@ -14,7 +14,7 @@ def F =>> S enddef
 
 As an alternative to semi-colons, statements can also be separated by line breaks. The way this works is that a statement-sequence turns on newline-termination from the start to the end of the statement-sequence. This means that a line-break will act exactly like a semi-colon and end the current statement. So in reality the only time you need to use semi-colons is when you put multiple statements on one line, which would be quite unusual e.g.
 ```
-var x = y; x <- x + 1; y <- y - 1;   ### All on one line
+var x := y; x <- x + 1; y <- y - 1;   ### All on one line
 ```
 
 However, any expression brackets (e.g. `( ... )`, `if ... endif`, `for ... endfor`) will turn it off newline-termination between the brackets. So expressions can be written across multiple lines without any difficulty.
