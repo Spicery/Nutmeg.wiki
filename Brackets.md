@@ -1,11 +1,11 @@
 ### Positionally Indexed
 
-| Brackets   | Constructor | Data-type              |
-| :--------- | :---------- | :--------------------- |
-| [! x, y !] | Tuple       | tuple (long form only) |
-| [ x, y ]   | Vector      | vector (short)         |
-| [% x, y %] | List        | list (long form only)  |
-| [: x, y :] | Stream      | stream (long only)     |
+| Brackets   | Constructor    | Data-type               |
+| :--------- | :------------- | :---------------------- |
+| [% x, y %] | newLinkedList  | linked list (long form) |
+| [! x, y !] | newTuple       | tuple (long form only)  |
+| [: x, y :] | newStreamable  | streamable (long form)  |
+| [ x, y ]   | newVector      | vector (short)          |
 
 
 #### Mnemonics
@@ -16,12 +16,11 @@
 
 ### Key-Indexed
 
-| Brackets           | Constructor | Data-type      |
-| :----------------- | :---------- | :------------- |
-| { a:x, b:y }       | Record      | record (short) |
-| { a=x, b=y }       | Record      | record (long)  |
-| { a => x, b => y } | Map         | map (short)    |
-| {? x, y ?}         | Set         | set (long)     |
+| Brackets             | Constructor | Data-type           |
+| :------------------- | :---------- | :------------------ |
+| { a => x, b => y }   | newMap      | map (short form)    |
+| {! a=x, b=y !}       | newRecord   | record (long form)  |
+| {? x, y ?}           | newSet      | set (long form)     |
 
 
 #### Mnemonics
