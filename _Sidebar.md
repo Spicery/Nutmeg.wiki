@@ -12,6 +12,7 @@
 - [Annotations](Annotations)
 - [Assignments](Assignments)
 - [Bindings](Bindings)
+- [Brackets](Brackets)
 - [Capsules (Proposed)](Capsules)
 - [Clean Procedures](Clean)
 - [Comments](Comments)
