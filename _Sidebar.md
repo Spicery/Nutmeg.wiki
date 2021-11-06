@@ -22,10 +22,10 @@
 - [For Syntax](For-Syntax)
 - [Identifiers](Identifiers)
 - [If Syntax](If-Syntax)
-- [Sealing](Sealing)
 - [Queries](Queries)
 - [References](References)
 - [Return Statements](Return-Statements)
+- [Sealing](Sealing)
 - [Semicolons](Semicolons)
 - [Strings](Strings)
 
