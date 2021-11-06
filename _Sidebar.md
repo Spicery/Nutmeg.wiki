@@ -22,7 +22,7 @@
 - [For Syntax](For-Syntax)
 - [Identifiers](Identifiers)
 - [If Syntax](If-Syntax)
-- [Locking](Locking)
+- [Sealing](Sealing)
 - [Queries](Queries)
 - [References](References)
 - [Return Statements](Return-Statements)
