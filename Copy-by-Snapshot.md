@@ -1,12 +1,12 @@
 ## Summary
 
-A snapshot-copy returns an equal version of an object that has no mutable store. Deep snapshotting will return recursively immutable values. Shallow snapshotting will return perma-locked values, which may opportunistically also be recursively immutable. 
+A snapshot-copy returns an equal version of an object that has no mutable store. Deep snapshotting will return recursively immutable values. Shallow snapshotting will return sealed (val) values, which may opportunistically also be recursively immutable (const). 
 
 Nutmeg's copying routines have a variety of copying policies, which can be specified by the optional parameter `policy`. Snapshotting is the default.
 
 ```
 y := deepCopy( x )      ### y is recursively immutable. The default policy used is #Snapshot.
-z := shallowCopy( x )   ### z is perma-locked but may point to mutable objects.
+z := shallowCopy( x )   ### z is sealed but may point to mutable objects.
 ```
 
 Available policies are:
@@ -27,7 +27,7 @@ The key ancestor of Nutmeg is [LISP](https://en.wikipedia.org/wiki/Lisp_(program
 
 Nutmeg is a true functional/imperative hybrid that gives the programmer close-control over the blend of features required. Conceptually, Nutmeg encourages a LISP-like view that all values are objects and allocated 'in the heap' and that all variables are simply pointers to those objects. When dealing with mutable objects the programmer is therefore obliged to deal with accidental sharing by copying.
 
-However, unlike LISP, Nutmeg has a very rich range of immutable types and even mutable objects can be [perma-locked](Locking). We wish to avoid copying these objects and so Nutmeg uses a version of copying that, by default, simply returns these values without copying. This is integrated into snapshotting and is used pervasively in Nutmeg.
+However, unlike LISP, Nutmeg has a very rich range of immutable types and even mutable objects can be [sealed](Sealing). We wish to avoid copying these objects and so Nutmeg uses a version of copying that, by default, simply returns these values without copying. This is integrated into snapshotting and is used pervasively in Nutmeg.
 
 
 ## Part Ownership
