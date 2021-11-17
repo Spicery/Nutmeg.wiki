@@ -1,8 +1,12 @@
 In reverse chronological order:
 
 ---------------
+**07 Nov 2021**
+* Adopting the term _sealing_ in preference to 'permanent locking'. 
+* Removed reversible locking from the language. Reversible locking doesn't have any key use-cases, so I have dropped this complexity. (SL)
+---------------
 **02 Jan 2021**
-* Adopting the term `const` in preference to "fully immutable" or "recursively immutable".
+* Adopting the term _const_ in preference to "fully immutable" or "recursively immutable".
 
 ---------------
 **04 Oct 2020**
