@@ -6,6 +6,7 @@
 * Key features of functional programming, laziness and immutability are made available to the procedural programmer in fine-grained versions: [deferral](Deferrals) and [sealing](Sealing).
 * Nutmeg emphasises the value of immutability and non-assignability by making these the default. For example, variables are either assignable variables (`var`) or non-assignable values (`val`), the being the default. 
 * All built in data-types come in mutable and immutable flavours with the latter taking the short name e.g. MutableList vs List.
+* Nutmeg subscribes to the Dollin Principle (see below).
 
 ## Procedures
 
@@ -63,3 +64,9 @@ def bubblesort( list ) =>>
     List( vector )
 end
 ```
+
+## The Dollin Principle
+
+The Dollin Principle is a simple statement that tries to capture the idea that type assertions should not affect the run-time behaviour of programs.  It is usually phrased in terms of adding or removing type assertions to a program on a particular set of inputs. The term was casually coined by the ECMAScript commitee (ECMA TC 39, if memory serves) after Chris Dollin, then working at HP Labs Bristol, argued strongly in favour of its adoption in ECMAScript itself.
+
+Phrased in positive form it states that adding a set of true type assertions to a program will not affect its run-time behaviour for the given inputs. A true type assertion is one that is true for all the given set of inputs. Phrased negatively, it states that removing a set of type assertions cannot change the run-time behaviour on the given set of inputs.
