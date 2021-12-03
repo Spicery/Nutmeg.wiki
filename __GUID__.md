@@ -4,12 +4,12 @@ The idea behind `__GUID__` is that it is a compile-time macro that is replaced b
 button.OnClick[ __GUID__ ] = lambda x: .... end
 ```
 
-It should combine with `@configuration` as follows:
+It should combine with `@resource` as follows:
 ```
-@configuration
+@resource
 my_guid := __GUID__
 ```
 Which is re-written into:
 ```
-my_guid := LoadFromConfiguration( '/path/to/my_guid', 763735786489892389 ); 
+my_guid := LoadResource( '/path/to/my_guid', 763735786489892389 ); 
 ```
