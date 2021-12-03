@@ -20,6 +20,7 @@ At this time there is no support for adding user annotations. This would count a
 * [@leakproof](Leakproof) - the procedure does not effect non-local store
 * @const(in), @const(out), @const - the procedure only has const inputs, const outputs or consts throughout
 * @val(in), @val(out), @val - the procedure only has val (or const) inputs, val (or const) outputs or vals/consts throughout
+* [@resource](Resources) - the value is loaded at runtime from the resources
 
 
 ## Fundamental Annotations
