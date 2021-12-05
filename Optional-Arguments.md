@@ -24,7 +24,7 @@ The substitution of the optional arguments is independent of the mandatory argum
 To continue the above example, `incrBy100` can be used as a base to create `decrBy1` like this, even though it is already a revision of incrBy:
 
 ```
-const decrBy1 := incrBy100{ increment = -1 }
+const decrBy1 := incrBy{ increment = -1 }
 println( 100.decrBy1 )                  ### prints 99
 ```
 
