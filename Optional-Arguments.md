@@ -28,12 +28,63 @@ const decrBy1 := incrBy{ increment = -1 }
 println( 100.decrBy1 )                  ### prints 99
 ```
 
-## Option flags
+## Options
 
 Sometimes options are best regarded as boolean flags and there is a shorthand for that. Let's suppose we have a procedure that concatenates a list of strings into a single string using a separator, optionally trimming the strings. We might represent the optional trimming as follows:
 
 ```
-def concatenate{ trim, sep='' }( list ):
+def concatenate{ --trim, sep='' }( list ):
+    if trim:
+        concatenate( list.map( trimString ) )
+    else:
+        String(
+            for i in list || f in trueThenFalses:
+                if not( f ): sep.explode end
+                i.explode
+            end
+        )
+    end
+end
+
+
+### will print: "the dog sat on the cat" (without the quotes)
+println( concatenate{ --trim, sep=' ' }( ' the dog', 'sat on ', ' the cat' ) )  
+```
+
+
+## Mandatory Named Parameters
+
+Sometimes we want to insist on an argument being both named and provided. 
+
+```
+def power{exponent}( x ):
+    var sofar := 1
+    repeat exponent times
+        sofar <- sofar * x
+    endrepeat
+    return( sofar )
+end
+
+### will complain of missing named parameter
+power( x, 3 )
+```
+
+### Alternative syntax
+
+```
+def incrBy( n, increment = 1 ):
+    n + increment
+end
+
+const decrBy1 := 
+println( incrBy( 3 ) )                  ### prints 4
+
+println( incrBy( 3, increment = 2 ) )   ### prints 5
+
+const incrBy100 := incrBy{ increment=100 }  ### partial evaluation
+println( incrBy100( 99 ) )              ### prints 199
+
+def concatenate( list, sep='', --trim ):
     if trim:
         concatenate( list.map( trimString ) )
     else:
@@ -47,10 +98,18 @@ def concatenate{ trim, sep='' }( list ):
 end
 
 ### will print: "the dog sat on the cat" (without the quotes)
-println( concatenate{ trim, sep=' ' }( ' the dog', 'sat on ', ' the cat' ) )  
+println( concatenate( ' the dog', 'sat on ', ' the cat' -&- --trim, sep = '') )
+
+def power( x, exponent=_ ):
+    var sofar := 1
+    repeat exponent times
+        sofar <- sofar * x
+    endrepeat;
+    return( sofar )
+end
+
 ```
 
-The fact that `trim` does not have an explicit default identifies it as a flag, which by default is `false`. When it is invoked with `trim` included by no value supplied, it defaults to `true`.
 
 
 ## Performance Guarantees
