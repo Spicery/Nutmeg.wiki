@@ -6,7 +6,7 @@ In the following example, we have two scoped declarations for `factorial` and `f
 
 ```
 block
-    [local] 
+    @local
     def f( n, sofar ):
         if n <= 1:
             sofar
