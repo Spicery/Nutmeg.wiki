@@ -81,7 +81,8 @@ println( incrBy( 3 ) )                  ### prints 4
 
 println( incrBy( 3, increment = 2 ) )   ### prints 5
 
-const incrBy100 := incrBy{ increment=100 }  ### partial evaluation
+### partial evaluation
+const incrBy100 := incrBy$( _, increment=100 )  
 println( incrBy100( 99 ) )              ### prints 199
 
 def concatenate( list, sep='', --trim ):
