@@ -40,7 +40,6 @@ SwitchExpression ::=
     ( 'else' ':'? Expression )? 
     ( 'end' | 'endswitch' )
 ```
-
 [[Switch-Syntax-railroad.svg]]
 
     
