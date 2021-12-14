@@ -53,11 +53,11 @@ For example:
     endif
 ```
 It is permissible, but unusual, for a <i>`CONSEQUENT`</i> to contain no code at
-all, but this must be flagged with an explicit `skip` or `()`
+all, but this must be flagged with an explicit `pass` or `()`
 ```
     def prlist( list );
         if list.isEmpty then
-            skip
+            pass
         else
             println( head(list) )
             prlist( tail(list) )
