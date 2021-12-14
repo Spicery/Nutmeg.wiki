@@ -1,6 +1,6 @@
 # Overview 
 
-`switch` is the first word of a conditional expression that evaluates a _selector_ expressions finds the first matching `case` using `==`. For example:
+`switch` is the first word of a conditional expression that evaluates a _selector_ expression and then finds the first matching `case` using equality (`==`). For example:
 
 ```
     switch f( x )   ### selector
