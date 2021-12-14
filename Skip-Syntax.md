@@ -4,7 +4,9 @@ The `skip` keyword simply does nothing at all. It is intended to explicitly docu
 
 # EBNF Grammar
 
-SkipExpression ::= `skip`
+```
+SkipExpression ::= 'skip'
+```
 
 # Behaviour
 
