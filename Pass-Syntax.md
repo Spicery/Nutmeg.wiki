@@ -5,7 +5,7 @@ The `pass` keyword simply does nothing at all. It is intended to explicitly docu
 # EBNF Grammar
 
 ```
-SkipExpression ::= 'pass'
+PassExpression ::= 'pass'
 ```
 [[Pass-Syntax-railroad.svg]]
 
