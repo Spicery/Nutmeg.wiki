@@ -36,7 +36,7 @@ The general pattern is:
 ```
 SwitchExpression ::= 
     'switch' Expression
-    ( 'case' Expression ( 'then' | ':' ) Statements )* 
+    ( ( 'case' Expression )+ ( 'then' | ':' ) Statements )* 
     ( 'else' ':'? Expression )? 
     ( 'end' | 'endswitch' )
 ```
