@@ -1,3 +1,5 @@
+# Overview 
+
 `switch` is the first word of a conditional expression that evaluates a _selector_ expressions finds the first matching `case` using `==`. For example:
 
 ```
@@ -28,3 +30,15 @@ The general pattern is:
         <i>CONSEQUENT</i>
     endswitch
 </code></pre>
+
+# EBNF Grammar
+
+```
+SwitchExpression ::= 
+    'switch' Expression
+    ( 'case' Expression ( 'then' | ':' ) Statements )* 
+    ( 'else' ':'? Expression )? 
+    ( 'end' | 'endswitch' )
+```
+
+    
