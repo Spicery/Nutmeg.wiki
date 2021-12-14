@@ -7,6 +7,7 @@ The `skip` keyword simply does nothing at all. It is intended to explicitly docu
 ```
 SkipExpression ::= 'skip'
 ```
+[[Skip-Syntax-railroad.svg]]
 
 # Behaviour
 
