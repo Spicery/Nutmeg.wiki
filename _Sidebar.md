@@ -28,6 +28,7 @@
 - [Sealing](Sealing)
 - [Semicolons](Semicolons)
 - [Strings](Strings)
+- [[Switch Syntax]]
 
 **Built-in Libraries and Functions**
 
