@@ -27,7 +27,8 @@
 - [Return Statements](Return-Statements)
 - [Sealing](Sealing)
 - [Semicolons](Semicolons)
-- [Strings](Strings)
+- [[Skip Syntax]]
+- [[Strings]]
 - [[Switch Syntax]]
 
 **Built-in Libraries and Functions**
