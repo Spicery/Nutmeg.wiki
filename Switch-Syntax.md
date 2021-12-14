@@ -45,4 +45,6 @@ SwitchExpression ::=
 # Behaviour
 
 A switch expression tests an initial selector value against a series of cases, testing for equality `==` in each case. When a match is found, the statements guarded by that match are executed and then control transfers to the end of the switch expression. Optionally there is an `else` part that is executed if no match is found. However, is no `else` part is found then a failure to find a match causes an error.
+
+In contrast to many programming languages, the cases can be arbitrary expressions _and_ are tested in top-to-bottom order. If the compiler can determine a more efficient strategy than executing in sequential order that has the same effect, it is (of course) free to make that optimisation.
     
