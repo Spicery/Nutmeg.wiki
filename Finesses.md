@@ -16,7 +16,7 @@ To understand why this definition makes a finesse safe, it is important to bear 
 
 * In Nutmeg, `var`-variables can only be used in the exact scope they are declared in and not in any inner scope. Nor can they be used at top-level. This implies that a Nutmeg function cannot reference `var`-variables.
 * Also, _const_ in Nutmeg always means deep, recursive, full immutability (as opposed to shallow, single-level immutability). Perma-locked values may count as const for these purposes if they only reference const values.
-* Therefore a function can only reference non-assignable variables (`val`) and a finesse can only reference constants (`const`) whose values are fully immutable.
+* Therefore a procedure can only reference non-assignable variables (`val`) and a finesse can only reference constants (`const`) whose values are fully immutable.
 * The only mutable store a finesse can access is therefore allocated during the invocation of the finesse. 
 * And because the return values are const, that store cannot escape as a return value.
 * Nor can store escape by being stashed in externally modifiable store, as referencing pre-existing mutable store makes a procedure non-const.
