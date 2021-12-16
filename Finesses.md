@@ -84,7 +84,7 @@ def partition( A, lo, hi ):
     for j := lo to hi do
         if A[j] < pivot:
             A.swap( i, j )
-            i := i + 1
+            i <- i + 1
         end
     end
     A.swap( i, hi )
