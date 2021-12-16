@@ -65,7 +65,7 @@ end
 
 ```
 finesse quicksort( const list ):
-    A := Mutable( list )
+    val A := Mutable( list )
     quicksortInPlace( A, 0, A.length )
     return( snapshot( A ) )
 end    
@@ -79,9 +79,9 @@ def quicksortInPlace( A, lo, hi ):
 end
 
 def partition( A, lo, hi ):
-    var pivot := A[hi]
+    val pivot := A[hi]
     var i := lo
-    for j := lo to hi do
+    for j := lo .. hi do
         if A[j] < pivot:
             A.swap( i, j )
             i <- i + 1
