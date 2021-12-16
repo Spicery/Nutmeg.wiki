@@ -8,6 +8,7 @@
 
 **Language Features**
 
+- [[$$-Syntax]]
 - [Allocators](Allocators)
 - [Annotations](Annotations)
 - [Assignments](Assignments)
