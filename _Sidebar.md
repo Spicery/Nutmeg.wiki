@@ -22,12 +22,12 @@
 - [For Syntax](For-Syntax)
 - [Identifiers](Identifiers)
 - [If Syntax](If-Syntax)
+- [[Pass Syntax]]
 - [Queries](Queries)
 - [References](References)
 - [Return Statements](Return-Statements)
 - [Sealing](Sealing)
 - [Semicolons](Semicolons)
-- [[Skip Syntax]]
 - [[Strings]]
 - [[Switch Syntax]]
 
