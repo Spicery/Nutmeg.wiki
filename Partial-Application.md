@@ -1,9 +1,9 @@
-This feature is a convenient shorthand for writing lambda expressions. The idea is that `f$( _, k )` is a shorthand for `fn x: f( x, k ) endfn` and that `$( _ < 0 )` is a shorthand for `fn x: x < 0 endfn`. 
+This feature is a convenient shorthand for writing lambda expressions. The idea is that `f$( ??, k )` is a shorthand for `fn x: f( x, k ) endfn` and that `$( ?? < 0 )` is a shorthand for `fn x: x < 0 endfn`. 
 
-The rules for translation is that the entire expression is translated into a lambda expression and all 'holes', denoted by an underbar, are turned into parameters of the lambda. For example:
+The rules for translation is that the entire expression is translated into a lambda expression and all 'holes', denoted by a double-query `??`, are turned into parameters of the lambda. For example:
 
 ```
-foo$( bar( _ ), gort( _ ) )
+foo$( bar( ?? ), gort( ?? ) )
 ```
 becomes
 ```
