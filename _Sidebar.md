@@ -8,7 +8,7 @@
 
 **Language Features**
 
-- [[$$-Syntax]]
+- [[$$-Syntax (Echo Expressions)]]
 - [Allocators](Allocators)
 - [Annotations](Annotations)
 - [Assignments](Assignments)
