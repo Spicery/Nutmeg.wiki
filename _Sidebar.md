@@ -1,6 +1,7 @@
 **Design Principles**
 
 - [Nutmeg Design Goals](Nutmeg-Design-Goals)
+- [The Spirit of Nutmeg](The-Spirit-Of-Nutmeg)
 - [Syntax Design](Syntax-Design)
 - [State Encapsulation](State-Encapsulation)
 - [List of Design Decisions](List-of-Design-Decisions)
