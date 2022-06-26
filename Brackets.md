@@ -25,3 +25,6 @@
 
 #### Mnemonics
 * ? = are you in or out of the set?
+* ! = different kind of things (dot vs line)
+* : = similar things
+* % = links in a chain
