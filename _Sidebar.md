@@ -24,6 +24,7 @@
 - [For Syntax](For-Syntax)
 - [Identifiers](Identifiers)
 - [If Syntax](If-Syntax)
+- [[Messages]]
 - [[Pass Syntax]]
 - [Queries](Queries)
 - [References](References)
