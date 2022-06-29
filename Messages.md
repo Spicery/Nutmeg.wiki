@@ -1,4 +1,4 @@
-Nutmeg provides Actor-style asynchronous message-passing. Messages can be thought of as deferred method-calls that are queued on a per-receiver basis. A typical message-send looks like:
+Nutmeg provides [Actor-style](https://en.wikipedia.org/wiki/Actor_model) asynchronous message-passing. Messages can be thought of as deferred method-calls that are queued on a per-receiver basis. A typical message-send looks like:
 
 ```
 myobj <-< f( x, y )             # Results are discarded
