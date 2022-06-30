@@ -7,5 +7,4 @@ PATTERN :=\( EXPRESSION )     # Binds the variables of the pattern to futures, w
 PATTERN :=\\( EXPRESSION )    # Binds the variables of the pattern to futures, which when forced evaluate the potentially multi-valued expression.
 ```
 
-The futures created by this syntax are _lazy_, meaning that their evaluation is deferred as long as possible in the same execution-thread as they were created. Nutmeg also has concurrently evaluated futures via [message sending](Messages). Messages are sent asynchronously and their results are represented by futures. These futures are filled-in when the message-handler has finished.
-
+The futures created by this syntax are _lazy_, meaning that their evaluation is deferred as long as possible in the same execution-thread as they were created. However, Nutmeg also has concurrently evaluated futures via [message sending](Messages). Messages are sent asynchronously and their results are represented by futures. These futures are filled-in when the message-handler has finished, as opposed to being evaluated lazily.
