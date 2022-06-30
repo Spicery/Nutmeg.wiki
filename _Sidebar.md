@@ -22,6 +22,7 @@
 - [Declarations](Declarations)
 - [Finesses](Finesses)
 - [For Syntax](For-Syntax)
+- [[Futures]]
 - [Identifiers](Identifiers)
 - [If Syntax](If-Syntax)
 - [[Messages]]
