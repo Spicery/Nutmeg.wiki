@@ -3,7 +3,7 @@ Nutmeg provides [Actor-style](https://en.wikipedia.org/wiki/Actor_model) asynchr
 ```
 PATTERN :=\[ myobj.f( x, y ) ]  # Binds the variables to future values
 \[ myobj.f( x, y ) ]            # Returns a single future
-\/[ myobj.f( x, y ) ]           # Does not return any values
+\/[ myobj.f( x, y ) ]           # Does not return any values - any values are erased
 \\[ myobj.f( x, y ) ]           # Returns multiple values, which may be futures
 ```
 
