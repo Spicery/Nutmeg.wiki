@@ -18,7 +18,7 @@ Concrete examples of what this means to us are:
 
 * The Nutmeg toolchain never enforces any discipline on programmers but supports them via policies. e.g. particular naming conventions.
   - Policy enforcement (warnings, errors) are a matter of team/organisational choice. 
-  - Local policy violations can be detected in imported libraries.
+  - Local policy violations can be detected in imported libraries, because policy compliance is part of libraries's meta-info.
 
 * The Nutmeg toolchain always allows you to run a program, unless a team policy prevents it
   - In particular syntax errors only stop the unit (file) they occur in from loading.
