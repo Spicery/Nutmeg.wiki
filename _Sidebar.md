@@ -10,6 +10,7 @@
 **Language Features**
 
 - [[$$-Syntax (Echo Expressions)]]
+- [[Actors]]
 - [Allocators](Allocators)
 - [Annotations](Annotations)
 - [Assignments](Assignments)
