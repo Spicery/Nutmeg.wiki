@@ -71,9 +71,9 @@ Strings can be thought of as [vectors](Vectors) (1D-arrays) of [characters](Char
 * Const strings are vectors of characters, which means they can't change at all. [Sealing](Sealing) has no effect.
 * Limited strings allow you to update their parts but not add or remove existing parts. Sealing a limited string prevents the characters being updated. Limited strings are almost as efficient as const strings and often provide all the flexibility you need.
 * Mutable strings are the most general form of string. They are mutable, sealable vectors of owned-characters, which means:
- - You can add, remove and update characters. 
- - Because the characters are owned, you cannot get access to the character-object. When you access the character you get an const version of the character, which may or may not be a copy (the terminology for this is snapshot). When you update a character at a position with a new character C, a snapshot is taken first. 
- - Once it is sealed no further changes are allowed and the string may be treated as const.
+  - You can add, remove and update characters. 
+  - Because the characters are owned, you cannot get access to the character-object. When you access the character you get an const version of the character, which may or may not be a copy (the terminology for this is snapshot). When you update a character at a position with a new character C, a snapshot is taken first. 
+  - Once it is sealed no further changes are allowed and the string may be treated as const.
 
 Literal strings, like all literals in Nutmeg, are const. Not only are they fully immutable but equal literal strings are typically the same object. 
 
