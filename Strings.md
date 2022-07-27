@@ -46,6 +46,7 @@ Long-strings are used to include a string that consists of several of lines. The
 * Trailing spaces must be escaped or will be automatically trimmed.
 * Escapes are introduced by backslash and work as normal.
 * Within the opening/closing triple quotes any occurrences of the triple quotes must be escaped.
+* To make a long string 'raw', prefix the triple quote with a backslash.
 
 ```
 ### The lines of this poem will not start with whitespace.
