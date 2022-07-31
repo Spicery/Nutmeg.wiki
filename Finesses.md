@@ -1,6 +1,6 @@
 ## Overview
 
-Finesses are Nutmeg's mechanism for writing function-like procedures that use side-effects safely. From the outside they look like functions but on the inside the programmer can use side-effecting updates freely, although procedural I/O is not allowed. 
+Finesses are Nutmeg's mechanism for writing function-like procedures that use side-effects safely. From the outside they look like functions but on the inside the programmer can use side-effecting updates freely, although I/O is not allowed. (A future expansion of Nutmeg will allow a limited form of I/O that is localised.)
 
 
 A finesse is a procedure that obeys the following rules:
