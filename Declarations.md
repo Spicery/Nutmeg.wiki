@@ -12,7 +12,7 @@ The `val` keyword restricts the new variable to be read-only. Any attempts to as
 
 The `const` keyword goes even further. Not only can it not be assigned to, the new variable can only be bound to values that are immutable all the way down. In other words, any reference you can reach from a const value is guaranteed to also be immutable. This is a vital property that functional programming enjoys and Nutmeg aims to fully support functional programming. In practical terms, such fully-immutable values allow for completely unrestricted store sharing (aliasing) without complications.
 
-If you are writing a lot of pure functions, it is tedious to keep writing `const` in front of every variable declaration. So Nutmeg allows you to define functions with an alternative syntax `function` rather than `def`. The only difference is that the all declarations inside a `function` are treated as `const`. 
+If you are writing a lot of pure functions, it is tedious to keep writing `const` in front of every variable declaration. So Nutmeg allows you to define functions with an alternative syntax `function` rather than `def`. A key difference is that the all declarations inside a `function` are treated as `const`. 
 
 ```
 function f( x ) =>> 
