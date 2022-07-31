@@ -21,7 +21,7 @@ At this time there is no support for adding user annotations. This would count a
  and @const.
 * [@leakproof](Leakproof), @leakproof(write) - the procedure does not read or write to external mutable store. In the case of `leakproof(write)` it may read from mutable store. 
 * [@soundproof](Soundproof) - the procedure does not perform any I/O that is externally visible
-* [@transparent](Transparent) - the procedures results depend only on the inputs so that the same inputs will always deliver the same outputs over the lifetime of the program and between invocations of the program
+* [@transparent](Transparent) - the procedures results depend only on the inputs so that the same inputs will always deliver the same outputs over the lifetime of the program and between invocations of the program and all possible invocations and tests.
 * @const(in), @const(out), @const - the procedure only has const inputs, const outputs or both
 * @val(in), @val(out), @val - the procedure only has val (or const) inputs, val (or const) outputs or both throughout
 * [@resource](Resources) - the value is loaded at runtime from the resources
