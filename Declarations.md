@@ -30,7 +30,7 @@ It is worth being aware that crossing from imperative to functional code may req
 
 ## Const Functions
 
-Immutability is a simple idea for most datatypes. But a functions are a complex but important special case. The subtle answer is that a `const` function cannot refer to a mutable object, either directly or indirectly via objects it does reference. However, the _invocation_ of a `const` function will typically instantiate local variables and these may reference mutable store. So we have to distinguish between the function-object itself and the invocation.
+Immutability is a simple criteria for most datatypes. But a functions are a complex but important special case. The subtle answer is that a `const` function cannot refer to a mutable object, either directly or indirectly via objects it does reference. However, the _invocation_ of a `const` function will typically instantiate local variables and these may reference mutable store. So we have to distinguish between the function-object itself and the invocation.
 
 The most straightforward way to visualise this is to imagine tracing the reachability graph from the function object. By contrast, when a function is called, not only can it potentially reach all the objects in that graph it can additionally reference the arguments that are passed in and also any objects that are returned by reading from devices. It turns out that both of these are important concepts in Nutmeg, However the mutability of a function is not dependent on the runtime arguments.
 
