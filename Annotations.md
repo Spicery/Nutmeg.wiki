@@ -15,11 +15,12 @@ At this time there is no support for adding user annotations. This would count a
 * [@unittest](Unittests) - the procedure is a unit test
 * [@allocator](Allocators) - the procedure is an allocator (@leakproof, @soundproof, @const(in))
 * [@sideffectfree](SideEffectFree) - the procedure does not detectably update store (@leakproof) nor detectably perform I/O (@soundproof). It is at liberty to use side-effects that are not detectable from the outside.
-* [@clean](Clean) - the procedure does not directly use assignments or I/O internally and only invokes @sideeffectfree procedures. This implies it too is @sideffectfree.
-* [@finesse](Finesses) - the procedure is a finesse, implying @sideffectfree and @const, which together imply it is also @sideffectfree.
+* [@clean](Clean) - the procedure is written without assignments using I/O internally. It also only invokes @sideeffectfree procedures. This implies it too is @sideffectfree but not necessarily @transparent because it is free to read from mutable store.
+* [@finesse](Finesses) - the procedure is a finesse, which implies it is @sideffectfree, @transparent and @const.
 * [@function](Functions) - the procedure is a function, @sideffectfree and @const.
-* [@leakproof](Leakproof) - the procedure does not effect non-local store
+* [@leakproof](Leakproof) - the procedure does not read from or write to non-local store
 * [@soundproof](Soundproof) - the procedure does not perform any I/O that is externally visible
+* [@transparent](Transparent) - the procedures results depend only on the inputs so that the same inputs will always deliver the same outputs over the lifetime of the program and between invocations of the program
 * @const(in), @const(out), @const - the procedure only has const inputs, const outputs or both
 * @val(in), @val(out), @val - the procedure only has val (or const) inputs, val (or const) outputs or both throughout
 * [@resource](Resources) - the value is loaded at runtime from the resources
