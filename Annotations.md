@@ -15,7 +15,7 @@ At this time there is no support for adding user annotations. This would count a
 * [@unittest](Unittests) - the procedure is a unit test
 * [@allocator](Allocators) - the procedure is an allocator (`@transparent`, `@const(in)`)
 * [@sideffectfree](SideEffectFree) - the procedure does not detectably mutate store (`@leakproof`) nor detectably perform I/O (`@soundproof`). It is at liberty to use side-effects that are not detectable from the outside.
-* [@clean](Clean) - the procedure is written without `<--` assignments or using I/O internally. It also only invokes other @clean or @sideffectfree procedures. This implies it is `@leakproof(write)` and `@soundproof`. 
+* [@clean](Clean) - the procedure is written without `<--` assignments or using I/O internally. It also only invokes other @clean or @sideffectfree procedures. This implies it is `@sideeffectfree`.
 * [@finesse](Finesses) - the procedure is a finesse, which implies it is @sideffectfree, @transparent and @const.
 * [@function](Functions) - the procedure is a function, which implies @sideffectfree, @transparent and @const.
 * [@leakproof](Leakproof) - the procedure does not write to external mutable store.
