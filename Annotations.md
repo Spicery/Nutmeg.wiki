@@ -13,15 +13,16 @@ At this time there is no support for adding user annotations. This would count a
 
 * [@command](Commands) - the procedure is an entry-point for the program when called from the terminal
 * [@unittest](Unittests) - the procedure is a unit test
-* [@allocator](Allocators) - the procedure is an allocator (@leakproof, @soundproof, @const(in))
-* [@sideffectfree](SideEffectFree) - the procedure does not detectably reference store (@leakproof) nor detectably perform I/O (@soundproof). It is at liberty to use side-effects that are not detectable from the outside.
+* [@allocator](Allocators) - the procedure is an allocator (`@transparent`, `@const(in)`)
+* [@sideffectfree](SideEffectFree) - the procedure does not detectably mutate store (`@leakproof`) nor detectably perform I/O (`@soundproof`). It is at liberty to use side-effects that are not detectable from the outside.
 * [@clean](Clean) - the procedure is written without `<--` assignments or using I/O internally. It also only invokes other @clean or @sideffectfree procedures. This implies it is `@leakproof(write)` and `@soundproof`. 
 * [@finesse](Finesses) - the procedure is a finesse, which implies it is @sideffectfree, @transparent and @const.
-* [@function](Functions) - the procedure is a function, @functional, @sideffectfree, @transparent
+* [@function](Functions) - the procedure is a function, which implies @transparent
  and @const.
-* [@leakproof](Leakproof), @leakproof(write) - the procedure does not read or write to external mutable store. In the case of `leakproof(write)` it may read from mutable store. 
-* [@soundproof](Soundproof) - the procedure does not perform any I/O that is externally visible
-* [@transparent](Transparent) - the procedures results depend only on the inputs so that the same inputs will always deliver the same outputs. This is not only true over the lifetime of the program but between invocations of the program, and all possible invocations and tests.
+* [@leakproof](Leakproof) - the procedure does not write to external mutable store.
+* [@impervious](Impervious) - the procedure does not read or write to external mutable store. Note that being @impervious implies `@const(in)`.
+* [@soundproof](Soundproof) - the procedure does not perform any I/O.
+* [@transparent](Transparent) - the procedure is both `@impervious` and `@soundproof`. Hence its outputs depend only on the inputs so that the same inputs will always deliver the same results.
 * @const(in), @const(out), @const - the procedure only has const inputs, const outputs or both
 * @val(in), @val(out), @val - the procedure only has val (or const) inputs, val (or const) outputs or both throughout
 * [@resource](Resources) - the value is loaded at runtime from the resources
@@ -33,7 +34,8 @@ At this time there is no support for adding user annotations. This would count a
 The following annotations relate to core concepts in Nutmeg.
 
 * `@clean`
-* `@leakproof`
+* `@leakproof` & `@impervious`
+* `@soundproof`
 * `@const(in), @const(out), @const`
 * `@val(in), @val(out), @val`
 
