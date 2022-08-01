@@ -17,10 +17,9 @@ At this time there is no support for adding user annotations. This would count a
 * [@sideffectfree](SideEffectFree) - the procedure does not detectably mutate store (`@leakproof`) nor detectably perform I/O (`@soundproof`). It is at liberty to use side-effects that are not detectable from the outside.
 * [@clean](Clean) - the procedure is written without `<--` assignments or using I/O internally. It also only invokes other @clean or @sideffectfree procedures. This implies it is `@leakproof(write)` and `@soundproof`. 
 * [@finesse](Finesses) - the procedure is a finesse, which implies it is @sideffectfree, @transparent and @const.
-* [@function](Functions) - the procedure is a function, which implies @transparent
- and @const.
+* [@function](Functions) - the procedure is a function, which implies @sideffectfree, @transparent and @const.
 * [@leakproof](Leakproof) - the procedure does not write to external mutable store.
-* [@impervious](Impervious) - the procedure does not read or write to external mutable store. Note that being @impervious implies `@const(in)`.
+* [@impervious](Impervious) - the procedure does not read or write to external mutable store - internal store can be referenced. Note that being @impervious implies `@const(in)`.
 * [@soundproof](Soundproof) - the procedure does not perform any I/O.
 * [@transparent](Transparent) - the procedure is both `@impervious` and `@soundproof`. Hence its outputs depend only on the inputs so that the same inputs will always deliver the same results.
 * @const(in), @const(out), @const - the procedure only has const inputs, const outputs or both
