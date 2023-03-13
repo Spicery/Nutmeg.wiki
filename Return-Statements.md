@@ -56,4 +56,16 @@ def find( A ):
 end
 ```
 
+As you might expect, there is an `ifnot` variant.
+```
+def find( A ):
+    for i in A:
+        returnifnot isIrrelevant( i ) then Found( i )
+    endfor
+    return NotFound()
+end
+```
+
+It is recommended that this form is only used when the statement conveniently fits on a single line.
+
 
