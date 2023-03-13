@@ -31,11 +31,11 @@ def find( A ):
     return NotFound()
 end
 ```
-A return statement with an option can be used anywhere, including the last statement position, as shown. And it also means that any other results accumulated so far should be discarded. However the calls to the procedure should now be **handled** e.g.
+A return statement with an option can be used anywhere, including the last statement position, as shown. And it also means that any other results accumulated so far should be discarded. However the calls to the procedure should now be **matched** e.g.
 ```
 try find( A ) 
-handle Found( Ai ) then Ai
-handle NotFound() then null
+case Found( Ai ) then Ai
+case NotFound() then null
 end
 ```
 If a procedure's return is not immediately handled then this causes an exception.
