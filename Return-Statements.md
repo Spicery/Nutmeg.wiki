@@ -44,5 +44,16 @@ Now this probably all seems a bit strange if you have come from other programmin
 
 Code that calls a function that uses return-options has the responsibility of handling both happy and unhappy paths. If the caller ducks that responsibility, the runtime-system takes over by raising an exception, which must be **caught** rather than handled.
 
+## Conditional Returns
+
+Return statements are commonly guarded by an `if`. Consequently there is a specialised form for a combined if/return pair. Note that the `then` keyword can be replaced by a colon `:`.
+```
+def find( A ):
+    for i in A:
+        returnif isAnswer( i ) then Found( i )
+    endfor
+    return NotFound()
+end
+```
 
 
