@@ -46,11 +46,11 @@ Code that calls a function that uses return-options has the responsibility of ha
 
 ## Conditional Returns
 
-Return statements are commonly guarded by an `if`. Consequently there is a specialised form for a combined if/return pair. Note that the `then` keyword can be replaced by a colon `:`.
+Return statements are commonly guarded by an `if`. Consequently there is a specialised form for a combined if/return pair. 
 ```
 def find( A ):
     for i in A:
-        returnif isAnswer( i ) then Found( i )
+        return Found( i ) if isAnswer( i )
     endfor
     return NotFound()
 end
@@ -60,7 +60,7 @@ As you might expect, there is an `ifnot` variant.
 ```
 def find( A ):
     for i in A:
-        returnifnot isIrrelevant( i ) then Found( i )
+        return Found( i ) ifnot isIrrelevant( i ) 
     endfor
     return NotFound()
 end
