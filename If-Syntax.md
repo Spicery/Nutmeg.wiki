@@ -71,14 +71,14 @@ IfExpression ::=
     'if' IfCore ('endif'|'end') |
     'ifnot' IfCore ('endifnot'|'end')
 ```
-![Railroad diagram for EBNF grammar](https://raw.githubusercontent.com/wiki/Spicery/Nutmeg/If-IfNot-Syntax-railroad.svg)
+![Railroad diagram for EBNF grammar](https://raw.githubusercontent.com/wiki/Spicery/Nutmeg/docs/If-IfNot-Syntax-railroad.svg)
 
 ```
 IfCore ::=
     Expression ('then'|':') Statements 
     ( ('elseif'|'elseifnot') Expression ('then'|':') Statements )* ('else' ':'? Statements)? 
 ```
-![Railroad diagram for EBNF grammar](https://raw.githubusercontent.com/wiki/Spicery/Nutmeg/IfCore-Syntax-railroad.svg)
+![Railroad diagram for EBNF grammar](https://raw.githubusercontent.com/wiki/Spicery/Nutmeg/docs/IfCore-Syntax-railroad.svg)
 
 # Behaviour
 
