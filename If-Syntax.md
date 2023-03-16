@@ -68,11 +68,17 @@ all, but this must be flagged with an explicit `pass` or `()`
 # EBNF Grammar
 ```
 IfExpression ::= 
-    'if' Expression ('then'|':') Statements 
-    ( 'elseif' Expression ('then'|':') Statements )* ('else' ':'? Statements)? 
-    ('endif'|'end')
+    'if' IfCore ('endif'|'end') |
+    'ifnot' IfCore ('endifnot'|'end')
 ```
-![Railroad diagram for EBNF grammar](https://raw.githubusercontent.com/wiki/Spicery/Nutmeg/If-Syntax-railroad.svg)
+![Railroad diagram for EBNF grammar](https://raw.githubusercontent.com/wiki/Spicery/Nutmeg/If-IfNot-Syntax-railroad.svg)
+
+```
+IfCore ::=
+    Expression ('then'|':') Statements 
+    ( ('elseif'|'elseifnot') Expression ('then'|':') Statements )* ('else' ':'? Statements)? 
+```
+![Railroad diagram for EBNF grammar](https://raw.githubusercontent.com/wiki/Spicery/Nutmeg/IfCore-Syntax-railroad.svg)
 
 # Behaviour
 
