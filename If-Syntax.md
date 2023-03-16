@@ -26,8 +26,8 @@ statement has the form:
         <i>CONSEQUENT</i>
     endif
 <code></pre>
-The <code>else <i>CONSEQUENT</i></code> can be omitted if desired. The <code>elseif
-<i>CONDITION</i> then <i>CONSEQUENT</i></code> can be either omitted or repeated as many
+The <code>else <i>CONSEQUENT</i></code> can be omitted if desired. The 
+<code>elseif <i>CONDITION</i> then <i>CONSEQUENT</i></code> can be either omitted or repeated as many
 times as required.  A <i>`CONDITION`</i> is any expression, and a <i>`CONSEQUENT`</i>
 is any sequence of Nutmeg statements.
 
@@ -64,6 +64,23 @@ all, but this must be flagged with an explicit `pass` or `()`
         endif
     enddef
 ```
+
+# False before true
+
+Sometimes it is more natural to reorder the if-statement so the `false` condition is dealt with first. Nutmeg provides the `ifnot` variant, which is equivalent to negating the condition with `not`.
+
+```
+ifnot tough(steak) then grill else fry endifnot( steak )
+```
+
+And that's equivalent to:
+
+```
+if not(tough(steak)) then grill else fry endif( steak )
+```
+
+Why provide this shorthand when it isn't even more compact? The primary motivation is making the language self-consistent, which makes it more memorable. Everywhere in the language where there is a condition, Nutmeg always provides both positive and negative versions e.g. while/whilenot, return if/ifnot. Another, lesser motivation is to reduce the number of parentheses.
+
 
 # EBNF Grammar
 ```
