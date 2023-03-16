@@ -67,7 +67,7 @@ all, but this must be flagged with an explicit `pass` or `()`
 
 # False before true
 
-Sometimes it is more natural to reorder the if-statement so the `false` condition is dealt with first. Nutmeg provides the `ifnot` variant, which is equivalent to negating the condition with `not`. The syntax is identical to that of a normal `if` except that it starts with the `ifnot` keyword and finishes with `end` or `endifnot`.
+Sometimes it is more natural to reorder the if-statement so the `false` condition is dealt with first. Nutmeg provides the `ifnot` variant, which is equivalent to negating the whole condition with `not`. The syntax is identical to that of a normal `if` except that it starts with the `ifnot` keyword and finishes with `end` or `endifnot`.
 
 ```
 ifnot tough(steak) then grill else fry endifnot( steak )
@@ -80,6 +80,8 @@ if not(tough(steak)) then grill else fry endif( steak )
 ```
 
 Why provide this shorthand when it isn't even more compact? The primary motivation is making the language self-consistent, which makes it more memorable. Everywhere in the language where there is a condition, Nutmeg always provides both positive and negative versions e.g. while/whilenot, return if/ifnot. Another, lesser motivation is to reduce the number of parentheses.
+
+As a good example of this, there is also an alternative form of `elseifnot`, which is equivalent to `elseif` with the whole condition negated. 
 
 
 # EBNF Grammar
