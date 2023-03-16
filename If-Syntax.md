@@ -67,7 +67,7 @@ all, but this must be flagged with an explicit `pass` or `()`
 
 # False before true
 
-Sometimes it is more natural to reorder the if-statement so the `false` condition is dealt with first. Nutmeg provides the `ifnot` variant, which is equivalent to negating the condition with `not`.
+Sometimes it is more natural to reorder the if-statement so the `false` condition is dealt with first. Nutmeg provides the `ifnot` variant, which is equivalent to negating the condition with `not`. The syntax is identical to that of a normal `if` except that it starts with the `ifnot` keyword and finishes with `end` or `endifnot`.
 
 ```
 ifnot tough(steak) then grill else fry endifnot( steak )
