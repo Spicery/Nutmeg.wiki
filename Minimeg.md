@@ -1,0 +1,1 @@
+Minimeg is a small and sandboxed subset of Nutmeg suitable for writing configuration files. 
