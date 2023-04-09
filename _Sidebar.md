@@ -15,6 +15,7 @@
 - [Annotations](Annotations)
 - [Assignments](Assignments)
 - [Bindings](Bindings)
+- [Blocks and Modifiers](Blocks-and-Modifiers)
 - [Brackets](Brackets)
 - [Capsules (Proposed)](Capsules)
 - [Clean Procedures](Clean)
