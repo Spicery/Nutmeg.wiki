@@ -1,3 +1,16 @@
-There are many situations where it is convenient to introduce local variables or local function definitions that are only visible to a small section of a program or _scope_. In Nutmeg, many constructs implicitly introduce new scopes. For example, every construct that has a starting-keyword and an ending keyword introduces a scope. The rules of Nutmeg (as for many other languages) ensure that scopes are lexically nested; you cannot have two scopes that overlap unless one is entirely contained by the other.
+Block scopes are special scopes where the modifiers `private`, `public` and `common` can be used. The most straightforward block scope in Nutmeg is introduced with the `block` ... `endblock` syntax. Between the block/endblock pair:
+
+* Any variable declared as `private` is entirely local to that scope, as you might expect.
+* Variables declared as `public` or `common` are visible outside that scope, as if they were declared in the parent scope.
+* Variable declared as `common` cannot directly reference `private` variables, which is a rule that is special to Nutmeg.
+
+The block/endblock form is most useful for defining some functions whilst hiding some auxiliary variables. For example:
+
+```
+    block
+        x := ref(initial)
+        countup := fun(): x!, x! <-- $$ + 1 end
+    endblock
+```
 
 
