@@ -1,4 +1,4 @@
-In Nutmeg there are three visibility modifiers: `private`, `public` and `common`. These can only be used in certain places in Nutmeg:
+In Nutmeg there are three visibility modifiers: `private`, `public` and `common`. These can only be used in certain scopes in Nutmeg:
 
 - In the top-level declarations of files
 - Class declarations, and
