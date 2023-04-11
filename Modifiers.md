@@ -20,7 +20,7 @@ let
 end
 ```
 
-You can also use this in the top-level of a file to conceal a helper function. In this example we use the `@private` annotation rather than the `private` modifier, which has the same effect.
+You can also use this in the top-level of a file to conceal a helper function. This example shows the use of the `@private` annotation:
 
 ```
 def factorial( n ):
