@@ -2,7 +2,7 @@ Block scopes are special scopes where the modifiers `private`, `public` and `com
 
 * Any variable declared as `private` is entirely local to that scope, as you might expect.
 * Variables declared as `public` or `common` are visible outside that scope, as if they were declared in the parent scope. 
-* And, special to Nutmeg, variables declared as `common` cannot directly reference `private` variables. These are mainly useful when defining classes, as we will see.
+* And variables declared as `common` cannot directly reference `private` variables. This is a modifier that is unique to Nutmug that is mainly useful when defining classes.
 
 Variables visibility can be modified either by adding `private`/`public`/`common` in front of the name being defined _or_ by the whole declaration being annotated as `@private`/`@public`/`@common`.
 
@@ -17,15 +17,7 @@ The block/endblock form is most useful for defining some functions whilst hiding
     endblock
 ```
 
-If there is no modifier then the compiler will assume `private` - although that can be flipped by marking the block explicitly as `public` (or `common`). e.g.
-
-```
-    public block
-        private x := ref(initial)
-        countup := fun(): x!, x! <-- $$ + 1 end    ### Defaults to public.
-    endblock
-```
- 
+Within a block/endblock the default visibility is `private`.
 
 # Files as block scopes 
 
