@@ -1,10 +1,35 @@
-Block scopes are special scopes where the modifiers `private`, `public` and `common` can be used. The most straightforward block scope in Nutmeg is introduced with the `block` ... `endblock` syntax. Between the block/endblock pair:
+The let-syntax is used to neatly encapsulate intermediate variables, so they are only visible in the parts of the program that need to see them. It has two versions:
 
-* Any variable declared as `private` is entirely local to that scope, as you might expect.
-* Variables declared as `public` or `common` are visible outside that scope, as if they were declared in the parent scope. This is the default scope of any variable that does not have an explicit modifier.
+- let-expression:  `let DECLARATIONS in EXPRESSIONS endlet`
+- let-declaration: `let DECLARATIONS endlet`
+
+## Let Expressions
+
+The let-expression is the commonest form of let-syntax. It is used to define some intermediate variables that are then used inside an expression. For example:
+
+```
+let d := sqrt( x**2, y**2 )
+in
+    x/d + y/d
+end
+```
+
+
+
+## Let Declarations
+
+
+
+
+## Modifiers
+
+In a let-expression, the declarations can be annotated by the modifiers `private`, `public` or `common` with the following rules:
+
+* Any variable declared as `private` is entirely local to that scope, as you might expect. 
+* Variables declared as `public` or `common` are visible outside that scope, as if they were declared in the parent scope. 
 * And variables declared as `common` cannot directly reference `private` variables. This is a modifier that is unique to Nutmug that is mainly useful when defining classes.
 
-Variables visibility can be modified either by adding `private`/`public`/`common` in front of the name being defined _or_ by the whole declaration being annotated as `@private`/`@public`/`@common`.
+Note that, as an alternative to putting `private`, `public` or `common` in front of the name, the declaration can be marked using the annotations `@private`/`@public`/`@common`.
 
 # block/endblock
 
