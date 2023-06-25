@@ -3,14 +3,15 @@
 `switch` is the first word of a conditional expression that evaluates a _selector_ expression and then finds the first matching `case` using equality (`==`). For example:
 
 ```
-    switch f( x )   ### selector
+switch f( x )   ### selector
     case 0:
         total <- total + 1
     case 1:
         total <- total * 2 + 1
     else:
         total <- 0
-    endswitch
+    endcase
+endswitch
 ```
 
 When this code is evaluated the selector `f( x )` is calculated and stored in a hidden local variable. That variable is then compared with `0` and if that fails then compared with `1`. If it is `0` then the `total` is incremented by 1, if it is `1` then `total` is doubled and incremented by 1, otherwise `total` is reset to 0.
@@ -21,13 +22,14 @@ The general pattern is:
 
 <pre><code>
     switch <i>SELECTOR</i>
-    case <i>PATTERN</i>:
-        <i>CONSEQUENT</i>
-    ...
-    <i>[any number of additional</i> cases<i>]</i>
-    ...
-    else:
-        <i>CONSEQUENT</i>
+        case <i>PATTERN</i>:
+            <i>CONSEQUENT</i>
+        ...
+        <i>[any number of additional</i> cases<i>]</i>
+        ...
+        else:
+            <i>CONSEQUENT</i>
+        endcase
     endswitch
 </code></pre>
 
