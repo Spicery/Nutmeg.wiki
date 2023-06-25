@@ -37,12 +37,10 @@ The general pattern is:
 
 ```
 SwitchExpression ::= 
-    'switch' Expression ('on'|':')?
-    (
+    'switch' Expression ':'?
         ( ( 'case' Expression )+ ( 'then' | ':' ) Statements )+
         ( 'else' ':'? Expression )? 
         ( 'end' | 'endcase' )
-    )?
     ( 'end' | 'endswitch' )
 ```
 [[Switch-Syntax-railroad.svg|alt=Railroad diagram for switch expression]]
