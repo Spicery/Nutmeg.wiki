@@ -3,7 +3,7 @@
 `switch` is the first word of a conditional expression that evaluates a _selector_ expression and then finds the first matching `case` using equality (`==`). For example:
 
 ```
-switch f( x )   ### selector
+switch f( x )  ### selector
     case 0:
         total <- total + 1
     case 1:
@@ -37,10 +37,12 @@ The general pattern is:
 
 ```
 SwitchExpression ::= 
-    'switch' Expression
-    ( ( 'case' Expression )+ ( 'then' | ':' ) Statements )* 
-    ( 'else' ':'? Expression )? 
-    ( 'end' | 'endcase' )
+    'switch' Expression ('on'|':')?
+    (
+        ( ( 'case' Expression )+ ( 'then' | ':' ) Statements )+
+        ( 'else' ':'? Expression )? 
+        ( 'end' | 'endcase' )
+    )?
     ( 'end' | 'endswitch' )
 ```
 [[Switch-Syntax-railroad.svg|alt=Railroad diagram for switch expression]]
