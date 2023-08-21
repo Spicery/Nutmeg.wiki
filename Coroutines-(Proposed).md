@@ -1,5 +1,7 @@
 The following proposal is largely based on the proven ["process"](http://www.poplog.cs.reading.ac.uk/popbook/ref/process.html) model of Pop-11, although we prefer the phrase [coroutine](https://en.wikipedia.org/wiki/Coroutine). Coroutines are functions that run to a 'yield' point and then return - but can be resumed for further results.
 
+## Initial Example
+
 Just to give the idea, a simple coroutine definition would look like the following:
 ```
 @coroutine               ### Required, even though the 'yield' implies it.
