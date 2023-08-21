@@ -2,6 +2,8 @@ The following proposal is largely based on the proven ["process"](http://www.pop
 
 ## Initial Example
 
+### Look and feel
+
 Just to give the idea, a simple coroutine definition would look like the following:
 ```
 @coroutine               ### Required, even though the 'yield' implies it.
@@ -13,6 +15,8 @@ def factorials( n ):
     endfor
 end
 ```
+
+### Fundamentals
 
 In this simple case, calling the `factorial` function will create the coroutine object itself. 
 ```
@@ -30,6 +34,8 @@ After three results this coroutine would naturally exit. This is signaled with a
 ```
 C()               ### This will complain that `Stop` was uncaught.
 ```
+
+### Typical use
 
 More commonly you would iterate over the coroutine:
 ```
