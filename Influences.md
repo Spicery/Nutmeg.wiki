@@ -6,7 +6,7 @@ This article lists the programming languages that Nutmeg's design is influenced 
 
 * Optional semi-colons: Borrowed from [Python](https://www.python.org)'s approach to avoiding statement terminators. 
 
-* Ranged lists as the basis for iterating over numerical ranges: also taken from Python.
+* Ranged lists as the basis for iterating over numerical ranges: also taken from Python, although the syntax is taken from [Swift](https://www.swift.org/).
 
 * Transreal arithmetic: This refers to an extended real arithmetic established by Anderson, that has the advantage of being a clean basis for floating point arithmetic. See [Anderson's original article](http://www.bookofparagon.com/Mathematics/PerspexMachineVIII.pdf).
 
