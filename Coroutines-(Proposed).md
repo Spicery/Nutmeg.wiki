@@ -24,6 +24,8 @@ println( C() )    ### Prints 2
 println( C() )    ### Prints 6
 ```
 
-After three results this coroutine would naturally exit. This is signaled by returning a `Stop()`.
-
+After three results this coroutine would naturally exit. This is signaled with a return option `Stop()`.
+```
+C()               ### This will complain that `Stop` was uncaught.
+```
 
