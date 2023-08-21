@@ -43,5 +43,5 @@ for i in factorials(3):
     println( i )  ### Prints 1 then 2 then 6 in turn.
 end
 ```
-```
+
 
