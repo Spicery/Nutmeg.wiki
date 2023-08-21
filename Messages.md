@@ -12,7 +12,7 @@ send myobj.f( x, y ):: ... end                   # Returns multiple values, whic
                                                  # n.b. this form may cause the caller to block until the number of results can be determined.
 ```
 
-Note that the return values from a message are generated immediately, they are [futures](https://en.wikipedia.org/wiki/Futures_and_promises) or (equivalently) deferred computations. Strictly speaking these are _implicit_ futures because they can be treated exactly like the values they deliver. However, when those return values are required, the calling thread may block. Furthermore, if the message returns an unpredictable number of results the caller may immediately block in order to determine how many results there are. 
+Note that the return values from a message are generated immediately, they are [futures](https://en.wikipedia.org/wiki/Futures_and_promises) or (equivalently) deferred computations. Strictly speaking these are _implicit_ futures because they can be treated exactly like the values they deliver. However, when those return values are required, the calling thread may block. 
 
 
 
