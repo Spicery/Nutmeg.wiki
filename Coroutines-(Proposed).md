@@ -31,3 +31,11 @@ After three results this coroutine would naturally exit. This is signaled with a
 C()               ### This will complain that `Stop` was uncaught.
 ```
 
+More commonly you would iterate over the coroutine:
+```
+for i in factorials(3):
+    println( i )  ### Prints 1 then 2 then 6 in turn.
+end
+```
+```
+
