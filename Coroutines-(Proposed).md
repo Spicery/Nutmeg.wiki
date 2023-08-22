@@ -1,6 +1,6 @@
-The following proposal is largely based on the proven ["process"](http://www.poplog.cs.reading.ac.uk/popbook/ref/process.html) model of Pop-11, although we prefer the phrase [coroutine](https://en.wikipedia.org/wiki/Coroutine). Coroutines are functions that run to a 'yield' point and then return - but can be resumed for further results.
+[Coroutines](https://en.wikipedia.org/wiki/Coroutine) are functions that run to a 'yield' point and then return - but can be resumed for further results. These have been made familiar in mainstream programming through Python generators and C# iterators. The following proposal is largely based on the ["process"](http://www.poplog.cs.reading.ac.uk/popbook/ref/process.html) model of Pop-11 because it avoids the limitations of generators.
 
-## Initial Example
+## Explanation by Example
 
 ### Look and feel
 
@@ -10,7 +10,7 @@ Just to give the idea, a simple coroutine definition would look like the followi
 def factorials( n ):
     var sofar := 1
     for i in [1 ... n]:
-        yield( sofar )   ### Mandatory parentheses - similar to returns.
+        yield( sofar )   ### Mandatory parentheses - similar to returns. Control returned to original caller but context saved.
         sofar <- sofar * i
     endfor
 end
@@ -32,15 +32,16 @@ The way a coroutine definition works under the hood is that calling the `factori
 C := factorials(3)
 ```
 
-Calling the coroutine object `C` will then run the body of the code until it reaches a `yield` statement. At that point, control propagates back to the call-site of the coroutine _saving the state of all intermediate calls as it goes_. The value returned to the calling code will be the value of `sofar`. However, `C` is not finished and `C` can be called again. Each time `C` is called after that, execution continues from where it is left off and then yields the next value of `sofar`.
+Calling the coroutine object `C` will then run the body of the code until it reaches a `yield` statement. At that point, control propagates back to the call-site of the coroutine _saving the state of all intermediate calls as it goes_. The value returned to the calling code will be the value of `sofar`. However, `C` is not terminated and `C` can be called again. Each time `C` is called after that, execution continues from where it is left off and then yields the next value of `sofar`.
 ```
 println( C() )    ### Prints 1
 println( C() )    ### Prints 2
 println( C() )    ### Prints 6
 ```
 
-After three results `C` would naturally exit. This is signaled with a return option `Stop()`. 
+After three results `C` would naturally exit. This is signaled with a return option `Stop()`. In addition the liveness of `C` can be tested with the predicates 'IsLive'.
 ```
 C()               ### This will complain that `Stop` was uncaught.
+IsLive( C )       ### prints false.
 ```
 
