@@ -2,6 +2,16 @@ Nutmeg provides [Actor-style](https://en.wikipedia.org/wiki/Actor_model) asynchr
 
 Const objects are freely shared across all threads. All other (non-const) objects are owned or 'locked' to the thread they were created in. They can be passed across thread boundaries but they are manifested as _handles_ in other threads i.e. the other threads do not have direct access to the objects.
 
+## Thread Creation
+
+Threads are explicitly created by instantiating [capsules] using the `NewTask` procedure. This returns a handle to the newly created capsule.
+
+```
+my_handle := MyCapsule.NewTask()
+```
+
+Capsules keep state nicely contained and their properties are automatically enforced by the Nutmeg compiler.
+
 ## Typical Message Sending
 
 A typical message-send looks like this, where `myobj` is an object, `f` is a method that plays the role of a message, and `x` and `y` are arguments to be passed to `f`:
@@ -29,15 +39,7 @@ a := send x.msg()
 
 However, when the actual return values are available, the delayed binding occurs and an error will be raised if any of the patterns do not match. A Nutmeg implementation is encouraged to warn of invalid pattern matches as early as possible, ideally at compile-time.
 
-## Thread Creation
 
-Threads are explicitly created by instantiating [capsules] using the `NewTask` procedure.
-
-```
-my_handle := MyCapsule.NewTask()
-```
-
-Capsules keep state nicely contained and their properties are automatically enforced by the Nutmeg compiler.
 
 
 ## General mechanism
