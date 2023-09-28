@@ -14,8 +14,8 @@ send myobj.f( x, y )                             # EXPR must return a single val
 
 The thread that is used depends on the nature of the object `myobj` and the method `f`. 
 
-- If the method is a function or finesse then is eligible to be run on any thread (which will be taken from the thread pool)
 - If `myobj` is a handle then it will run on the owning thread of that object
+- If the method is a function or finesse then it is eligible to be run on any thread (which will be taken from the thread pool)
 - Otherwise the computation is deferred i.e. run in the same thread when the results are implicitly forced
 
 Note that the return values from a message are generated immediately, they are [futures](https://en.wikipedia.org/wiki/Futures_and_promises) or (equivalently) deferred computations. Strictly speaking these are _implicit_ futures because they can be treated exactly like the values they deliver. However, when those return values are required, the current thread may block until they are available.
