@@ -53,7 +53,7 @@ send my_handle: STATEMENTS end                # A single result is required
 
 ## See Also
 
-Closely related to `send` is the notion of deferral. These are always delayed until their results are required, when they run out-of-sequence on the current thread.
+Closely related to `send` is the notion of deferral. These are always delayed until their results are required. If the compiler can determine that the expression is safe to run on another thread it may do, where safety takes account of eager vs lazy evaluation.
 
 ```
 (a, b) := |EXPR|                                 # Defers a pattern match to a deferred expression EXPR
