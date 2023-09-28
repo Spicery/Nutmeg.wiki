@@ -1,4 +1,4 @@
-Nutmeg provides [Actor-style](https://en.wikipedia.org/wiki/Actor_model) asynchronous message-passing. Messages can be thought of as deferred method-calls that are queued on a per-receiver basis. Every object potentially has a queue and thread associated with it! Of course these are generated on-demand so that the programmer does not have to worry about them.
+Nutmeg provides [Actor-style](https://en.wikipedia.org/wiki/Actor_model) asynchronous message-passing. Messages can be thought of as deferred method-calls that are queued on a per-receiver basis. Every object conceptually has a queue and thread associated with it! In reality these are generated on-demand so that the programmer does not have to worry about them.
 
 A typical message-send looks like:
 
