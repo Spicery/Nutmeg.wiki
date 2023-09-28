@@ -31,7 +31,7 @@ However, when the actual return values are available, the delayed binding occurs
 
 ## Thread Creation
 
-Threads are explicitly created by instantiating [capsules](../Capsules) using the `NewTask` procedure.
+Threads are explicitly created by instantiating [capsules] using the `NewTask` procedure.
 
 ```
 my_handle := MyCapsule.NewTask()
