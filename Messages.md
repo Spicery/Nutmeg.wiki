@@ -2,7 +2,7 @@ Nutmeg provides [Actor-style](https://en.wikipedia.org/wiki/Actor_model) asynchr
 
 Const objects are freely shared across all threads. All other (non-const) objects are owned or 'locked' to the thread they were created in. They can be passed across thread boundaries but they are manifested as _handles_ in other threads i.e. the other threads do not have direct access to the objects.
 
-## Typical Message-Sent
+## Typical Message Sending
 
 A typical message-send looks like this, where `myobj` is an object, `f` is a method that plays the role of a message, and `x` and `y` are arguments to be passed to `f`:
 
