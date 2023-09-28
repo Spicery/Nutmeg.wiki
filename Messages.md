@@ -3,16 +3,19 @@ Nutmeg provides [Actor-style](https://en.wikipedia.org/wiki/Actor_model) asynchr
 A typical message-send looks like:
 
 ```
-(a, b) := send myobj.f( x, y ) end               # PATTERN := send DOT_APPLY end
-send myobj.f( x, y ) case PATTERN: EXPR endsend  # Binds the variables to future values using switch-like syntax
-send myobj.f( x, y ):: _ end                     # Returns a single future, using a pattern expression
-send myobj.f( x, y );; end                       # Does not return any values, using returned-values erasure
-myobj.$f( x, y )                                 # Shortcut version for erasing/ignoring returned-values
-send myobj.f( x, y ):: ... end                   # Returns multiple values, which may be futures, using a pattern
-                                                 # n.b. this form may cause the caller to block until the number of results can be determined.
+(a, b) := send myobj.f( x, y )                   # PATTERN := send DOT_APPLY
 ```
 
 Note that the return values from a message are generated immediately, they are [futures](https://en.wikipedia.org/wiki/Futures_and_promises) or (equivalently) deferred computations. Strictly speaking these are _implicit_ futures because they can be treated exactly like the values they deliver. However, when those return values are required, the calling thread may block. 
+
+Note that the result from a send will apparently bind to all possible patterns! So both of these are possible - at least temporarily:
+
+```
+a := send x.msg()
+(x, y) := send x.msg()
+```
+
+However, when the actual return values are available, the delayed binding occurs and an error will be raised if any of the patterns do not match. A Nutmeg implementation is encouraged to warn of invalid pattern matches as early as possible, ideally at compile-time.
 
 
 
