@@ -58,8 +58,8 @@ send my_handle: STATEMENTS end                # A single result is required
 Closely related to `send` is the notion of deferral. These are always delayed until their results are required. If the compiler can determine that the expression is safe to run on another thread it may do, where safety takes account of eager vs lazy evaluation.
 
 ```
-(a, b) := |EXPR|                                 # Defers a pattern match to a deferred expression EXPR
-|EXPR|                                           # Defers a single-valued expression EXPR
+(a, b) := $(EXPR)                                # Defers a pattern match to a deferred expression EXPR
+$(EXPR)                                          # Defers a single-valued expression EXPR
 ```
 
 
