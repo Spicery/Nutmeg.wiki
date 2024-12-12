@@ -2,22 +2,18 @@ Work in progress:
 
 ```
 @coroutine
-def findSolution():
+def findSolution() returns (x, y):
     ### Attempt to find a valid solution using CHOICE and FAIL
     x := choose(1, 2, 3)
     y := choose(4, 5, 6)
 
-    if x.isValid(y):
-        (x, y)
-    else:
-        fail()  ### Causes an unhappy return tagged as a Fail
-    endif
+    fail ifnot x.isValid(y)
 enddef
 
 def main():
     try solution... := findSolution():
         print("Solution found: ", solution)
-    catch Fail :
+    case Fail:
         print("No valid solution found")
     endtry
 enddef
