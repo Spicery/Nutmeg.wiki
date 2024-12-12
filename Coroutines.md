@@ -38,7 +38,7 @@ def solveNQueens(n) returns board:
     for row in range(1, n+1):
         col := choose(range(1, n+1))
         fail ifnot board.isSafe(row, col)
-        board <- [ (row, col) | board ]
+        board <- [ (row, col), board... ]
     endfor
 enddef
 
