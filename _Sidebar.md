@@ -19,6 +19,7 @@
 - [Brackets](Brackets)
 - [Capsules (Proposed)](Capsules)
 - [Clean Procedures](Clean)
+- [Coroutines](Coroutines)
 - [Comments](Comments)
 - [Copy by Snapshot](Copy-by-Snapshot)
 - [Declarations](Declarations)
