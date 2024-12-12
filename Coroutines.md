@@ -2,6 +2,8 @@ Work in progress:
 
 - `choose`/`fail` are backtracking constructs from Lisp's `AMB` / `FAIL`.
 - `fail` has variants `fail if EXPR` and `fail ifnot EXPR`.
+- `returns` is a way of adding a normal return value on normal exit.
+- a coroutine that fails returns the unhappy result `Fail`.
 
 ```
 @coroutine
