@@ -1,5 +1,8 @@
 Work in progress:
 
+- `choose`/`fail` are backtracking constructs from Lisp's `AMB` / `FAIL`.
+- `fail` has variants `fail if EXPR` and `fail ifnot EXPR`.
+
 ```
 @coroutine
 def findSolution() returns (x, y):
