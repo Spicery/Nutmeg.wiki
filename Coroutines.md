@@ -23,3 +23,33 @@ def main():
     endtry
 enddef
 ```
+
+A semi-realistic example:
+
+- The list handling needs more work
+  - the [] will construct immutable lists
+  - the use of append isn't very nutmeg like
+  - and the backtracking will not undo the surgical assignments.
+
+```
+@coroutine
+def solveNQueens(n) returns board:
+    board := []
+    for row in range(1, n+1):
+        col := choose(range(1, n+1))
+        fail ifnot board.isSafe(row, col)
+        board <- [ (row, col) | board ]
+    endfor
+enddef
+
+def main():
+    n := 8
+    try solution... := solveNQueens(n):
+        print("Solution for ", n, "-Queens:")
+        printBoard(solution)
+    case Fail:
+        print("No solution found for ", n, "-Queens")
+    endtry
+enddef
+```
+
