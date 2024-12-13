@@ -2,10 +2,10 @@
 
 | Brackets   | Constructor    | Data-type               |
 | :--------- | :------------- | :---------------------- |
-| [% x, y %] | newLinkedList  | linked list (long form) |
-| [! x, y !] | newTuple       | tuple (long form only)  |
-| [: x, y :] | newStreamable  | streamable (long form)  |
-| [ x, y ]   | newVector      | vector (short)          |
+| [% x, y %] | LinkedList  | linked list (long form) |
+| [! x, y !] | Tuple       | tuple (long form only)  |
+| [: x, y :] | Streamable  | streamable (long form)  |
+| [ x, y ]   | Vector      | vector (short)          |
 
 
 #### Mnemonics
@@ -18,9 +18,9 @@
 
 | Brackets             | Constructor | Data-type           |
 | :------------------- | :---------- | :------------------ |
-| { a => x, b => y }   | newMap      | map (short form)    |
-| {! a=x, b=y !}       | newRecord   | record (long form)  |
-| {? x, y ?}           | newSet      | set (long form)     |
+| { a => x, b => y }   | Map      | map (short form)    |
+| {! a=x, b=y !}       | Record aka NamedTuple   | record (long form)  |
+| {? x, y ?}           | Set      | set (long form)     |
 
 
 #### Mnemonics
