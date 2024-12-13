@@ -4,7 +4,7 @@
 | :--------- | :------------- | :---------------------- |
 | [% x, y %] | LinkedList  | linked list (long form) |
 | [! x, y !] | Tuple       | tuple (long form only)  |
-| [: x, y :] | Streamable  | streamable (long form)  |
+| [: x, y :] | Series aka Streamable  | series (long form)  |
 | [ x, y ]   | List aka Vector      | vector (short)          |
 
 
