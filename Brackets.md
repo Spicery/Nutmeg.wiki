@@ -5,7 +5,7 @@
 | [% x, y %] | LinkedList  | linked list (long form) |
 | [! x, y !] | Tuple       | tuple (long form only)  |
 | [: x, y :] | Streamable  | streamable (long form)  |
-| [ x, y ]   | Vector      | vector (short)          |
+| [ x, y ]   | List aka Vector      | vector (short)          |
 
 
 #### Mnemonics
