@@ -1,7 +1,7 @@
 The let-syntax is used to neatly encapsulate intermediate variables, so they are only visible in the parts of the program that need to see them. It has two versions:
 
-- let-expression:  `let DECLARATIONS in EXPRESSIONS endlet`
-- let-declaration: `let DECLARATIONS endlet`
+- let-expression:  `let DECLARATIONS in EXPRESSIONS (endlet|end)`
+- let-declaration: `let DECLARATIONS (endlet|end)`
 
 ## Let Expressions
 
