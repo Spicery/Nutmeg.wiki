@@ -23,7 +23,7 @@ interface Stream<T>:
     ^tail() -> Stream<T> else None
 
     def ^isEmpty():
-        match ^head():
+        try ^head():
         case None: True
         case _: False
         end
