@@ -1,11 +1,11 @@
 ### Positionally Indexed
 
-| Brackets   | Constructor    | Data-type               |
-| :--------- | :------------- | :---------------------- |
-| [% x, y %] | LinkedList  | linked list (long form) |
-| [! x, y !] | Tuple       | tuple (long form only)  |
-| [: x, y :] | Series aka Streamable  | series (long form)  |
-| [ x, y ]   | List aka Vector      | vector (short)          |
+| Brackets   | Constructor     | Data-type               |
+| :--------- | :-------------- | :---------------------- |
+| [% x, y %] | LinkedList      | linked list (long form) |
+| [! x, y !] | Tuple           | tuple (long form only)  |
+| [: x, y :] | Stream          | stream (long form)      |
+| [ x, y ]   | List aka Vector | vector (short)          |
 
 
 #### Mnemonics
@@ -18,9 +18,9 @@
 
 | Brackets             | Constructor | Data-type           |
 | :------------------- | :---------- | :------------------ |
-| { a => x, b => y }   | Map      | map (short form)    |
+| { a => x, b => y }   | Map         | map (short form)    |
 | {! a=x, b=y !}       | Record aka NamedTuple   | record (long form)  |
-| {? x, y ?}           | Set      | set (long form)     |
+| {? x, y ?}           | Set         | set (long form)     |
 
 
 #### Mnemonics
