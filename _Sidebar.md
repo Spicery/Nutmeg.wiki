@@ -35,6 +35,7 @@
 - [Return Statements](Return-Statements)
 - [Sealing](Sealing)
 - [Semicolons](Semicolons)
+- [[Streams and Iterators]]
 - [[Strings]]
 - [[Switch Syntax]]
 
