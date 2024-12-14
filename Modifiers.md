@@ -4,7 +4,7 @@ In Nutmeg there are three visibility modifiers: `private`, `public` and `common`
 
 - In the top-level declarations of files
 - Class definitions, and
-- Let-expressions
+- Block-expressions
 
 The visibility rules that apply are:
 
@@ -33,7 +33,7 @@ def factorial( n ):
     fact( n, 1 )
 enddef
 
-private
+@private
 function fact( n, sofar ):
     if n <= 1:
         sofar
