@@ -15,39 +15,54 @@ end
 ```
 
 
-
 ## Let Declarations
 
+As an alternative the `in` part can be a sequence of bindings rather than a sequence of expressions:
 
+```
+let 
+    x2 = x**2
+    y2 = y**2
+    d := sqrt( x2, y2 )
+in
+    sin := x/d
+    cos := y/d
+end
+```
 
 
 ## Modifiers
 
 In a let-expression, the declarations can be annotated by the modifiers `private`, `public` or `common` with the following rules:
 
-* Any variable declared as `private` is entirely local to that scope, as you might expect. 
-* Variables declared as `public` or `common` are visible outside that scope, as if they were declared in the parent scope. 
-* And variables declared as `common` cannot directly reference `private` variables. This is a modifier that is unique to Nutmug that is mainly useful when defining classes.
 
-Note that, as an alternative to putting `private`, `public` or `common` in front of the name, the declaration can be marked using the annotations `@private`/`@public`/`@common`.
+
+Note that, 
 
 # block/endblock
 
-The block/endblock form is most useful for defining some functions whilst hiding some auxiliary variables. For example:
+Like a `let` expression, the `block/endblock` form is used to define some variables whilst hiding some auxiliary variables. The difference is that the hidden and exposed variables can be freely interleaved because they are marked as `private` or `public`:
 
+* Any variable declared as `private` is entirely local to that scope, as you might expect. This is the default modifier, so these are usually omitted in this context.
+* Variables declared as `public` are visible outside that scope, as if they were declared in the parent scope. 
+* There is a third category of variables, marked as `common`. This is much like `public` but they cannot directly see any `private` variables. This is a modifier that is not relevant in this context but included for completeness. It is unique to Nutmug and mainly useful when defining classes.
+* As an alternative to putting `private`, `public` or `common` in front of the name, the declaration can be marked using the annotations `@private`/`@public`/`@common`.
+
+Here is a simple example which could be written as a `let`:
 ```
     block
-        private x := ref(initial)
+        x := ref(initial)
         public countup := fun(): x!, x! <-- $$ + 1 end
     endblock
 ```
 
-Within block scopes, you may use `let` as a synonym for private. So the above code can be written more tersely like this:
-
+And here is a more elaborate example that shows how you can be selective in what is and is not visible outside the block. This is more awkward to turn into a let expression.
 ```
     block
-        let x := ref(initial)
-        countup := fun(): x!, x! <-- $$ + 1 end
+        base_value := fetch_base_value()
+        public initial := calcuate_initial_value( base_value, 0 )
+        x := ref(initial)
+        public countup := fun(): x!, x! <-- $$ + 1 end
     end
 ```
 
@@ -65,12 +80,12 @@ def fact( n, sofar ) =>>
     if n <= 1:
         sofar
     else:
-        fact( n-1, b=n*sofar )
+        fact( n-1, n*sofar )
     endif
 enddef
 ```
 
-Note that the default visibility for files is `public`.
+Note that the default visibility for files is `public` rather than `private`.
 
 # Classes as Block Scope
 
