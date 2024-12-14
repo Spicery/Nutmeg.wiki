@@ -28,6 +28,7 @@
 - [[Futures]]
 - [Identifiers](Identifiers)
 - [If Syntax](If-Syntax)
+- [[Let Expressions]]
 - [[Messages]]
 - [[Pass Syntax]]
 - [Queries](Queries)
