@@ -46,13 +46,13 @@ Like a `let` expression, the `block/endblock` form is used to define some variab
 * Any variable declared as `private` is entirely local to that scope, as you might expect. This is the default modifier, so these are usually omitted in this context.
 * Variables declared as `public` are visible outside that scope, as if they were declared in the parent scope. 
 * There is a third category of variables, marked as `common`. This is much like `public` but they cannot directly see any `private` variables. This is a modifier that is not relevant in this context but included for completeness. It is unique to Nutmug and mainly useful when defining classes.
-* As an alternative to putting `private`, `public` or `common` in front of the name, the declaration can be marked using the annotations `@private`/`@public`/`@common`.
+* As an alternative to putting `private`, `public` or `common` in front of the name, the declaration can be marked using the annotations `[private]`/`[public]`/`[common]`.
 
 Here is a simple example which could be written as a `let`:
 ```
     block
         x := ref(initial)
-        public countup := fun(): x!, x! <-- $$ + 1 end
+        pub countup := fun(): x!, x! <-- $$ + 1 end
     endblock
 ```
 
@@ -60,9 +60,9 @@ And here is a more elaborate example that shows how you can be selective in what
 ```
     block
         base_value := fetch_base_value()
-        public initial := calcuate_initial_value( base_value, 0 )
+        pub initial := calcuate_initial_value( base_value, 0 )
         x := ref(initial)
-        public countup := fun(): x!, x! <-- $$ + 1 end
+        pub countup := fun(): x!, x! <-- $$ + 1 end
     end
 ```
 
@@ -75,7 +75,7 @@ def factorial( n ):
     fact( n, 1 )
 enddef
 
-@private
+[private]
 def fact( n, sofar ) =>>
     if n <= 1:
         sofar
